@@ -1,0 +1,1249 @@
+/* Atelier Kengo: Architectural Cover, Horizontal Filmstrip & ISO Title Block */
+
+@font-face {
+  font-family: "Syne";
+  src: url("/fonts/syne.woff2") format("woff2");
+  font-weight: 600 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter.woff2") format("woff2");
+  font-weight: 300 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains-mono.woff2") format("woff2");
+  font-weight: 400 500;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --plaster: #f7f5f0;
+  --concrete: #e7e4dc;
+  --sumi: #141413;
+  --ash: #5a5952;
+  --vermilion: #c83722;
+  --grid-line: rgba(20, 20, 19, 0.18);
+  --font-head: "Syne", system-ui, sans-serif;
+  --font-copy: "Inter", system-ui, sans-serif;
+  --font-tech: "JetBrains Mono", ui-monospace, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--plaster);
+  color: var(--sumi);
+  font-family: var(--font-copy);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--plaster);
+  line-height: 1.5;
+  overflow-x: clip;
+}
+
+h1, h2, h3, p, figure, dl, dd {
+  margin: 0;
+}
+
+.kengo-wrap {
+  width: min(1220px, 100%);
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+/* Drafting Top Bar */
+.kengo-bar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  height: 54px;
+  background: rgba(247, 245, 240, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1.5px solid var(--sumi);
+}
+
+.kengo-bar-wrap {
+  width: min(1260px, 100%);
+  height: 100%;
+  margin-inline: auto;
+  padding-inline: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.kengo-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.kengo-index-stamp {
+  padding: 4px 10px;
+  border: 1px solid var(--sumi);
+  font-family: var(--font-tech);
+  font-size: 0.7rem;
+  color: var(--sumi);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.kengo-index-stamp:hover {
+  background: var(--sumi);
+  color: var(--plaster);
+}
+
+.kengo-monogram {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-head);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--sumi);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.kengo-chop {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  background: var(--vermilion);
+  color: #ffffff;
+  font-family: var(--font-tech);
+  font-size: 0.64rem;
+  font-weight: 500;
+}
+
+.kengo-nav {
+  display: flex;
+  gap: 22px;
+}
+
+.kengo-nav a {
+  font-family: var(--font-tech);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  color: var(--sumi);
+  text-decoration: none;
+}
+
+.kengo-nav a:hover {
+  color: var(--vermilion);
+}
+
+.kengo-coords {
+  font-family: var(--font-tech);
+  font-size: 0.68rem;
+  color: var(--ash);
+}
+
+/* Full-Viewport Architectural Cover (Single Column, No 2-col split) */
+.kengo-cover {
+  min-height: calc(100svh - 54px);
+  padding: 28px clamp(16px, 4vw, 48px) 36px;
+  border-bottom: 1.5px solid var(--sumi);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.kengo-cover-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-tech);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: var(--vermilion);
+}
+
+.kengo-cover-title {
+  font-family: var(--font-head);
+  font-size: clamp(2.6rem, 6.4vw, 5.4rem);
+  font-weight: 700;
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+  max-width: 14ch;
+}
+
+.kengo-cover-plate {
+  width: 100%;
+  border: 1px solid var(--sumi);
+  background: var(--concrete);
+  padding: 12px;
+}
+
+.kengo-cover-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  max-height: 62svh;
+}
+
+.kengo-cover-cap {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-tech);
+  font-size: 0.7rem;
+  color: var(--ash);
+}
+
+.kengo-scroll-cue {
+  color: var(--vermilion);
+  text-decoration: none;
+  border-bottom: 1px solid var(--vermilion);
+}
+
+/* Interactive 3D Hardcover Open-Book Monograph */
+.kengo-book-section {
+  padding-block: clamp(52px, 8vh, 88px);
+  background: linear-gradient(180deg, var(--concrete) 0%, var(--plaster) 100%);
+  border-bottom: 1.5px solid var(--sumi);
+  overflow-x: clip;
+}
+
+.kengo-book-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.kengo-spread-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 26px;
+}
+
+.kengo-spread-tab {
+  appearance: none;
+  min-height: 34px;
+  padding: 6px 12px;
+  border: 1px solid var(--grid-line);
+  background: var(--plaster);
+  color: var(--ash);
+  font-family: var(--font-tech);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.kengo-spread-tab:hover {
+  border-color: var(--sumi);
+  color: var(--sumi);
+}
+
+.kengo-spread-tab.is-current {
+  border-color: var(--sumi);
+  background: var(--sumi);
+  color: var(--plaster);
+}
+
+.kengo-book-stage {
+  position: relative;
+  width: min(920px, 100%);
+  margin-inline: auto;
+  padding: 18px 28px;
+  perspective: 2200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kengo-book-stage:focus-visible {
+  outline: 2px solid var(--vermilion);
+  outline-offset: 4px;
+}
+
+.kengo-edge-hit {
+  position: absolute;
+  top: 18px;
+  bottom: 18px;
+  width: 28px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  z-index: 25;
+}
+
+.kengo-edge-prev { left: 0; }
+.kengo-edge-next { right: 0; }
+
+.kengo-edge-hit:hover {
+  background: rgba(200, 55, 34, 0.08);
+}
+
+.kengo-edge-hit:focus-visible {
+  outline: 2px solid var(--vermilion);
+}
+
+.kengo-book-rig {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 1.24;
+  transform-style: preserve-3d;
+  transition: transform 0.72s cubic-bezier(0.24, 0.72, 0.22, 1);
+  filter: drop-shadow(0 26px 34px rgba(20, 20, 19, 0.26));
+}
+
+.kengo-book-stage[data-spread="0"] .kengo-book-rig {
+  transform: translateX(-25%);
+}
+
+.kengo-board-left {
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  left: -6px;
+  width: calc(50% + 6px);
+  background: #1a1917;
+  border-radius: 2px 0 0 2px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 1;
+}
+
+.kengo-book-stage:not([data-spread="0"]) .kengo-board-left {
+  opacity: 1;
+}
+
+.kengo-paper-stack-left,
+.kengo-paper-stack-right {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  width: 10px;
+  background: repeating-linear-gradient(
+    90deg,
+    #f2eee6 0px,
+    #f2eee6 1px,
+    #d2cbbd 2px
+  );
+  border-block: 1px solid #bdb5a4;
+  z-index: 2;
+}
+
+.kengo-paper-stack-left {
+  left: -8px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.kengo-book-stage:not([data-spread="0"]) .kengo-paper-stack-left {
+  opacity: 1;
+}
+
+.kengo-paper-stack-right {
+  right: -8px;
+}
+
+.kengo-spine-groove {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 18px);
+  width: 36px;
+  background: linear-gradient(
+    90deg,
+    rgba(20, 20, 19, 0) 0%,
+    rgba(20, 20, 19, 0.24) 46%,
+    rgba(20, 20, 19, 0.42) 50%,
+    rgba(20, 20, 19, 0.24) 54%,
+    rgba(20, 20, 19, 0) 100%
+  );
+  pointer-events: none;
+  z-index: 20;
+  opacity: 0;
+  transition: opacity 0.42s ease;
+}
+
+.kengo-book-stage:not([data-spread="0"]) .kengo-spine-groove {
+  opacity: 1;
+}
+
+.kengo-noscript {
+  padding: 10px 24px;
+  background: var(--concrete);
+  border-bottom: 1px solid var(--sumi);
+  font-family: var(--font-tech);
+  font-size: 0.74rem;
+  color: var(--sumi);
+  text-align: center;
+}
+
+.kengo-endpaper-right {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  background: #f5f1e8;
+  border: 1px solid rgba(20, 20, 19, 0.22);
+  box-shadow: inset 14px 0 18px -14px rgba(0, 0, 0, 0.22);
+  z-index: 3;
+}
+
+.kengo-leaf {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.25, 0.72, 0.2, 1);
+  pointer-events: auto;
+}
+
+.kengo-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  border: 1px solid rgba(20, 20, 19, 0.22);
+  background: #fbf9f4;
+}
+
+.kengo-face-front {
+  box-shadow: inset 14px 0 18px -14px rgba(0, 0, 0, 0.22);
+}
+
+.kengo-face-back {
+  transform: rotateY(180deg);
+  box-shadow: inset -14px 0 22px rgba(20, 20, 19, 0.11);
+}
+
+/* Spread State Machine: Pure CSS [data-spread="0..4"] */
+.kengo-book-stage[data-spread="0"] .kengo-leaf-1 { transform: rotateY(0deg) translateZ(4px); z-index: 14; }
+.kengo-book-stage[data-spread="0"] .kengo-leaf-2 { transform: rotateY(0deg) translateZ(3px); z-index: 13; }
+.kengo-book-stage[data-spread="0"] .kengo-leaf-3 { transform: rotateY(0deg) translateZ(2px); z-index: 12; }
+.kengo-book-stage[data-spread="0"] .kengo-leaf-4 { transform: rotateY(0deg) translateZ(1px); z-index: 11; }
+
+.kengo-book-stage[data-spread="1"] .kengo-leaf-1 { transform: rotateY(-180deg) translateZ(-1px); z-index: 11; }
+.kengo-book-stage[data-spread="1"] .kengo-leaf-2 { transform: rotateY(0deg) translateZ(4px); z-index: 14; }
+.kengo-book-stage[data-spread="1"] .kengo-leaf-3 { transform: rotateY(0deg) translateZ(3px); z-index: 13; }
+.kengo-book-stage[data-spread="1"] .kengo-leaf-4 { transform: rotateY(0deg) translateZ(2px); z-index: 12; }
+
+.kengo-book-stage[data-spread="2"] .kengo-leaf-1 { transform: rotateY(-180deg) translateZ(-2px); z-index: 11; }
+.kengo-book-stage[data-spread="2"] .kengo-leaf-2 { transform: rotateY(-180deg) translateZ(-1px); z-index: 12; }
+.kengo-book-stage[data-spread="2"] .kengo-leaf-3 { transform: rotateY(0deg) translateZ(4px); z-index: 14; }
+.kengo-book-stage[data-spread="2"] .kengo-leaf-4 { transform: rotateY(0deg) translateZ(3px); z-index: 13; }
+
+.kengo-book-stage[data-spread="3"] .kengo-leaf-1 { transform: rotateY(-180deg) translateZ(-3px); z-index: 11; }
+.kengo-book-stage[data-spread="3"] .kengo-leaf-2 { transform: rotateY(-180deg) translateZ(-2px); z-index: 12; }
+.kengo-book-stage[data-spread="3"] .kengo-leaf-3 { transform: rotateY(-180deg) translateZ(-1px); z-index: 13; }
+.kengo-book-stage[data-spread="3"] .kengo-leaf-4 { transform: rotateY(0deg) translateZ(4px); z-index: 14; }
+
+.kengo-book-stage[data-spread="4"] .kengo-leaf-1 { transform: rotateY(-180deg) translateZ(-4px); z-index: 11; }
+.kengo-book-stage[data-spread="4"] .kengo-leaf-2 { transform: rotateY(-180deg) translateZ(-3px); z-index: 12; }
+.kengo-book-stage[data-spread="4"] .kengo-leaf-3 { transform: rotateY(-180deg) translateZ(-2px); z-index: 13; }
+.kengo-book-stage[data-spread="4"] .kengo-leaf-4 { transform: rotateY(-180deg) translateZ(-1px); z-index: 14; }
+
+/* Hardcover Linen Front */
+.kengo-hardcover {
+  background: linear-gradient(155deg, #21201d 0%, #141413 100%);
+  border: 1px solid #35332d;
+  box-shadow: inset 10px 0 18px rgba(0, 0, 0, 0.45);
+}
+
+.kengo-cover-cloth {
+  height: 100%;
+  padding: clamp(20px, 3vw, 34px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  color: var(--plaster);
+  border-left: 3px solid rgba(255, 255, 255, 0.08);
+}
+
+.kengo-cloth-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.kengo-cloth-meta {
+  font-family: var(--font-tech);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  color: #b7b3a8;
+}
+
+.kengo-cloth-figure {
+  padding: 6px;
+  background: #0d0d0c;
+  border: 1px solid rgba(247, 245, 240, 0.2);
+}
+
+.kengo-cloth-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.kengo-cloth-title {
+  font-family: var(--font-head);
+  font-size: clamp(1.3rem, 2.5vw, 2rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+
+.kengo-cloth-sub {
+  margin-top: 6px;
+  font-family: var(--font-tech);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  color: #c9c3b6;
+}
+
+/* Interior Monograph Page Typography */
+.kengo-page-inner {
+  height: 100%;
+  padding: clamp(20px, 3vw, 32px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.kengo-page-photo {
+  background: var(--plaster);
+}
+
+.kengo-page-dark {
+  background: #171614;
+  color: var(--plaster);
+}
+
+.kengo-page-plate-cedar {
+  background: linear-gradient(155deg, #4b3421 0%, #6e4e30 100%);
+  color: var(--plaster);
+}
+
+.kengo-page-plate-stone {
+  background: linear-gradient(155deg, #22272b 0%, #566066 100%);
+  color: var(--plaster);
+}
+
+.kengo-page-dossier {
+  background: #f5f1e8;
+}
+
+.kengo-page-kicker {
+  font-family: var(--font-tech);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  color: var(--vermilion);
+}
+
+.kengo-kicker-light {
+  color: #f0e4d8;
+}
+
+.kengo-page-title {
+  font-family: var(--font-head);
+  font-size: clamp(1.18rem, 2.1vw, 1.65rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--sumi);
+}
+
+.kengo-title-light {
+  color: var(--plaster);
+}
+
+.kengo-page-copy {
+  font-size: 0.84rem;
+  line-height: 1.54;
+  color: var(--ash);
+}
+
+.kengo-copy-light {
+  color: #cbc6bc;
+}
+
+.kengo-page-specs {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--grid-line);
+  font-family: var(--font-tech);
+  font-size: 0.68rem;
+}
+
+.kengo-page-specs dt {
+  color: #5c5752;
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.kengo-page-specs dd {
+  color: var(--sumi);
+  font-weight: 500;
+}
+
+.kengo-leaf-figure {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-block: auto;
+}
+
+.kengo-leaf-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 1px solid var(--sumi);
+}
+
+.kengo-leaf-figure figcaption,
+.kengo-plate-note {
+  font-family: var(--font-tech);
+  font-size: 0.66rem;
+  line-height: 1.4;
+  color: var(--ash);
+}
+
+.kengo-plate-note {
+  color: #f0e4d8;
+  margin-top: auto;
+}
+
+.kengo-leaf-diagram {
+  width: 100%;
+  height: auto;
+  margin-block: auto;
+}
+
+.kengo-phase-list {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.kengo-phase-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(247, 245, 240, 0.16);
+  font-size: 0.82rem;
+}
+
+.kengo-phase-list strong {
+  font-family: var(--font-tech);
+  font-size: 0.7rem;
+  color: #f0e4d8;
+}
+
+.kengo-page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.kengo-book-cta,
+.kengo-book-reset {
+  appearance: none;
+  padding: 8px 12px;
+  font-family: var(--font-tech);
+  font-size: 0.68rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.kengo-book-cta {
+  background: var(--sumi);
+  color: var(--plaster);
+  border: 1px solid var(--sumi);
+}
+
+.kengo-book-cta:hover {
+  background: var(--vermilion);
+  border-color: var(--vermilion);
+}
+
+.kengo-book-reset {
+  background: transparent;
+  color: var(--sumi);
+  border: 1px solid var(--sumi);
+}
+
+.kengo-folio-num {
+  font-family: var(--font-tech);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  color: var(--ash);
+  align-self: flex-end;
+}
+
+.kengo-num-light {
+  color: #d6d1c6;
+}
+
+.kengo-book-hint {
+  margin-top: 14px;
+  text-align: center;
+  font-family: var(--font-tech);
+  font-size: 0.68rem;
+  color: var(--ash);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kengo-book-rig,
+  .kengo-leaf,
+  .kengo-board-left,
+  .kengo-paper-stack-left,
+  .kengo-spine-groove {
+    transition-duration: 0.01ms;
+  }
+}
+
+/* Horizontal Scroll-Snap Plate Filmstrip */
+.kengo-filmstrip-section {
+  padding-block: clamp(48px, 7vh, 80px);
+  border-bottom: 1px solid var(--grid-line);
+}
+
+.kengo-strip-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.kengo-eyebrow {
+  font-family: var(--font-tech);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: var(--vermilion);
+  margin-bottom: 6px;
+}
+
+.kengo-h2 {
+  font-family: var(--font-head);
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.kengo-strip-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.kengo-counter {
+  font-family: var(--font-tech);
+  font-size: 0.78rem;
+  color: var(--ash);
+  margin-right: 6px;
+}
+
+.kengo-step,
+.kengo-scale-btn {
+  appearance: none;
+  min-width: 38px;
+  min-height: 38px;
+  padding-inline: 12px;
+  border: 1px solid var(--sumi);
+  background: transparent;
+  color: var(--sumi);
+  font-family: var(--font-tech);
+  font-size: 0.76rem;
+  cursor: pointer;
+}
+
+.kengo-step:hover,
+.kengo-scale-btn.is-selected {
+  background: var(--sumi);
+  color: var(--plaster);
+}
+
+.kengo-filmstrip {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 0 max(24px, calc((100vw - 1220px) / 2 + 24px)) 20px;
+  scrollbar-width: thin;
+}
+
+.kengo-plate-card {
+  flex: 0 0 min(420px, 84vw);
+  scroll-snap-align: center;
+  border: 1px solid var(--sumi);
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+}
+
+.kengo-plate-art {
+  height: 220px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #ffffff;
+}
+
+.kengo-tone-slate { background: linear-gradient(140deg, #1f2224 0%, #5a6065 100%); }
+.kengo-tone-cedar { background: linear-gradient(140deg, #5d4029 0%, #b99368 100%); }
+.kengo-tone-vermilion { background: linear-gradient(140deg, #191918 0%, #c83722 100%); }
+.kengo-tone-stone { background: linear-gradient(140deg, #3c4246 0%, #8f969c 100%); }
+.kengo-tone-charcoal { background: linear-gradient(140deg, #272420 0%, #6d6459 100%); }
+
+.kengo-plate-num {
+  font-family: var(--font-tech);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+}
+
+.kengo-datum-line {
+  width: 100%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.kengo-plate-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kengo-plate-body h3 {
+  font-family: var(--font-head);
+  font-size: 1.25rem;
+}
+
+.kengo-plate-body p {
+  font-size: 0.86rem;
+  color: var(--ash);
+}
+
+.kengo-sheet-btn {
+  margin-top: 6px;
+  align-self: flex-start;
+  appearance: none;
+  border: 0;
+  border-bottom: 1px solid var(--vermilion);
+  background: transparent;
+  padding: 2px 0;
+  font-family: var(--font-tech);
+  font-size: 0.72rem;
+  color: var(--vermilion);
+  cursor: pointer;
+}
+
+/* Scale-Ratio Drafting Ledger */
+.kengo-scale-section {
+  padding-block: clamp(48px, 7vh, 80px);
+  background: var(--concrete);
+  border-bottom: 1.5px solid var(--sumi);
+}
+
+.kengo-scale-switch {
+  display: flex;
+  gap: 6px;
+}
+
+.kengo-ruler-strip {
+  margin-bottom: 18px;
+  padding: 12px 16px;
+  border: 1px solid var(--sumi);
+  background: var(--plaster);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-tech);
+  font-size: 0.74rem;
+}
+
+.kengo-ruler-svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.kengo-ledger-table {
+  border-top: 2px solid var(--sumi);
+  background: var(--plaster);
+}
+
+.kengo-ledger-row {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr) 88px;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--grid-line);
+  font-family: var(--font-tech);
+  font-size: 0.76rem;
+  align-items: center;
+}
+
+.kengo-ledger-head {
+  font-size: 0.66rem;
+  color: var(--ash);
+  border-bottom: 1px solid var(--sumi);
+}
+
+/* ISO Title-Block Commission Form */
+.kengo-titleblock-section {
+  padding-block: clamp(52px, 8vh, 88px);
+}
+
+.kengo-iso-block {
+  border: 2px solid var(--sumi);
+  background: #ffffff;
+}
+
+.kengo-iso-head {
+  display: grid;
+  grid-template-columns: 1.6fr 0.7fr 0.7fr;
+  border-bottom: 1.5px solid var(--sumi);
+  background: var(--concrete);
+}
+
+.kengo-iso-cell {
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: var(--font-tech);
+  font-size: 0.78rem;
+}
+
+.kengo-iso-cell + .kengo-iso-cell {
+  border-left: 1px solid var(--sumi);
+}
+
+.kengo-cell-key {
+  font-family: var(--font-tech);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  color: var(--ash);
+}
+
+.kengo-iso-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-bottom: 1px solid var(--sumi);
+}
+
+.kengo-iso-single {
+  grid-template-columns: 1fr;
+}
+
+.kengo-iso-input {
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.kengo-iso-input + .kengo-iso-input {
+  border-left: 1px solid var(--sumi);
+}
+
+.kengo-iso-input input,
+.kengo-iso-input select,
+.kengo-iso-input textarea {
+  border: 0;
+  border-bottom: 1px solid var(--grid-line);
+  background: transparent;
+  padding: 8px 0;
+  font-family: var(--font-copy);
+  font-size: 0.94rem;
+  color: var(--sumi);
+  width: 100%;
+}
+
+.kengo-iso-input textarea {
+  resize: vertical;
+}
+
+.kengo-iso-input input:focus-visible,
+.kengo-iso-input select:focus-visible,
+.kengo-iso-input textarea:focus-visible {
+  outline: 2px solid var(--vermilion);
+  outline-offset: 2px;
+}
+
+.kengo-iso-input input:user-invalid,
+.kengo-iso-input textarea:user-invalid {
+  border-bottom-color: var(--vermilion);
+}
+
+.kengo-hp-cell {
+  display: none;
+}
+
+.kengo-iso-foot {
+  padding: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  background: var(--plaster);
+}
+
+.kengo-submit {
+  appearance: none;
+  padding: 11px 22px;
+  border: 1.5px solid var(--sumi);
+  background: var(--sumi);
+  color: var(--plaster);
+  font-family: var(--font-tech);
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.kengo-submit:hover {
+  background: var(--vermilion);
+  border-color: var(--vermilion);
+}
+
+.kengo-submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.kengo-mail-ref {
+  font-family: var(--font-tech);
+  font-size: 0.74rem;
+  color: var(--sumi);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.kengo-status {
+  flex: 1 1 240px;
+  font-family: var(--font-tech);
+  font-size: 0.74rem;
+  color: var(--sumi);
+}
+
+.kengo-status.is-error {
+  color: var(--vermilion);
+}
+
+/* Footer */
+.kengo-footer {
+  border-top: 1.5px solid var(--sumi);
+  padding-block: 20px;
+  font-family: var(--font-tech);
+  font-size: 0.72rem;
+  color: var(--ash);
+}
+
+.kengo-foot-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.kengo-foot-anchor {
+  color: var(--sumi);
+  text-decoration: none;
+}
+
+/* Drawing Sheet Dialog */
+.kengo-dialog {
+  width: min(460px, calc(100vw - 24px));
+  margin: auto;
+  padding: 24px;
+  border: 1.5px solid var(--sumi);
+  background: var(--plaster);
+  color: var(--sumi);
+}
+
+.kengo-dialog::backdrop {
+  background: rgba(20, 20, 19, 0.56);
+}
+
+.kengo-dlg-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.kengo-dlg-dl {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 8px 12px;
+  font-family: var(--font-tech);
+  font-size: 0.78rem;
+  margin-bottom: 16px;
+}
+
+.kengo-dlg-dl dt {
+  color: var(--ash);
+}
+
+.kengo-dlg-summary {
+  font-size: 0.9rem;
+  color: var(--ash);
+}
+
+@media (max-width: 860px) {
+  .kengo-nav,
+  .kengo-coords,
+  .kengo-monogram {
+    display: none;
+  }
+
+  .kengo-iso-head,
+  .kengo-iso-row {
+    grid-template-columns: 1fr;
+  }
+
+  .kengo-iso-cell + .kengo-iso-cell,
+  .kengo-iso-input + .kengo-iso-input {
+    border-left: 0;
+    border-top: 1px solid var(--sumi);
+  }
+
+  .kengo-ledger-row {
+    grid-template-columns: 36px minmax(0, 1fr) 90px;
+  }
+
+  .kengo-ledger-row span:nth-child(3),
+  .kengo-ledger-row span:nth-child(5) {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .kengo-cover {
+    min-height: auto;
+    justify-content: flex-start;
+    gap: 20px;
+  }
+
+  .kengo-book-stage {
+    padding: 0;
+    perspective: none;
+    display: block;
+  }
+
+  .kengo-edge-hit,
+  .kengo-board-left,
+  .kengo-paper-stack-left,
+  .kengo-paper-stack-right,
+  .kengo-spine-groove {
+    display: none;
+  }
+
+  .kengo-book-rig,
+  .kengo-book-stage[data-spread="0"] .kengo-book-rig {
+    width: 100%;
+    aspect-ratio: auto;
+    transform: none;
+    transform-style: flat;
+    filter: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .kengo-book-stage[data-spread] .kengo-leaf,
+  .kengo-endpaper-right {
+    position: static;
+    left: auto;
+    width: 100%;
+    height: auto;
+    transform: none;
+    transform-style: flat;
+    display: none;
+  }
+
+  .kengo-face {
+    position: static;
+    transform: none;
+    backface-visibility: visible;
+    box-shadow: none;
+    border: 1px solid var(--sumi);
+  }
+
+  .kengo-face-front,
+  .kengo-face-back {
+    display: none;
+    transform: none;
+  }
+
+  .kengo-book-stage[data-spread="0"] .kengo-leaf-1,
+  .kengo-book-stage[data-spread="0"] .kengo-leaf-1 .kengo-face-front { display: block; }
+
+  .kengo-book-stage[data-spread="1"] .kengo-leaf-1,
+  .kengo-book-stage[data-spread="1"] .kengo-leaf-1 .kengo-face-back,
+  .kengo-book-stage[data-spread="1"] .kengo-leaf-2,
+  .kengo-book-stage[data-spread="1"] .kengo-leaf-2 .kengo-face-front { display: block; }
+
+  .kengo-book-stage[data-spread="2"] .kengo-leaf-2,
+  .kengo-book-stage[data-spread="2"] .kengo-leaf-2 .kengo-face-back,
+  .kengo-book-stage[data-spread="2"] .kengo-leaf-3,
+  .kengo-book-stage[data-spread="2"] .kengo-leaf-3 .kengo-face-front { display: block; }
+
+  .kengo-book-stage[data-spread="3"] .kengo-leaf-3,
+  .kengo-book-stage[data-spread="3"] .kengo-leaf-3 .kengo-face-back,
+  .kengo-book-stage[data-spread="3"] .kengo-leaf-4,
+  .kengo-book-stage[data-spread="3"] .kengo-leaf-4 .kengo-face-front { display: block; }
+
+  .kengo-book-stage[data-spread="4"] .kengo-leaf-4,
+  .kengo-book-stage[data-spread="4"] .kengo-leaf-4 .kengo-face-back,
+  .kengo-book-stage[data-spread="4"] .kengo-endpaper-right { display: block; }
+
+  .kengo-page-specs {
+    grid-template-columns: 1fr;
+  }
+}

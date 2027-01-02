@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://originzero.art/sitemap.xml
+Sitemap: https://audit.originzero.art/sitemap.xml

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kinetic Reel · Video &amp; Motion Art Concept | originZero.Art</title>
+  <meta name="description" content="AI-generated motion design Art concept showcasing an inline H.264 MP4 reel, chapter scrubber, speed controls, aspect-ratio frame mask switcher, and client-adaptable layout model.">
+  <link rel="canonical" href="https://originzero.art/work/video/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="vd-body">
+  <header class="vd-head">
+    <div class="vd-head-in">
+      <a href="https://originzero.art/" class="vd-home">&larr; originZero.Art</a>
+      <span class="vd-label">KINETIC REEL // VIDEO CONCEPT</span>
+      <nav class="vd-nav" aria-label="Reel sections">
+        <a href="#screening">Player</a>
+        <a href="#scenes">Storyboard</a>
+        <a href="#dispatch">Adapt</a>
+      </nav>
+      <a href="#dispatch" class="vd-cta-mini">Inquire</a>
+    </div>
+  </header>
+
+  <main class="vd-wrap">
+    <div class="vd-disclaimer" role="note">
+      <strong>ART CONCEPT · 100% AI-GENERATED:</strong> This video page is an illustrative layout model only, adaptable to deterministic websites built on verified client-supplied footage and facts. originZero.Art accepts no liability for the accuracy of displayed sample metadata or AI visuals.
+    </div>
+
+    <section class="vd-top" aria-labelledby="vd-title">
+      <p class="vd-kicker">VIDEO &amp; MOTION DIRECTION</p>
+      <h1 id="vd-title">Short-Form Motion That Holds the Frame Without Noise.</h1>
+      <p class="vd-sub">Watch a 13-second, 1280x720 H.264 motion reel composited from three original AI-generated frames with smooth dolly pacing, subtle grain, and a procedural stereo bed. Starts muted by default.</p>
+    </section>
+
+    <section id="screening" class="vd-player-sec" aria-label="Interactive video player">
+      <div class="vd-frame-shell" id="vd-shell" data-aspect="16:9">
+        <video id="vd-video" class="vd-video" src="assets/reel.mp4" poster="assets/hero.jpg" preload="metadata" playsinline muted loop></video>
+      </div>
+
+      <div class="vd-controls-bar">
+        <div class="vd-btn-group">
+          <button type="button" id="vd-play" class="vd-btn-main" aria-pressed="false">Play Reel</button>
+          <button type="button" id="vd-mute" class="vd-btn-sub" aria-pressed="true">Unmute</button>
+        </div>
+        <div class="vd-scrub-wrap">
+          <span id="vd-tc" class="vd-tc">00:00 / 00:13</span>
+          <input id="vd-seek" type="range" min="0" max="100" value="0" aria-label="Seek reel time">
+        </div>
+        <div class="vd-btn-group" role="group" aria-label="Playback speed">
+          <button type="button" class="vd-rate" data-rate="0.5" aria-pressed="false">0.5x</button>
+          <button type="button" class="vd-rate is-live" data-rate="1" aria-pressed="true">1x</button>
+          <button type="button" class="vd-rate" data-rate="1.5" aria-pressed="false">1.5x</button>
+        </div>
+      </div>
+
+      <div class="vd-aspect-bar" role="group" aria-label="Frame aspect ratio preview">
+        <span class="vd-kicker">ASPECT MASK:</span>
+        <button type="button" class="vd-asp is-live" data-aspect="16:9" aria-pressed="true">16:9</button>
+        <button type="button" class="vd-asp" data-aspect="4:3" aria-pressed="false">4:3</button>
+        <button type="button" class="vd-asp" data-aspect="1:1" aria-pressed="false">1:1</button>
+        <button type="button" class="vd-asp" data-aspect="9:16" aria-pressed="false">9:16</button>
+      </div>
+      <p id="vd-status" class="vd-status" role="status" aria-live="polite">Paused and muted by default. Click Play Reel or pick a chapter plate below.</p>
+    </section>
+
+    <section id="scenes" class="vd-scenes" aria-labelledby="vd-sc-h2">
+      <h2 id="vd-sc-h2">Three-Chapter Storyboard Jump</h2>
+      <div class="vd-scene-grid">
+        <button type="button" class="vd-scene-card" data-jump="0">
+          <img src="assets/s1-t.jpg" alt="Smoked obsidian glass ribbons above mirror water" width="480" height="270">
+          <div><span>00:00</span><strong>Shot 01 · Obsidian Ribbons</strong></div>
+        </button>
+        <button type="button" class="vd-scene-card" data-jump="4.2">
+          <img src="assets/s2-t.jpg" alt="Brushed titanium kinetic prism rings with slit light" width="480" height="270">
+          <div><span>00:04</span><strong>Shot 02 · Kinetic Rings</strong></div>
+        </button>
+        <button type="button" class="vd-scene-card" data-jump="8.2">
+          <img src="assets/s3-t.jpg" alt="Concrete courtyard with glowing amber light column" width="480" height="270">
+          <div><span>00:08</span><strong>Shot 03 · Amber Courtyard</strong></div>
+        </button>
+      </div>
+    </section>
+
+    <section id="dispatch" class="vd-dispatch" aria-labelledby="vd-disp-h2">
+      <div class="vd-disp-copy">
+        <p class="vd-kicker">ADAPT FOR DETERMINISTIC PRODUCTION</p>
+        <h2 id="vd-disp-h2">Swap AI Demo Clips for Client Footage</h2>
+        <p>Keep this responsive video stage, chapter scrubber, and aspect-mask inspector while swapping in your approved brand reel and verified specifications. Email <a href="mailto:contact@originzero.art" class="vd-mail">contact@originzero.art</a>.</p>
+      </div>
+      <form id="vd-form" class="vd-form" method="post" action="/api/contact" novalidate>
+        <label>Name<input name="name" type="text" required placeholder="Your name"></label>
+        <label>Email<input name="email" type="email" required placeholder="you@example.com"></label>
+        <input class="vd-hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label>Video Brief<textarea name="message" rows="4" required placeholder="Target deliverables, duration, aspect ratios, and deadline..."></textarea></label>
+        <button type="submit" class="vd-btn-main">Send Video Brief</button>
+        <p id="vd-form-msg" class="vd-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="vd-foot">
+    <div class="vd-foot-in">
+      <a href="https://originzero.art/" class="vd-home">&larr; Back to originZero.Art</a>
+      <span>Art concept only (100% AI-generated visuals/copy + procedural MP4). Replace with verified client content; zero liability assumed.</span>
+    </div>
+  </footer>
+  <noscript><p class="vd-noscript">Video playback controls require JavaScript. Direct contact: contact@originzero.art.</p></noscript>
+  <script src="app.js" defer></script>
+</body>
+</html>

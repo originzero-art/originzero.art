@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Topology · Clos &amp; Consensus | originZero.Art</title>
+  <meta name="description" content="Prussian blueprint workbench for RFC 7938 BGP Clos fabrics, RFC 8950 unnumbered IPv6 nexthops, Ultra Ethernet Consortium UEC 1.0 vs RoCEv2 PFC, Katran DSR Maglev hashing, Raft quorum math, and PTPv2/HLC timing.">
+  <link rel="canonical" href="https://originzero.art/work/topology/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preload" href="/fonts/syne.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body class="tp-shell">
+  <a class="tp-jump" href="#tp-stage">Jump to fabric blueprint</a>
+
+  <header class="tp-bar">
+    <div class="tp-bar-wrap">
+      <a class="tp-home-mark" href="https://originzero.art/">
+        <span class="tp-cube" aria-hidden="true"></span>
+        <span>originZero.Art</span>
+      </a>
+      <span class="tp-plate">PRUSSIAN PLATE L3-L2 · CLOS &amp; CONSENSUS</span>
+      <nav class="tp-links" aria-label="Primary">
+        <a href="#tp-stage">Fabric Lab</a>
+        <a href="#tp-matrix">Architecture</a>
+        <a href="#tp-quorum">Raft &amp; Time</a>
+        <a href="#tp-dispatch">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <noscript>
+      <p class="tp-wrap">Interactive Clos fabric and Raft quorum simulators require JavaScript. For direct inquiries, email <a href="mailto:contact@originzero.art">contact@originzero.art</a>.</p>
+    </noscript>
+    <section class="tp-opening" aria-labelledby="tp-h1">
+      <div class="tp-opening-wrap">
+        <div class="tp-opening-grid">
+          <div>
+            <p class="tp-eyebrow">ULTRA ETHERNET 1.0 · RFC 7938 CLOS · RAFT QUORUM</p>
+            <h1 id="tp-h1" class="tp-h1">Deterministic Fabrics Under Failure</h1>
+            <p class="tp-intro">
+              Modern AI and cloud clusters fail on tail latency and pause-frame storms, not average link speed. Inspect how UEC 1.0 packet spraying replaces brittle RoCEv2 PFC, tilt the leaf-spine fabric into an exploded 3D isometric stack, click live cables to simulate cuts, and model Raft quorum fault tolerance.
+            </p>
+          </div>
+          <figure class="tp-dossier-plate">
+            <div class="tp-dossier-frame">
+              <img
+                class="tp-hero-img"
+                src="assets/hero.jpg"
+                alt="Isometric Prussian-blue crystal Clos network lattice showing four spine glass blocks interconnected by golden optical fiber strands to eight leaf blocks"
+                width="1200"
+                height="675"
+                decoding="async"
+                fetchpriority="high"
+              >
+            </div>
+            <figcaption class="tp-dossier-caption">
+              <span>PLATE 01 // 4x8 OPTICAL CLOS LATTICE</span>
+              <span>Isometric crystal reference · golden trunks depict full-mesh ECMP / UET spraying.</span>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="tp-metrics-strip">
+          <div class="tp-stat">
+            <span class="tp-stat-k">Maglev Ring</span>
+            <strong class="tp-stat-v">M = 65,537</strong>
+          </div>
+          <div class="tp-stat">
+            <span class="tp-stat-k">Leaf-Spine Routing</span>
+            <strong class="tp-stat-v">RFC 7938 / 8950</strong>
+          </div>
+          <div class="tp-stat">
+            <span class="tp-stat-k">Transport Target</span>
+            <strong class="tp-stat-v">UEC 1.0 / UET</strong>
+          </div>
+          <div class="tp-stat">
+            <span class="tp-stat-k">Clock Discipline</span>
+            <strong class="tp-stat-v">PTPv2 + HLC</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tp-stage" class="tp-stage-band" aria-labelledby="tp-stage-h">
+      <div class="tp-wrap">
+        <div class="tp-stage-top">
+          <div>
+            <p class="tp-eyebrow">INTERACTIVE LEAF-SPINE BOARD</p>
+            <h2 id="tp-stage-h">4-Spine × 4-Leaf Folded Clos Simulator</h2>
+            <p class="tp-caption">Click any cable on the blueprint (or use the keyboard button strip below) to cut or restore links. Toggle UEC 1.0 vs RoCEv2 PFC to compare illustrative p99 tail-latency model curves under link loss.</p>
+          </div>
+
+          <div class="tp-stage-controls">
+            <div class="tp-view-controls" role="group" aria-label="Blueprint projection mode">
+              <button type="button" id="tp-btn-flat" class="tp-toggle tp-view-active" aria-pressed="true">Flat View</button>
+              <button type="button" id="tp-btn-iso" class="tp-toggle" aria-pressed="false">3D Isometric</button>
+            </div>
+
+            <div class="tp-mode-controls" role="group" aria-label="Transport congestion protocol">
+              <button type="button" id="tp-btn-uec" class="tp-toggle tp-active" aria-pressed="true">UEC 1.0 Spraying</button>
+              <button type="button" id="tp-btn-roce" class="tp-toggle" aria-pressed="false">RoCEv2 + PFC</button>
+              <button type="button" id="tp-btn-reset" class="tp-toggle tp-reset">Restore All Links</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="tp-iso-stage" class="tp-iso-stage">
+          <div class="tp-iso-hud" aria-hidden="true">
+            <span class="tp-iso-chip">Z+0 · Optical Spine-Leaf Plane</span>
+            <span class="tp-iso-chip">Z-16 · Routing Substrate Grid</span>
+            <span class="tp-iso-chip">Z-34 · Ground Projection</span>
+          </div>
+          <div class="tp-iso-plane">
+            <div class="tp-blueprint-frame">
+              <svg id="tp-fabric-svg" class="tp-svg" viewBox="0 0 960 390" role="img" aria-labelledby="tp-svg-t tp-svg-d">
+                <title id="tp-svg-t">Interactive 4-by-4 Clos Leaf-Spine Fabric</title>
+                <desc id="tp-svg-d">Click any diagonal link between Spine 1 through 4 and Leaf 1 through 4 to simulate a fiber cut and recompute surviving bisection bandwidth and p99 tail latency.</desc>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="tp-telemetry" aria-live="polite">
+          <div class="tp-t-cell">
+            <span class="tp-t-label">Surviving Links</span>
+            <strong id="tp-out-links">16 / 16</strong>
+          </div>
+          <div class="tp-t-cell">
+            <span class="tp-t-label">Bidir Bisection BW</span>
+            <strong id="tp-out-bw">12.8 Tbps bidir (100%)</strong>
+          </div>
+          <div class="tp-t-cell">
+            <span class="tp-t-label">Active Fabric Mode</span>
+            <strong id="tp-out-mode">UEC 1.0 · UET</strong>
+          </div>
+          <div class="tp-t-cell tp-t-highlight">
+            <span class="tp-t-label">Model p99 Latency (illustrative)</span>
+            <strong id="tp-out-p99">18 us</strong>
+          </div>
+        </div>
+
+        <p id="tp-fabric-msg" class="tp-fabric-note">12.8 Tbps bidirectional bisection (6.4 Tbps unidirectional cut) across 16 x 800G optical trunks. UEC 1.0 sprays packets across every available spine path with zero head-of-line pause blocking.</p>
+
+        <details class="tp-kbd-drawer">
+          <summary>Keyboard link-cut controls (all 16 trunks)</summary>
+          <div id="tp-link-buttons" class="tp-link-grid"></div>
+        </details>
+      </div>
+    </section>
+
+    <section id="tp-matrix" class="tp-wrap tp-block" aria-labelledby="tp-matrix-h">
+      <p class="tp-eyebrow">VERIFIED FABRIC SPECIFICATIONS</p>
+      <h2 id="tp-matrix-h">Control Plane, Load Balancing &amp; Transport Stack</h2>
+
+      <div class="tp-bento">
+        <article class="tp-cell">
+          <span class="tp-index">01</span>
+          <h3>UEC 1.0 &amp; UET Transport</h3>
+          <p>Ultra Ethernet Transport splits Packet Delivery (PDS) from Semantic state (SES), accepting out-of-order frames directly into host memory without RoCEv2 lossless PFC pause storms or priority deadlocks.</p>
+          <p class="tp-meta">Requires UET-capable NIC/ASIC silicon · receiver-driven credit pacing · link-layer retry (LLR).</p>
+        </article>
+
+        <article class="tp-cell">
+          <span class="tp-index">02</span>
+          <h3>RFC 7938 eBGP Clos</h3>
+          <p>Every spine shares one private ASN while each leaf rack runs a distinct ASN. Eliminating iBGP route reflectors prevents path hunting, enforces strict loop detection, and speeds convergence on cut events.</p>
+          <p class="tp-meta">4-byte ASNs (4200000000+) · avoid <code>allowas-in</code> leaks; rotate ECMP hash seeds to prevent polarization.</p>
+        </article>
+
+        <article class="tp-cell">
+          <span class="tp-index">03</span>
+          <h3>RFC 8950 Unnumbered IPv6</h3>
+          <p>Extended Next Hop advertises IPv4 prefixes over IPv6 link-local nexthops. Removes thousands of /31 transit subnets from automation pipelines and eliminates address-allocation drift across racks.</p>
+          <p class="tp-meta">BGP capability code 5 · zero IPv4 fabric point-to-point addresses.</p>
+        </article>
+
+        <article class="tp-cell">
+          <span class="tp-index">04</span>
+          <h3>Anycast, Katran DSR &amp; Maglev</h3>
+          <p>Edge PoPs announce <code>198.51.100.10/32</code> and <code>2001:db8:cafe::10/128</code> via Anycast. Katran XDP encapsulates ingress in IPIP/GUE for Direct Server Return, keeping heavy egress off load balancers.</p>
+          <p class="tp-meta">Maglev M = 65,537 bounds flow remapping (expect minor churn on weight changes). Set <code>rp_filter=2</code> or <code>0</code>: strict <code>rp_filter=1</code> drops DSR replies.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="tp-quorum" class="tp-quorum-band" aria-labelledby="tp-quorum-h">
+      <div class="tp-wrap">
+        <div class="tp-quorum-layout">
+          <div class="tp-quorum-left">
+            <p class="tp-eyebrow">DISTRIBUTED CONSENSUS &amp; TIME</p>
+            <h2 id="tp-quorum-h">Raft Quorum &amp; Failure-Tolerance Lab</h2>
+            <p class="tp-caption">Slide cluster size <code>N</code> to inspect strict majority math, safe failure budget, and why even node counts burn extra replica cost without gaining fault tolerance.</p>
+
+            <div class="tp-slider-box">
+              <div class="tp-slider-head">
+                <label for="tp-node-slider">Consensus voters (N)</label>
+                <output id="tp-node-val" for="tp-node-slider">5</output>
+              </div>
+              <input id="tp-node-slider" type="range" min="1" max="11" step="1" value="5">
+            </div>
+
+            <div class="tp-raft-dots" id="tp-raft-dots" aria-label="Cluster voter nodes"></div>
+
+            <dl class="tp-raft-readout" aria-live="polite">
+              <div>
+                <dt>Quorum floor(N/2) + 1</dt>
+                <dd id="tp-out-quorum">3</dd>
+              </div>
+              <div>
+                <dt>Fault Tolerance (F)</dt>
+                <dd id="tp-out-fault">2</dd>
+              </div>
+              <div>
+                <dt>Efficiency Rating</dt>
+                <dd id="tp-out-eff">Optimal (Odd)</dd>
+              </div>
+            </dl>
+            <p id="tp-raft-advice" class="tp-fabric-note">5 voters tolerate 2 simultaneous failures with 3 needed to commit. Standard baseline for etcd and control-plane state.</p>
+          </div>
+
+          <div class="tp-quorum-right">
+            <article class="tp-subcard">
+              <h3>PreVote &amp; CheckQuorum</h3>
+              <p>A partitioned node cannot increment its Raft term and disrupt a healthy leader upon reconnect. It first queries peers in a speculative <code>PreVote</code> round, while <code>CheckQuorum</code> steps down leaders that lose majority heartbeats (note: asymmetric partitions still require careful election-timeout tuning).</p>
+            </article>
+            <article class="tp-subcard">
+              <h3>ReadIndex (Linearizable Reads)</h3>
+              <p>Leaders record current <code>commitIndex</code>, confirm authority via lightweight heartbeat quorum, and serve reads once <code>appliedIndex &ge; readIndex</code>: zero fsync write penalty on read-heavy workloads.</p>
+            </article>
+            <article class="tp-subcard">
+              <h3>HLC &amp; IEEE 1588 PTPv2</h3>
+              <p>Hybrid Logical Clocks pair physical time (<code>pt</code>) with a causal counter (<code>l</code>), keeping happens-before ordering intact across clock skew while hardware PTPv2 cuts drift from milliseconds to sub-microseconds.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tp-dispatch" class="tp-wrap tp-block" aria-labelledby="tp-contact-h">
+      <div class="tp-dispatch-grid">
+        <div>
+          <p class="tp-eyebrow">FABRIC BRIEFING</p>
+          <h2 id="tp-contact-h">Fabric &amp; Distributed Consensus Inquiry</h2>
+          <p class="tp-caption">Scope a Clos redesign, UEC 1.0 migration readiness audit, or Raft/etcd quorum review under Mutual NDA.</p>
+          <p class="tp-mail">Fallback email: <a href="mailto:contact@originzero.art">contact@originzero.art</a></p>
+        </div>
+
+        <form id="tp-contact-form" class="tp-form" method="post" action="/api/contact" novalidate>
+          <div class="tp-trap" aria-hidden="true">
+            <label for="tp-website">Do not complete</label>
+            <input id="tp-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <label class="tp-label">
+            <span>Name</span>
+            <input name="name" type="text" required minlength="2" maxlength="120" autocomplete="name" placeholder="Jordan Lee">
+          </label>
+
+          <label class="tp-label">
+            <span>Email</span>
+            <input name="email" type="email" required maxlength="180" autocomplete="email" placeholder="jordan@example.org">
+          </label>
+
+          <label class="tp-label">
+            <span>Fabric &amp; consensus requirements</span>
+            <textarea name="message" rows="4" required minlength="12" maxlength="3000" placeholder="Rack count, spine oversubscription ratio, RoCEv2 pain points, or Raft quorum topology..."></textarea>
+          </label>
+
+          <button type="submit" class="tp-submit">Send Topology Inquiry</button>
+          <p id="tp-form-status" class="tp-form-status" aria-live="polite" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="tp-foot">
+    <div class="tp-bar-wrap">
+      <span>originZero.Art · Topology · Clos &amp; Consensus</span>
+      <a href="https://originzero.art/">Back to originZero.Art</a>
+    </div>
+    <span>Art concept fabric (100% AI-generated models); calibrate with real switch hardware. No liability assumed.</span>
+</footer>
+</body>
+</html>

@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zero-Trust Runtime &amp; Purple Team SOC | originZero.Art</title>
+  <meta name="description" content="Tactical SOC deck covering synchronous Tetragon BPF LSM TracingPolicy enforcement, io_uring and memfd_create defenses, closed-loop Purple Team, SLSA Level 3 DSSE attestations, and WebAuthn 37-byte wire format.">
+  <link rel="canonical" href="https://originzero.art/work/security/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="sd-body">
+  <header class="sd-ribbon-bar">
+    <div class="sd-ribbon-left">
+      <a class="sd-rtb-link" href="https://originzero.art/">[ &lt;- originZero.Art ]</a>
+      <span class="sd-status-chip"><span class="sd-led" aria-hidden="true"></span>KERNEL LSM ARMED</span>
+    </div>
+    <div class="sd-ribbon-mid">
+      <span class="sd-mono-tag">DECK: L7-L1 RUNTIME</span>
+      <span class="sd-mono-tag">TESTNET: 203.0.113.0/24</span>
+      <span class="sd-mono-tag">MODE: AUTHORIZED DEFENSE</span>
+    </div>
+    <nav class="sd-ribbon-nav" aria-label="SOC sections">
+      <a href="#sd-triad">Matrix</a>
+      <a href="#sd-stack-3d">3D Stack</a>
+      <a href="#sd-forge">Policy Forge</a>
+      <a href="#sd-wire">Wire Format</a>
+      <a href="#sd-intake">Review Intake</a>
+    </nav>
+  </header>
+
+  <main class="sd-deck">
+    <section class="sd-hero-strip">
+      <div class="sd-hero-left">
+        <div class="sd-hero-copy">
+          <p class="sd-kicker">originZero.Art · ZERO-TRUST RUNTIME &amp; PURPLE TEAM · 2026-2027</p>
+          <h1>Synchronous Kernel Enforcement. Closed-Loop Purple Defense.</h1>
+          <p class="sd-hero-lead">Stop post-facto log chasing. Pair synchronous BPF LSM <code>TracingPolicy</code> hooks with SLSA Level 3 provenance and continuous ATT&amp;CK, ATLAS, and OWASP Agentic regression suites that compile straight into Sigma CI and YARA-X rules.</p>
+        </div>
+        <div class="sd-hero-readout" aria-label="Defense baseline telemetry">
+          <div class="sd-readout-cell">
+            <span>ENFORCEMENT</span>
+            <strong>BPF LSM (Sync)</strong>
+          </div>
+          <div class="sd-readout-cell">
+            <span>SUPPLY CHAIN</span>
+            <strong>SLSA L3 + DSSE</strong>
+          </div>
+          <div class="sd-readout-cell">
+            <span>AUTH HEADER</span>
+            <strong>37 B WebAuthn</strong>
+          </div>
+          <div class="sd-readout-cell">
+            <span>DETECTION CI</span>
+            <strong>Sigma + YARA-X</strong>
+          </div>
+        </div>
+      </div>
+
+      <figure class="sd-vault-plate">
+        <div class="sd-vault-frame">
+          <img class="sd-vault-img" src="assets/hero.jpg" alt="Precision anodized steel vault interlocking plates crossed by a sharp crimson laser plane with recessed amber status indicators." width="1200" height="675" loading="eager" fetchpriority="high" decoding="async">
+        </div>
+        <figcaption class="sd-vault-caption">
+          <span class="sd-vault-ref">SEAL 00 · LSM LASER PLANE</span>
+          <span>Synchronous kernel security boundary inspecting copied kernel objects to eliminate path-swap kprobe TOCTOU races; pair with stdin and hardlink controls.</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="sd-triad" class="sd-section">
+      <div class="sd-sec-head">
+        <span class="sd-sec-code">01 / TRIAD</span>
+        <h2>Threat / Detection / Enforcement Matrix</h2>
+      </div>
+      <div class="sd-triad-board">
+        <article class="sd-lane sd-lane-threat">
+          <header class="sd-lane-head">
+            <span class="sd-lane-dot" aria-hidden="true"></span>
+            <h3>THREAT SURFACE</h3>
+          </header>
+          <ul class="sd-lane-list">
+            <li>
+              <strong>Async kprobe TOCTOU Races</strong>
+              <p>User-space pointer inspection via raw kprobes reads mutable memory after check time, allowing path swap or symlink evasion before kernel execution completes.</p>
+            </li>
+            <li>
+              <strong>io_uring &amp; memfd_create Blind Spots</strong>
+              <p>Ring-buffer submissions bypass naive syscall-name monitors; anonymous fileless binaries execute directly from RAM via <code>memfd_create</code> without touching overlayfs.</p>
+            </li>
+            <li>
+              <strong>Untrusted AI Tool Execution</strong>
+              <p>Indirect prompt injection inside agent tool pipelines tries to exfiltrate credentials, spawn shells, or reach internal RFC 5737 metadata ranges such as <code>192.0.2.1</code>.</p>
+            </li>
+          </ul>
+        </article>
+
+        <article class="sd-lane sd-lane-detect">
+          <header class="sd-lane-head">
+            <span class="sd-lane-dot" aria-hidden="true"></span>
+            <h3>DETECTION PIPELINE</h3>
+          </header>
+          <ul class="sd-lane-list">
+            <li>
+              <strong>MITRE ATT&amp;CK + ATLAS + OWASP Agentic</strong>
+              <p>Authorized lab emulations exercise classic host lateral movement alongside model extraction, prompt injection, and agentic tool abuse in isolated sandboxes.</p>
+            </li>
+            <li>
+              <strong>Sigma CI Validation</strong>
+              <p>Every emulated technique closes into a versioned Sigma rule tested automatically against captured telemetry before promotion to production SIEM pipelines.</p>
+            </li>
+            <li>
+              <strong>YARA-X SIMD Scanning</strong>
+              <p>Compiled Rust-backed YARA-X rules run high-throughput SIMD byte matching across staging artifacts, unpacked scripts, and volatile memory dumps.</p>
+            </li>
+          </ul>
+        </article>
+
+        <article class="sd-lane sd-lane-enforce">
+          <header class="sd-lane-head">
+            <span class="sd-lane-dot" aria-hidden="true"></span>
+            <h3>KERNEL ENFORCEMENT</h3>
+          </header>
+          <ul class="sd-lane-list">
+            <li>
+              <strong>BPF LSM Hooks (Scoped TOCTOU Defense)</strong>
+              <p>Tetragon attaches synchronously at <code>bprm_check_security</code>, <code>security_file_open</code>, and <code>security_socket_connect</code> after kernel argument copying, eliminating path-swap TOCTOU races with <code>Override</code> or <code>Sigkill</code>. Scope caveat: script-interpreter stdin execution (e.g. <code>python -</code>) and hardlink aliasing require separate policy/inode checks. Verify loaded policies with <code>tetra tracingpolicy list</code>.</p>
+            </li>
+            <li>
+              <strong>Zero-Trust AI Tool Sandboxes</strong>
+              <p>Isolate MCP tool workers in unprivileged user namespaces, read-only rootfs, dropped capabilities, and strict egress allowlists pinned to verified endpoints.</p>
+            </li>
+            <li>
+              <strong>SLSA Level 3 + Sigstore DSSE</strong>
+              <p>Ephemeral isolated builders sign in-toto DSSE provenance envelopes recorded in immutable transparency logs. For air-gapped verification, validate offline bundles against a TUF-pinned root and Rekor inclusion proof via <code>cosign verify</code>.</p>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="sd-stack-3d" class="sd-section sd-depth-section" aria-labelledby="sd-stack-heading">
+      <div class="sd-depth-header">
+        <div class="sd-sec-head sd-depth-head">
+          <span class="sd-sec-code">01B / KILL-CHAIN DEPTH</span>
+          <h2 id="sd-stack-heading">Defense-Layer Depth Stack (User Space -&gt; Hardware TPM)</h2>
+        </div>
+        <div class="sd-view-toggle" role="group" aria-label="Stack projection mode">
+          <button type="button" class="sd-view-btn" data-sd-view="flat" aria-pressed="false">Flat View</button>
+          <button type="button" class="sd-view-btn" data-sd-view="exploded" aria-pressed="true">3D Stack</button>
+        </div>
+      </div>
+      <p class="sd-sec-sub">Toggle projection to explode the four synchronous enforcement planes along the Z-axis. Select any plane to inspect its runtime control contract and bypass defense.</p>
+
+      <div class="sd-depth-layout">
+        <div class="sd-plane-viewport">
+          <div id="sd-plane-stage" class="sd-plane-stage" data-view="exploded" role="group" aria-label="Four defense architecture layers">
+            <button type="button" class="sd-plane sd-plane-user" data-sd-layer="userspace" aria-pressed="false">
+              <span class="sd-plane-idx">PLANE 04</span>
+              <strong>User Space</strong>
+              <span class="sd-plane-spec">Read-only rootfs · Drop ALL caps · MCP sandboxes</span>
+            </button>
+            <button type="button" class="sd-plane sd-plane-syscall" data-sd-layer="syscall" aria-pressed="false">
+              <span class="sd-plane-idx">PLANE 03</span>
+              <strong>Syscall Boundary</strong>
+              <span class="sd-plane-spec">Seccomp BPF · Deny io_uring_setup · Namespace fence</span>
+            </button>
+            <button type="button" class="sd-plane sd-plane-lsm" data-sd-layer="bpflsm" aria-pressed="true">
+              <span class="sd-plane-idx">PLANE 02 · LASER GATE</span>
+              <strong>Kernel BPF LSM</strong>
+              <span class="sd-plane-spec">bprm_check_security · file_open · socket_connect</span>
+            </button>
+            <button type="button" class="sd-plane sd-plane-tpm" data-sd-layer="tpm" aria-pressed="false">
+              <span class="sd-plane-idx">PLANE 01</span>
+              <strong>Hardware TPM</strong>
+              <span class="sd-plane-spec">TPM 2.0 PCR Quote · 37 B WebAuthn · SLSA L3 root</span>
+            </button>
+          </div>
+        </div>
+
+        <aside class="sd-plane-inspector" aria-live="polite" aria-atomic="true">
+          <div class="sd-insp-top">
+            <span id="sd-insp-code" class="sd-insp-code">PLANE 02 / ENFORCED</span>
+            <span id="sd-insp-badge" class="sd-insp-badge" data-tone="crimson">SYNC LSM</span>
+          </div>
+          <h3 id="sd-insp-title">Kernel BPF LSM</h3>
+          <p id="sd-insp-body">Executes inline inside kernel security hooks after argument copy, eliminating path-swap TOCTOU races and terminating anonymous memfd binaries with Override (-EPERM) or Sigkill. Script-interpreter stdin and hardlink aliasing require complementary controls.</p>
+          <dl class="sd-insp-meta">
+            <div>
+              <dt>Primary Guarantee</dt>
+              <dd id="sd-insp-guarantee">No path-swap TOCTOU window</dd>
+            </div>
+            <div>
+              <dt>Reference Standard</dt>
+              <dd id="sd-insp-std">Tetragon TracingPolicy v1alpha1</dd>
+            </div>
+            <div>
+              <dt>Failure Response</dt>
+              <dd id="sd-insp-action">Sigkill + -EPERM Override</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section id="sd-forge" class="sd-section">
+      <div class="sd-sec-head">
+        <span class="sd-sec-code">02 / POLICY FORGE</span>
+        <h2>Purple Team Attack-Vector -&gt; Tetragon BPF LSM TracingPolicy Generator</h2>
+      </div>
+      <p class="sd-sec-sub">Select an authorized attack scenario to inspect its framework mapping, kernel hook rationale, D3FEND countermeasure, and a copyable Tetragon <code>TracingPolicy</code> YAML baseline.</p>
+
+      <div class="sd-forge-shell">
+        <div class="sd-forge-left">
+          <div class="sd-vector-picker" role="radiogroup" aria-label="Attack scenarios">
+            <button type="button" class="sd-vec-btn" data-vector="memfd_exec" aria-pressed="true">memfd_exec · Fileless Binary</button>
+            <button type="button" class="sd-vec-btn" data-vector="io_uring_escape" aria-pressed="false">io_uring_escape · Ring Bypass</button>
+            <button type="button" class="sd-vec-btn" data-vector="mcp_prompt_exfil" aria-pressed="false">mcp_prompt_exfil · Agent Egress</button>
+            <button type="button" class="sd-vec-btn" data-vector="untrusted_binary" aria-pressed="false">untrusted_binary · Unsigned Exec</button>
+            <button type="button" class="sd-vec-btn" data-vector="kprobe_toctou" aria-pressed="false">kprobe_toctou · Sensitive Open</button>
+          </div>
+
+          <div class="sd-mapping-box" aria-live="polite" aria-atomic="true">
+            <dl class="sd-map-grid">
+              <div>
+                <dt>ATT&amp;CK / ATLAS / OWASP</dt>
+                <dd id="sd-map-attack">T1620 · Reflective Code Loading</dd>
+              </div>
+              <div>
+                <dt>Kernel Hook Point</dt>
+                <dd id="sd-map-hook">lsm/bprm_check_security</dd>
+              </div>
+              <div>
+                <dt>D3FEND Control</dt>
+                <dd id="sd-map-d3fend">D3-EAL · Executable Allowlisting</dd>
+              </div>
+              <div>
+                <dt>Sigma / Action</dt>
+                <dd id="sd-map-action">Sigkill + -EPERM Override</dd>
+              </div>
+            </dl>
+            <p id="sd-map-rationale" class="sd-map-rationale">Inspects resolved kernel bprm binary path inside bprm_check_security after kernel copy, blocking anonymous memfd executions before userspace handoff.</p>
+          </div>
+        </div>
+
+        <div class="sd-yaml-panel">
+          <div class="sd-yaml-bar">
+            <span id="sd-yaml-title">policy-block-memfd-exec.yaml</span>
+            <button id="sd-copy-btn" type="button" class="sd-copy-btn">Copy YAML</button>
+          </div>
+          <pre class="sd-yaml-pre"><code id="sd-yaml-code"></code></pre>
+          <span id="sd-copy-status" class="sd-copy-status" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="sd-wire" class="sd-section">
+      <div class="sd-sec-head">
+        <span class="sd-sec-code">03 / CRYPTOGRAPHIC CUSTODY</span>
+        <h2>WebAuthn FIDO2 37-Byte Header &amp; Attested Credential Data</h2>
+      </div>
+      <p class="sd-sec-sub">Hardware-backed dual-control ceremonies verify the binary <code>authenticatorData</code> layout strictly from byte offset 0 before parsing variable-length COSE keys.</p>
+
+      <div class="sd-wire-strip" role="list" aria-label="WebAuthn authenticatorData byte layout">
+        <div class="sd-byte-cell sd-b-rp" role="listitem">
+          <span class="sd-byte-off">0..31</span>
+          <strong>rpIdHash</strong>
+          <small>32 bytes · SHA-256</small>
+        </div>
+        <div class="sd-byte-cell sd-b-flags" role="listitem">
+          <span class="sd-byte-off">32</span>
+          <strong>flags</strong>
+          <small>1 byte · AT bit 6</small>
+        </div>
+        <div class="sd-byte-cell sd-b-cnt" role="listitem">
+          <span class="sd-byte-off">33..36</span>
+          <strong>signCount</strong>
+          <small>4 bytes · uint32 BE</small>
+        </div>
+        <div class="sd-byte-cell sd-b-aaguid" role="listitem">
+          <span class="sd-byte-off">37..52</span>
+          <strong>AAGUID</strong>
+          <small>16 bytes · Model ID</small>
+        </div>
+        <div class="sd-byte-cell sd-b-len" role="listitem">
+          <span class="sd-byte-off">53..54</span>
+          <strong>credIdLen</strong>
+          <small>2 bytes · uint16 BE</small>
+        </div>
+        <div class="sd-byte-cell sd-b-var" role="listitem">
+          <span class="sd-byte-off">55..N</span>
+          <strong>raw credId + CBOR COSE_Key</strong>
+          <small>var length · raw ID + map</small>
+        </div>
+      </div>
+
+      <div class="sd-supply-row">
+        <div class="sd-supply-card">
+          <h3>Fixed Header Invariant: 37 Bytes</h3>
+          <p><code>32 + 1 + 4 = 37</code> bytes precede attested credential data (<code>raw credId + CBOR COSE_Key</code> after byte 54). Parsers must validate length &gt;= 37 before reading flags, and &gt;= 55 whenever AT bit 6 (<code>0x40</code>) is set. Synced multi-device passkeys emit <code>signCount == 0</code>, so clone detection cannot rely on monotonic counters alone.</p>
+        </div>
+        <div class="sd-supply-card">
+          <h3>SLSA L3 + Offline Sigstore Verification</h3>
+          <p>CI runners run ephemeral build isolation with signing identities withheld from untrusted build steps. Cosign wraps SLSA provenance inside DSSE envelopes; offline verifiers pin TUF roots and check Rekor inclusion proofs with <code>cosign verify</code> before admission.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="sd-intake" class="sd-section sd-intake-section">
+      <div class="sd-sec-head">
+        <span class="sd-sec-code">04 / AUTHORIZED REVIEW</span>
+        <h2>Request a Defensive Runtime Security Review</h2>
+      </div>
+      <div class="sd-intake-grid">
+        <div class="sd-intake-rules">
+          <p>All assessments operate strictly under signed written authorization on owned labs or customer-designated staging clusters. Scope covers BPF LSM policy engineering, Purple Team detection gaps, MCP sandbox isolation, and SLSA Level 3 signing verification.</p>
+          <p class="sd-rules-tag">Direct channel: <a href="mailto:contact@originzero.art">contact@originzero.art</a></p>
+        </div>
+
+        <form id="sd-contact-form" class="sd-clearance-form" method="post" action="/api/contact" novalidate>
+          <input type="hidden" name="concept" value="Security · Zero-Trust Runtime">
+          <div class="sd-honeypot" aria-hidden="true">
+            <label for="sd-website">Website</label>
+            <input id="sd-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="sd-f-row">
+            <label for="sd-name">Security Lead / Name</label>
+            <input id="sd-name" name="name" type="text" required minlength="2" maxlength="120" autocomplete="name" placeholder="Jordan K.">
+            <span class="sd-invalid-note">Name must be at least 2 characters.</span>
+          </div>
+
+          <div class="sd-f-row">
+            <label for="sd-email">Authorized Work Email</label>
+            <input id="sd-email" name="email" type="email" required maxlength="180" autocomplete="email" placeholder="secops@company.example">
+            <span class="sd-invalid-note">Provide a valid email address.</span>
+          </div>
+
+          <div class="sd-f-row">
+            <label for="sd-message">Defensive Scope &amp; Kernel Target</label>
+            <textarea id="sd-message" name="message" rows="4" required minlength="12" maxlength="2000" placeholder="Include kernel version, container runtime, current Tetragon/Sigma coverage, and review window."></textarea>
+            <span class="sd-invalid-note">Enter at least 12 characters describing scope.</span>
+          </div>
+
+          <div class="sd-f-actions">
+            <button id="sd-submit-btn" type="submit" class="sd-submit-btn">Submit Review Request</button>
+            <a class="sd-mail-fallback" href="mailto:contact@originzero.art?subject=Zero-Trust%20Runtime%20Security%20Review">Email fallback</a>
+          </div>
+          <p id="sd-form-status" class="sd-form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sd-footer">
+    <span>originZero.Art · Tactical SOC Deck (L7-L1)</span>
+    <span>RFC 5737 test addresses only · Zero inline scripts or trackers</span>
+    <a href="https://originzero.art/">Return to originZero.Art</a>
+    <span>Art concept SOC deck (100% AI-generated samples); verify policies on staging first. Zero liability assumed.</span>
+</footer>
+
+  <noscript>
+    <p class="sd-noscript">JavaScript disabled. Static matrix, WebAuthn wire specification, and contact@originzero.art fallback remain active.</p>
+  </noscript>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

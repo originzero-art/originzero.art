@@ -1,0 +1,751 @@
+/* Monolith M-01: Centered Industrial Hardware Stage */
+
+@font-face {
+  font-family: "Syne";
+  src: url("/fonts/syne.woff2") format("woff2");
+  font-weight: 600 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter.woff2") format("woff2");
+  font-weight: 300 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains-mono.woff2") format("woff2");
+  font-weight: 400 500;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --chassis-void: #060708;
+  --deck-slate: #0f1115;
+  --deck-raised: #161920;
+  --readout-ink: #eef0f3;
+  --readout-dim: #929aa8;
+  --hairline: rgba(238, 240, 243, 0.11);
+  --dial-glow: #e89c2e;
+  --dial-glow-soft: rgba(232, 156, 46, 0.16);
+  --error-lamp: #f87171;
+  --ok-lamp: #34d399;
+  --m01-display: "Syne", system-ui, sans-serif;
+  --m01-sans: "Inter", system-ui, sans-serif;
+  --m01-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+.m01-chassis:has(input[name="chassis-edition"][value="titanium"]:checked) {
+  --dial-glow: #c9ced6;
+  --dial-glow-soft: rgba(201, 206, 214, 0.16);
+}
+
+.m01-chassis:has(input[name="chassis-edition"][value="copper"]:checked) {
+  --dial-glow: #cc7252;
+  --dial-glow-soft: rgba(204, 114, 82, 0.18);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--chassis-void);
+  color: var(--readout-ink);
+  font-family: var(--m01-sans);
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: #2f3542 var(--chassis-void);
+}
+
+body {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.045), transparent 46%),
+    var(--chassis-void);
+  line-height: 1.55;
+  overflow-x: clip;
+}
+
+:focus-visible {
+  outline: 2px solid var(--dial-glow);
+  outline-offset: 2px;
+}
+
+.m01-vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.m01-frame {
+  width: min(1080px, 100% - 40px);
+  margin: 0 auto;
+}
+
+.m01-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  height: 62px;
+  background: rgba(6, 7, 8, 0.9);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.m01-topbar-row {
+  height: 100%;
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: 20px;
+}
+
+.m01-return {
+  font-family: var(--m01-mono);
+  font-size: 0.72rem;
+  color: var(--readout-dim);
+  text-decoration: none;
+  padding: 6px 12px;
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  background: var(--deck-slate);
+  transition: border-color 160ms ease, color 160ms ease;
+}
+
+.m01-return:hover {
+  border-color: var(--dial-glow);
+  color: var(--dial-glow);
+}
+
+.m01-wordmark {
+  justify-self: center;
+  font-family: var(--m01-display);
+  font-weight: 700;
+  font-size: 1.02rem;
+  letter-spacing: 0.14em;
+  color: var(--readout-ink);
+  text-decoration: none;
+}
+
+.m01-mark-num {
+  color: var(--dial-glow);
+}
+
+.m01-links {
+  display: flex;
+  gap: 20px;
+}
+
+.m01-links a {
+  font-family: var(--m01-mono);
+  font-size: 0.72rem;
+  color: var(--readout-dim);
+  text-decoration: none;
+}
+
+.m01-links a:hover {
+  color: var(--readout-ink);
+}
+
+.m01-msrp {
+  font-family: var(--m01-mono);
+  font-size: 0.76rem;
+  color: var(--dial-glow);
+  white-space: nowrap;
+}
+
+.m01-stage-hero {
+  padding: clamp(44px, 7vh, 80px) 0 clamp(36px, 5vh, 56px);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.m01-stage-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.m01-eyebrow {
+  font-family: var(--m01-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  color: var(--dial-glow);
+  margin-bottom: 12px;
+}
+
+.m01-headline {
+  font-family: var(--m01-display);
+  font-size: clamp(2.1rem, 5.2vw, 4.1rem);
+  font-weight: 700;
+  line-height: 1.02;
+  max-width: 18ch;
+  letter-spacing: -0.02em;
+}
+
+.m01-deck {
+  margin-top: 16px;
+  color: var(--readout-dim);
+  max-width: 58ch;
+  font-size: 0.98rem;
+}
+
+.m01-noscript {
+  padding: 12px 20px;
+  background: var(--deck-slate);
+  border-bottom: 1px solid var(--hairline);
+  font-family: var(--m01-mono);
+  font-size: 0.74rem;
+  color: var(--readout-ink);
+  text-align: center;
+}
+
+.m01-plinth {
+  margin-top: clamp(28px, 4.5vh, 44px);
+  width: min(920px, 100%);
+  padding: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--deck-slate);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.58);
+}
+
+.m01-hero-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.m01-plinth-cap {
+  padding: 10px 16px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--m01-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: var(--readout-dim);
+}
+
+.m01-band {
+  padding: clamp(44px, 7vh, 72px) 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.m01-band-last {
+  border-bottom: 0;
+}
+
+.m01-subhead {
+  font-family: var(--m01-display);
+  font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+  font-weight: 600;
+  line-height: 1.12;
+}
+
+.m01-copy {
+  margin-top: 12px;
+  color: var(--readout-dim);
+  max-width: 48ch;
+  font-size: 0.94rem;
+}
+
+.m01-console-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.m01-rotary-panel,
+.m01-scope-bay {
+  background: var(--deck-slate);
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  padding: 24px;
+}
+
+.m01-dial-assembly {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.m01-dial-bezel {
+  position: relative;
+  flex-shrink: 0;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: radial-gradient(circle at 35% 30%, #2b303a, #0b0d10 72%);
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 10px 26px rgba(0, 0, 0, 0.55);
+}
+
+.m01-dial-face {
+  position: relative;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #3c424f, #14171d 70%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.m01-dial-bezel[data-dial-pos="studio"] .m01-dial-face {
+  transform: rotate(-42deg);
+}
+
+.m01-dial-bezel[data-dial-pos="mastering"] .m01-dial-face {
+  transform: rotate(0deg);
+}
+
+.m01-dial-bezel[data-dial-pos="field"] .m01-dial-face {
+  transform: rotate(42deg);
+}
+
+.m01-dial-pip {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 4px;
+  height: 16px;
+  transform: translateX(-50%);
+  border-radius: 99px;
+  background: var(--dial-glow);
+}
+
+.m01-detents {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.m01-detent {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 6px;
+  border: 1px solid var(--hairline);
+  background: var(--deck-raised);
+  color: var(--readout-dim);
+  font-family: var(--m01-mono);
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
+}
+
+.m01-detent.is-engaged {
+  border-color: var(--dial-glow);
+  color: var(--readout-ink);
+  background: var(--dial-glow-soft);
+}
+
+.m01-detent-idx {
+  color: var(--dial-glow);
+  font-size: 0.7rem;
+}
+
+.m01-telemetry {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--hairline);
+  font-family: var(--m01-mono);
+  font-size: 0.76rem;
+  color: var(--readout-ink);
+}
+
+.m01-scope-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.m01-scope-head .m01-eyebrow {
+  margin-bottom: 0;
+}
+
+.m01-scope-btn {
+  appearance: none;
+  padding: 5px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--hairline);
+  background: var(--deck-raised);
+  color: var(--readout-ink);
+  font-family: var(--m01-mono);
+  font-size: 0.68rem;
+  cursor: pointer;
+}
+
+.m01-scope-btn:hover {
+  border-color: var(--dial-glow);
+}
+
+.m01-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 640 / 320;
+  border-radius: 6px;
+  border: 1px solid var(--hairline);
+  background: #07080b;
+  cursor: grab;
+  touch-action: none;
+}
+
+.m01-canvas.is-dragging {
+  cursor: grabbing;
+}
+
+.m01-orbit-hint {
+  margin-top: 8px;
+  font-family: var(--m01-mono);
+  font-size: 0.64rem;
+  color: var(--readout-dim);
+  letter-spacing: 0.04em;
+}
+
+.m01-scope-scale {
+  margin-top: 8px;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--m01-mono);
+  font-size: 0.64rem;
+  color: var(--readout-dim);
+}
+
+.m01-finish-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 28px;
+  align-items: center;
+}
+
+.m01-finish-set {
+  border: 0;
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.m01-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--hairline);
+  background: var(--deck-slate);
+  font-family: var(--m01-mono);
+  font-size: 0.74rem;
+  cursor: pointer;
+}
+
+.m01-chip:has(input:checked) {
+  border-color: var(--dial-glow);
+  color: var(--dial-glow);
+  background: var(--dial-glow-soft);
+}
+
+.m01-chip input {
+  accent-color: var(--dial-glow);
+}
+
+.m01-diagram {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.m01-svg-shell {
+  fill: #0b0d11;
+  stroke: var(--dial-glow);
+  stroke-width: 1.5;
+}
+
+.m01-svg-block {
+  fill: #151921;
+  stroke: #464e5e;
+  stroke-width: 1.2;
+}
+
+.m01-svg-core {
+  stroke: var(--dial-glow);
+}
+
+.m01-svg-bus {
+  stroke: var(--dial-glow);
+  stroke-width: 2;
+}
+
+.m01-svg-led {
+  fill: var(--dial-glow);
+}
+
+.m01-svg-title {
+  fill: #eef0f3;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px;
+  text-anchor: middle;
+}
+
+.m01-svg-meta {
+  fill: #929aa8;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 9px;
+  text-anchor: middle;
+}
+
+.m01-svg-accent {
+  fill: var(--dial-glow);
+}
+
+.m01-ledger {
+  width: 100%;
+  margin-top: 20px;
+  border-collapse: collapse;
+  font-family: var(--m01-mono);
+  font-size: 0.78rem;
+  border: 1px solid var(--hairline);
+  background: var(--deck-slate);
+}
+
+.m01-ledger th,
+.m01-ledger td {
+  padding: 13px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.m01-ledger thead th {
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dial-glow);
+  background: var(--deck-raised);
+}
+
+.m01-ledger tbody th {
+  color: var(--readout-dim);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.m01-audition-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.m01-facts {
+  list-style: none;
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-family: var(--m01-mono);
+  font-size: 0.76rem;
+  color: var(--readout-dim);
+}
+
+.m01-facts li {
+  padding-left: 14px;
+  position: relative;
+}
+
+.m01-facts li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.65em;
+  width: 6px;
+  height: 1px;
+  background: var(--dial-glow);
+}
+
+.m01-inline-link {
+  color: var(--dial-glow);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.m01-form {
+  background: var(--deck-slate);
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.m01-hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.m01-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.m01-field label {
+  font-family: var(--m01-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--readout-dim);
+}
+
+.m01-field input,
+.m01-field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 5px;
+  border: 1px solid var(--hairline);
+  background: #08090c;
+  color: var(--readout-ink);
+  font-family: var(--m01-sans);
+  font-size: 0.92rem;
+}
+
+.m01-field input:user-invalid,
+.m01-field textarea:user-invalid {
+  border-color: var(--error-lamp);
+}
+
+.m01-submit {
+  appearance: none;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 5px;
+  background: var(--dial-glow);
+  color: #060708;
+  font-family: var(--m01-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.m01-submit:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.m01-status {
+  min-height: 1.2em;
+  font-family: var(--m01-mono);
+  font-size: 0.76rem;
+  color: var(--readout-ink);
+}
+
+.m01-status[data-tone="ok"] {
+  color: var(--ok-lamp);
+}
+
+.m01-status[data-tone="err"] {
+  color: var(--error-lamp);
+}
+
+.m01-fallback {
+  font-family: var(--m01-mono);
+  font-size: 0.7rem;
+  color: var(--readout-dim);
+}
+
+.m01-footer {
+  border-top: 1px solid var(--hairline);
+  padding: 20px 0;
+  font-family: var(--m01-mono);
+  font-size: 0.72rem;
+  color: var(--readout-dim);
+}
+
+.m01-footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.m01-footer-back {
+  color: var(--readout-ink);
+  text-decoration: none;
+}
+
+.m01-footer-back:hover {
+  color: var(--dial-glow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .m01-dial-face {
+    transition: none;
+  }
+}
+
+@media (max-width: 820px) {
+  .m01-topbar-row {
+    grid-template-columns: auto 1fr auto;
+    gap: 10px;
+  }
+
+  .m01-links {
+    display: none;
+  }
+
+  .m01-console-grid,
+  .m01-finish-layout,
+  .m01-audition-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .m01-dial-assembly {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .m01-detents {
+    width: 100%;
+  }
+
+  .m01-ledger {
+    display: block;
+    overflow-x: auto;
+  }
+}

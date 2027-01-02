@@ -1,0 +1,821 @@
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("/fonts/cormorant-garamond.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains-mono.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --ov-obsidian: #060608;
+  --ov-chamber: #0d0e12;
+  --ov-silver: #d4d8e0;
+  --ov-silver-dim: #8d93a1;
+  --ov-gold: #d4af37;
+  --ov-gold-line: rgba(212, 175, 55, 0.28);
+  --ov-edge: rgba(212, 216, 224, 0.14);
+  --ov-serif: "Cormorant Garamond", Georgia, serif;
+  --ov-mono: "JetBrains Mono", ui-monospace, monospace;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) #0d0e12;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--ov-obsidian);
+}
+
+.ov-body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse 68% 42% at 50% 0%, rgba(212, 175, 55, 0.08), transparent 70%),
+    var(--ov-obsidian);
+  color: var(--ov-silver);
+  font-family: var(--ov-mono);
+  font-size: 13.5px;
+  line-height: 1.66;
+  overflow-x: clip;
+}
+
+.ov-skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  padding: 0.65rem 1rem;
+  background: var(--ov-gold);
+  color: #060608;
+  font-weight: 600;
+  z-index: 99;
+}
+
+.ov-skip:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ov-gold);
+  outline-offset: 2px;
+}
+
+.ov-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 2rem;
+  background: rgba(6, 6, 8, 0.9);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--ov-gold-line);
+}
+
+.ov-crest {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  color: var(--ov-silver);
+  font-family: var(--ov-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.ov-crest:hover {
+  color: var(--ov-gold);
+}
+
+.ov-crest-glyph {
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid var(--ov-gold);
+  transform: rotate(45deg);
+  display: inline-block;
+}
+
+.ov-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.ov-nav a {
+  text-decoration: none;
+  color: var(--ov-silver-dim);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.ov-nav a:hover {
+  color: var(--ov-gold);
+}
+
+.ov-cipher-tag {
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  color: var(--ov-gold);
+  border: 1px solid var(--ov-gold-line);
+  padding: 0.22rem 0.6rem;
+}
+
+.ov-main {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 1.5rem 4rem;
+}
+
+.ov-ceremony {
+  position: relative;
+  text-align: center;
+  padding: 1.5rem 0 2.2rem;
+  border-bottom: 1px solid var(--ov-edge);
+}
+
+.ov-hero-plate {
+  margin: 0 auto 2rem;
+  max-width: 820px;
+  border: 1px solid var(--ov-gold-line);
+  background: #030305;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(212, 175, 55, 0.08);
+  overflow: hidden;
+}
+
+.ov-hero-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  object-fit: cover;
+}
+
+.ov-hero-cap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  padding: 0.62rem 1rem;
+  border-top: 1px solid var(--ov-gold-line);
+  background: var(--ov-chamber);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  color: var(--ov-silver-dim);
+}
+
+.ov-kicker {
+  margin: 0 0 0.8rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ov-gold);
+}
+
+.ov-title {
+  margin: 0 auto 0.9rem;
+  font-family: var(--ov-serif);
+  font-size: clamp(2.15rem, 4.2vw, 3.6rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: 0.01em;
+  color: var(--ov-silver);
+  max-width: 24ch;
+}
+
+.ov-intro {
+  margin: 0 auto 1.65rem;
+  max-width: 66ch;
+  color: var(--ov-silver-dim);
+  font-size: 0.85rem;
+}
+
+.ov-ceremony-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--ov-gold-line);
+  border-bottom: 1px solid var(--ov-gold-line);
+}
+
+.ov-ceremony-stats > div {
+  padding: 1.15rem 0.75rem;
+  border-right: 1px solid var(--ov-edge);
+}
+
+.ov-ceremony-stats > div:last-child {
+  border-right: 0;
+}
+
+.ov-ceremony-stats span {
+  display: block;
+  font-family: var(--ov-serif);
+  font-size: 1.95rem;
+  color: var(--ov-gold);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.ov-ceremony-stats small {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ov-silver-dim);
+}
+
+.ov-chapter {
+  padding: 3.2rem 0;
+  border-bottom: 1px solid var(--ov-edge);
+}
+
+.ov-ch-head {
+  margin-bottom: 1.1rem;
+}
+
+.ov-roman {
+  display: inline-block;
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  color: var(--ov-gold);
+  margin-bottom: 0.35rem;
+}
+
+.ov-ch-head h2 {
+  margin: 0;
+  font-family: var(--ov-serif);
+  font-size: clamp(1.85rem, 3.2vw, 2.65rem);
+  font-weight: 500;
+  line-height: 1.12;
+  color: var(--ov-silver);
+}
+
+.ov-prose {
+  max-width: 72ch;
+  color: var(--ov-silver-dim);
+  margin: 0 0 1.4rem;
+}
+
+code {
+  color: var(--ov-gold);
+  font-family: var(--ov-mono);
+  font-size: 0.9em;
+  background: rgba(212, 175, 55, 0.08);
+  padding: 0.04rem 0.28rem;
+}
+
+.ov-ruler {
+  border: 1px solid var(--ov-gold-line);
+  background: var(--ov-chamber);
+  padding: 1.25rem 1.35rem;
+  margin-bottom: 1.5rem;
+}
+
+.ov-ruler-ticks {
+  display: flex;
+  justify-content: space-between;
+  padding-left: 260px;
+  font-size: 0.65rem;
+  color: var(--ov-silver-dim);
+  border-bottom: 1px solid var(--ov-edge);
+  padding-bottom: 0.45rem;
+  margin-bottom: 0.75rem;
+}
+
+.ov-ruler-row {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  padding: 0.52rem 0;
+  border-bottom: 1px solid rgba(212, 216, 224, 0.06);
+}
+
+.ov-r-label strong {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--ov-silver);
+}
+
+.ov-r-label span {
+  display: block;
+  font-size: 0.68rem;
+  color: var(--ov-silver-dim);
+}
+
+.ov-r-svg {
+  width: 100%;
+  height: 24px;
+  display: block;
+}
+
+.ov-ruler-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.4rem;
+  margin-top: 0.9rem;
+  font-size: 0.7rem;
+  color: var(--ov-silver-dim);
+}
+
+.ov-swatch {
+  display: inline-block;
+  width: 12px;
+  height: 8px;
+  margin-right: 0.4rem;
+  vertical-align: middle;
+}
+
+.ov-sw-gold {
+  background: var(--ov-gold);
+}
+
+.ov-sw-silver {
+  background: var(--ov-silver);
+  opacity: 0.72;
+}
+
+.ov-table-frame {
+  overflow-x: auto;
+  border: 1px solid var(--ov-edge);
+}
+
+.ov-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 660px;
+  font-size: 0.78rem;
+}
+
+.ov-table th,
+.ov-table td {
+  padding: 0.72rem 0.85rem;
+  border-bottom: 1px solid var(--ov-edge);
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+.ov-table thead th {
+  background: var(--ov-chamber);
+  color: var(--ov-gold);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--ov-gold-line);
+}
+
+.ov-monograph-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.ov-plate {
+  border: 1px solid var(--ov-edge);
+  background: var(--ov-chamber);
+  padding: 1.35rem 1.4rem;
+  border-top: 2px solid var(--ov-gold-line);
+}
+
+.ov-plate h3 {
+  margin: 0 0 0.55rem;
+  font-family: var(--ov-serif);
+  font-size: 1.45rem;
+  font-weight: 500;
+  color: var(--ov-silver);
+}
+
+.ov-plate p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--ov-silver-dim);
+}
+
+.ov-inspector-box {
+  background: linear-gradient(180deg, rgba(13, 14, 18, 0.7), rgba(6, 6, 8, 0.9));
+  border-left: 1px solid var(--ov-gold-line);
+  border-right: 1px solid var(--ov-gold-line);
+  padding: 3rem 1.8rem;
+}
+
+.ov-lattice-stage {
+  border: 1px solid var(--ov-gold-line);
+  background: radial-gradient(ellipse 70% 60% at 50% 48%, rgba(212, 175, 55, 0.09), rgba(4, 4, 6, 0.96));
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+}
+
+.ov-lattice-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--ov-edge);
+  background: rgba(13, 14, 18, 0.88);
+}
+
+.ov-mode-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.ov-mode-pill,
+.ov-motion-btn {
+  background: #060608;
+  color: var(--ov-silver-dim);
+  border: 1px solid var(--ov-edge);
+  padding: 0.36rem 0.72rem;
+  font-family: var(--ov-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.ov-mode-pill:hover,
+.ov-motion-btn:hover {
+  color: var(--ov-gold);
+  border-color: var(--ov-gold-line);
+}
+
+.ov-mode-pill.ov-mode-active {
+  background: rgba(212, 175, 55, 0.16);
+  color: var(--ov-gold);
+  border-color: var(--ov-gold);
+}
+
+.ov-motion-btn {
+  color: var(--ov-gold);
+  border-color: var(--ov-gold-line);
+}
+
+.ov-motion-btn[aria-pressed="true"] {
+  background: var(--ov-gold);
+  color: #060608;
+}
+
+.ov-canvas-frame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+#ov-tesseract-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 900 / 420;
+  cursor: grab;
+  touch-action: none;
+}
+
+#ov-tesseract-canvas:active {
+  cursor: grabbing;
+}
+
+.ov-lattice-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  padding: 0.6rem 1rem;
+  border-top: 1px solid var(--ov-edge);
+  background: rgba(6, 6, 8, 0.92);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--ov-silver-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+#ov-lattice-label {
+  color: var(--ov-gold);
+}
+
+.ov-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.25rem;
+  margin-bottom: 1.4rem;
+}
+
+.ov-ctrl {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ov-silver-dim);
+}
+
+.ov-ctrl-wide {
+  grid-column: 1 / -1;
+}
+
+.ov-ctrl strong {
+  color: var(--ov-gold);
+  margin-left: 0.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.ov-ctrl select {
+  background: #060608;
+  color: var(--ov-silver);
+  border: 1px solid var(--ov-gold-line);
+  padding: 0.56rem 0.7rem;
+  font-family: var(--ov-mono);
+  font-size: 0.78rem;
+}
+
+.ov-ctrl input[type="range"] {
+  accent-color: var(--ov-gold);
+  width: 100%;
+}
+
+.ov-meter-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ov-meter-card {
+  border: 1px solid var(--ov-edge);
+  background: var(--ov-chamber);
+  padding: 1rem 1.15rem;
+}
+
+.ov-m-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.76rem;
+  margin-bottom: 0.5rem;
+}
+
+.ov-m-top strong {
+  color: var(--ov-gold);
+  font-variant-numeric: tabular-nums;
+}
+
+.ov-bar-svg {
+  width: 100%;
+  height: 22px;
+  display: block;
+}
+
+.ov-m-sub {
+  margin: 0.48rem 0 0;
+  font-size: 0.74rem;
+  color: var(--ov-silver-dim);
+}
+
+.ov-verdict-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.ov-verdict-cell {
+  border: 1px solid var(--ov-gold-line);
+  background: var(--ov-chamber);
+  padding: 0.9rem 1rem;
+}
+
+.ov-vc-lbl {
+  display: block;
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ov-silver-dim);
+}
+
+.ov-verdict-cell strong {
+  display: block;
+  margin-top: 0.25rem;
+  font-family: var(--ov-serif);
+  font-size: 1.55rem;
+  color: var(--ov-silver);
+  font-variant-numeric: tabular-nums;
+}
+
+.ov-brief-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.ov-subtle {
+  font-size: 0.78rem;
+  color: var(--ov-silver-dim);
+}
+
+.ov-subtle a {
+  color: var(--ov-gold);
+}
+
+.ov-form {
+  border: 1px solid var(--ov-gold-line);
+  background: var(--ov-chamber);
+  padding: 1.5rem;
+}
+
+.ov-decoy {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.ov-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+.ov-label > span:first-child {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ov-gold);
+}
+
+.ov-label input,
+.ov-label textarea {
+  background: #060608;
+  color: var(--ov-silver);
+  border: 1px solid var(--ov-edge);
+  padding: 0.65rem 0.78rem;
+  font-family: var(--ov-mono);
+  font-size: 0.82rem;
+}
+
+.ov-label input:user-invalid,
+.ov-label textarea:user-invalid {
+  border-color: #d97706;
+}
+
+.ov-err {
+  display: none;
+  font-size: 0.7rem;
+  color: #f59e0b;
+}
+
+.ov-label input:user-invalid + .ov-err,
+.ov-label textarea:user-invalid + .ov-err {
+  display: block;
+}
+
+.ov-form-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.ov-btn {
+  background: transparent;
+  color: var(--ov-gold);
+  border: 1px solid var(--ov-gold);
+  padding: 0.68rem 1.35rem;
+  font-family: var(--ov-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.ov-btn:hover {
+  background: var(--ov-gold);
+  color: #060608;
+}
+
+.ov-mail-fallback {
+  font-size: 0.76rem;
+  color: var(--ov-silver-dim);
+}
+
+.ov-status {
+  margin: 0.9rem 0 0;
+  font-size: 0.78rem;
+  min-height: 1.2em;
+}
+
+.ov-status-ok {
+  color: var(--ov-gold);
+}
+
+.ov-status-warn {
+  color: #f59e0b;
+}
+
+.ov-footer {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 3rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.72rem;
+  color: var(--ov-silver-dim);
+}
+
+.ov-back {
+  color: var(--ov-silver);
+  text-decoration: none;
+  border-bottom: 1px solid var(--ov-gold);
+  padding-bottom: 2px;
+}
+
+.ov-table-frame,
+.ov-monograph-grid > *,
+.ov-controls > *,
+.ov-meter-card,
+.ov-brief-grid > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ov-noscript {
+  margin: 0;
+  padding: 0.85rem 1.25rem;
+  text-align: center;
+  background: var(--ov-chamber);
+  border-top: 1px solid var(--ov-gold-line);
+  color: var(--ov-silver);
+  font-size: 0.78rem;
+}
+
+.ov-back:hover {
+  color: var(--ov-gold);
+}
+
+@media (max-width: 860px) {
+  .ov-ceremony-stats,
+  .ov-monograph-grid,
+  .ov-controls,
+  .ov-verdict-row,
+  .ov-brief-grid,
+  .ov-ruler-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ov-ceremony-stats > div {
+    border-right: 0;
+    border-bottom: 1px solid var(--ov-edge);
+  }
+
+  .ov-ceremony-stats > div:last-child {
+    border-bottom: 0;
+  }
+
+  .ov-ruler-ticks {
+    padding-left: 0;
+  }
+
+  .ov-header {
+    padding: 0.85rem 1rem;
+  }
+
+  .ov-inspector-box {
+    padding: 2rem 1rem;
+  }
+
+  #ov-tesseract-canvas {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .ov-mode-pill,
+  .ov-motion-btn {
+    transition: none;
+  }
+}

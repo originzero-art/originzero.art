@@ -1,0 +1,11 @@
+# audit.originzero.art
+
+> Free deterministic TLS 1.3, security header, DNSSEC, JSON-LD, and perimeter scanner with verifiable SHA-256 evidence reports and embeddable SVG badges.
+
+Updated: 2027-01-02
+Contact: contact@originzero.art
+
+## Core Tools
+- [Live Scanner](https://audit.originzero.art/#studio): Real-time 21-check perimeter scan for TLS 1.3, certificate expiry, HSTS, strict CSP, XCTO, clickjacking protection, COOP, DNSSEC, /llms.txt, robots.txt, JSON-LD, inline DOM XSS sinks, plus external-only NIS2 Art. 21(2) and EU AI Act Art. 50 signal indicators (not legal certification), downloadable SHA-256 JSON/Markdown reports (`/api/report`), and embeddable SVG score badges (`/api/badge`).
+- [Remediation Notes](https://audit.originzero.art/#next-step): Read-only diagnostic notice advising engineering teams to review and test copy-paste snippets in staging before production rollout.
+- [Parent Site](https://originzero.art/): Original AI-generated 3D, audio, video, cinema, and interactive Art concept models across commercial brands, engineering domains, developer tools, and media.

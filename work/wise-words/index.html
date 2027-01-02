@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Codex MMXXVII · Wise Words @2027 Hardcover Book | originZero.Art</title>
+  <meta name="description" content="Interactive 3D hardcover commonplace book presenting the first ten original 2027 axioms on clarity, verification, attention, and craft. 100% AI-generated Art concept adaptable to deterministic client websites.">
+  <link rel="canonical" href="https://originzero.art/work/wise-words/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="wx-shell" data-stock="ivory" data-view="codex">
+  <header class="wx-topbar" id="wx-top">
+    <div class="wx-topbar-inner">
+      <a href="https://originzero.art/" class="wx-home-link">&larr; originZero.Art</a>
+      <span class="wx-folio-mark">CODEX MMXXVII · FIRST EDITION</span>
+      <div class="wx-topbar-tools">
+        <button type="button" id="wx-motion-btn" class="wx-ghost-btn" aria-pressed="false">Pause Motion</button>
+        <a href="#wx-inquire" class="wx-solid-link">Commission</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wx-main">
+    <section class="wx-masthead" aria-labelledby="wx-title">
+      <canvas id="wx-astrolabe" class="wx-astrolabe-canvas" width="1200" height="520" aria-hidden="true"></canvas>
+      <div class="wx-masthead-inner">
+        <svg class="wx-seal-svg" viewBox="0 0 112 44" width="104" height="41" aria-hidden="true">
+          <line x1="6" y1="22" x2="36" y2="22" stroke="currentColor" stroke-width="0.9"></line>
+          <line x1="76" y1="22" x2="106" y2="22" stroke="currentColor" stroke-width="0.9"></line>
+          <circle cx="56" cy="22" r="14" fill="none" stroke="currentColor" stroke-width="1.1"></circle>
+          <circle cx="56" cy="22" r="8" fill="none" stroke="currentColor" stroke-width="0.7" stroke-dasharray="2 2"></circle>
+          <circle cx="56" cy="22" r="2.6" fill="currentColor"></circle>
+        </svg>
+        <p class="wx-kicker">WISE WORDS · YEAR MMXXVII · ART EDITION</p>
+        <h1 id="wx-title" class="wx-title">Codex 2027</h1>
+        <p class="wx-subtitle">A bound 3D hardcover book holding ten original aphorisms for working with clarity, restraint, and calm conviction in an era of infinite synthesis.</p>
+        <div class="wx-masthead-actions">
+          <button type="button" id="wx-open-now" class="wx-primary-btn">Open the Codex</button>
+          <button type="button" id="wx-oracle-btn" class="wx-outline-btn">Draw an Axiom</button>
+        </div>
+        <aside class="wx-ai-note" aria-label="Art concept and AI-generated content disclaimer">
+          <strong>ART CONCEPT · 100% AI-GENERATED:</strong> These ten aphorisms, companion plates, and layout mechanics form an original AI-generated Art model with zero invented historical attributions. originZero.Art assumes no liability for displayed sample content; this shell adapts cleanly to deterministic books, annual reports, or monographs supplied with verified client text.
+        </aside>
+      </div>
+    </section>
+
+    <section class="wx-controls-band" aria-label="Reading controls">
+      <div class="wx-controls-inner">
+        <div class="wx-control-cluster" role="group" aria-label="Reading mode">
+          <button type="button" class="wx-chip is-selected" data-mode="codex" aria-pressed="true">3D Codex</button>
+          <button type="button" class="wx-chip" data-mode="folio" aria-pressed="false">Reading Scroll</button>
+        </div>
+
+        <div class="wx-control-cluster" role="group" aria-label="Paper stock">
+          <button type="button" class="wx-chip is-selected" data-paper="ivory" aria-pressed="true">Ivory Rag</button>
+          <button type="button" class="wx-chip" data-paper="nocturne" aria-pressed="false">Nocturne</button>
+          <button type="button" class="wx-chip" data-paper="silver" aria-pressed="false">Silver Linen</button>
+        </div>
+
+        <div class="wx-control-cluster">
+          <button type="button" id="wx-export-btn" class="wx-export-btn">Download Keepsake (.txt)</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="wx-codex-section" class="wx-codex-section" aria-label="Interactive 3D book">
+      <div class="wx-ribbon-bar" role="navigation" aria-label="Jump to axiom">
+        <button type="button" class="wx-ribbon-btn wx-desktop-only is-current" data-jump="0">Cover</button>
+        <button type="button" class="wx-ribbon-btn" data-jump="1">I</button>
+        <button type="button" class="wx-ribbon-btn" data-jump="1">II</button>
+        <button type="button" class="wx-ribbon-btn" data-jump="2">III</button>
+        <button type="button" class="wx-ribbon-btn" data-jump="2">IV</button>
+        <button type="button" class="wx-ribbon-btn" data-jump="3">V</button>
+        <button type="button" class="wx-ribbon-btn" data-jump="3">VI</button>
+        <button type="button" class="wx-ribbon-btn" data-jump="4">VII</button>
+        <button type="button" class="wx-ribbon-btn" data-jump="4">VIII</button>
+        <button type="button" class="wx-ribbon-btn" data-jump="5">IX</button>
+        <button type="button" class="wx-ribbon-btn" data-jump="5">X</button>
+        <button type="button" class="wx-ribbon-btn wx-desktop-only" data-jump="6">Seal</button>
+      </div>
+
+      <div class="wx-desk-stage" id="wx-desk-stage" tabindex="0" aria-label="3D codex viewer. Use Left and Right arrow keys to turn pages.">
+        <div class="wx-book" id="wx-book" data-spread="0">
+          <div class="wx-back-board" aria-hidden="true"></div>
+          <div class="wx-edge-stack wx-edge-left" aria-hidden="true"></div>
+          <div class="wx-edge-stack wx-edge-right" aria-hidden="true"></div>
+          <div class="wx-spine-crease" aria-hidden="true"></div>
+
+          <div class="wx-endpaper">
+            <div class="wx-page-inner wx-endpaper-inner">
+              <p class="wx-folio-head">ENDPAPER · PLATE III</p>
+              <figure class="wx-endpaper-fig">
+                <img src="assets/plate-prism.jpg" alt="Optical quartz prism splitting a single golden beam across obsidian stone" width="600" height="800">
+              </figure>
+              <p class="wx-endpaper-note">First ten axioms bound as a live web artifact. Next volume takes shape from verified human stories.</p>
+              <button type="button" id="wx-reset-book" class="wx-outline-btn wx-btn-compact">Close &amp; Reset Book</button>
+            </div>
+          </div>
+
+          <div class="wx-leaf" data-leaf="5">
+            <article class="wx-face wx-face-front wx-paper">
+              <div class="wx-page-inner">
+                <div class="wx-page-meta"><span>X</span><span>BEGINNING</span></div>
+                <div class="wx-axiom-core">
+                  <p class="wx-roman-huge">X</p>
+                  <blockquote class="wx-quote">A small finished artifact outranks an infinite cathedral that never leaves the draft.</blockquote>
+                  <p class="wx-gloss">Momentum is born from closing loops, not widening plans. Ship the first honest edition today, learn from contact, and bind volume two tomorrow.</p>
+                </div>
+                <p class="wx-practice"><strong>Practice:</strong> Name one piece of work that can finish cleanly before dusk, and ship it whole.</p>
+                <div class="wx-page-foot"><span>CODEX 2027</span><span>FOL. 10</span></div>
+              </div>
+            </article>
+            <div class="wx-face wx-face-back wx-paper wx-colophon-face">
+              <div class="wx-page-inner">
+                <div class="wx-page-meta"><span>COLOPHON</span><span>MMXXVII</span></div>
+                <h2 class="wx-colophon-title">Edition Colophon</h2>
+                <p class="wx-gloss">Set locally in Playfair Display, Inter, and JetBrains Mono. Bound strictly without external trackers, scripts, or borrowed code.</p>
+                <dl class="wx-colophon-list">
+                  <div><dt>Edition</dt><dd>First Ten · Volume I</dd></div>
+                  <div><dt>Provenance</dt><dd>100% AI-Generated Art</dd></div>
+                  <div><dt>Adaptable To</dt><dd>Client Monographs &amp; Books</dd></div>
+                  <div><dt>Correspondence</dt><dd>contact@originzero.art</dd></div>
+                </dl>
+                <p class="wx-colophon-fine">No historical attributions invented. Every aphorism is an original synthetic draft ready to be replaced by deterministic, client-owned copy.</p>
+                <div class="wx-page-foot"><span>FINIS · VOL. I</span><span>ORIGINZERO.ART</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="wx-leaf" data-leaf="4">
+            <article class="wx-face wx-face-front wx-paper">
+              <div class="wx-page-inner">
+                <div class="wx-page-meta"><span>VIII</span><span>TIME</span></div>
+                <div class="wx-axiom-core">
+                  <p class="wx-roman-huge">VIII</p>
+                  <blockquote class="wx-quote">Design for the reader who arrives tired, on a small screen, with two minutes left.</blockquote>
+                  <p class="wx-gloss">Empathy is measurable in legible contrast, honest hierarchy, and zero friction. Respecting a stranger's hour is the rarest form of hospitality.</p>
+                </div>
+                <p class="wx-practice"><strong>Practice:</strong> Read your own work at arm's length on a phone before showing it to anyone else.</p>
+                <div class="wx-page-foot"><span>CODEX 2027</span><span>FOL. 08</span></div>
+              </div>
+            </article>
+            <article class="wx-face wx-face-back wx-paper">
+              <div class="wx-page-inner">
+                <div class="wx-page-meta"><span>IX</span><span>ADAPTATION</span></div>
+                <div class="wx-axiom-core">
+                  <p class="wx-roman-huge">IX</p>
+                  <blockquote class="wx-quote">Keep your principles etched in stone and your numbers computed from live ground.</blockquote>
+                  <p class="wx-gloss">Hardcoded snapshots age the moment the world turns. Bind structure to durable values and let every changing fact derive itself fresh.</p>
+                </div>
+                <p class="wx-practice"><strong>Practice:</strong> Replace one static count or copied figure with a live calculation today.</p>
+                <div class="wx-page-foot"><span>CODEX 2027</span><span>FOL. 09</span></div>
+              </div>
+            </article>
+          </div>
+
+          <div class="wx-leaf" data-leaf="3">
+            <article class="wx-face wx-face-front wx-paper">
+              <div class="wx-page-inner">
+                <div class="wx-page-meta"><span>VI</span><span>CRAFT</span></div>
+                <div class="wx-axiom-core">
+                  <p class="wx-roman-huge">VI</p>
+                  <blockquote class="wx-quote">Speed wins attention for a second; proportion earns trust for a decade.</blockquote>
+                  <p class="wx-gloss">Visitors sense rushed alignment long before they read a sentence. Give edges air, align every rule, and let quiet precision speak first.</p>
+                </div>
+                <p class="wx-practice"><strong>Practice:</strong> Inspect spacing, margins, and line length once with fresh eyes before publishing.</p>
+                <div class="wx-page-foot"><span>CODEX 2027</span><span>FOL. 06</span></div>
+              </div>
+            </article>
+            <article class="wx-face wx-face-back wx-paper">
+              <div class="wx-page-inner">
+                <div class="wx-page-meta"><span>VII</span><span>EVIDENCE</span></div>
+                <div class="wx-axiom-core">
+                  <p class="wx-roman-huge">VII</p>
+                  <blockquote class="wx-quote">Replace every comforting claim with one reproducible step anyone can rerun.</blockquote>
+                  <p class="wx-gloss">Confidence without lineage decays into theater. Show the source, mark the assumption, and leave the ledger open for challenge.</p>
+                </div>
+                <p class="wx-practice"><strong>Practice:</strong> Pair every assertion in your memo with one verifiable link or check.</p>
+                <div class="wx-page-foot"><span>CODEX 2027</span><span>FOL. 07</span></div>
+              </div>
+            </article>
+          </div>
+
+          <div class="wx-leaf" data-leaf="2">
+            <article class="wx-face wx-face-front wx-paper">
+              <div class="wx-page-inner">
+                <div class="wx-page-meta"><span>IV</span><span>RESTRAINT</span></div>
+                <div class="wx-axiom-core">
+                  <p class="wx-roman-huge">IV</p>
+                  <blockquote class="wx-quote">Subtract one layer before you add a feature, then listen to what remains.</blockquote>
+                  <p class="wx-gloss">Complexity arrives disguised as ambition and stays disguised as maintenance. Elegance is the discipline of removing the clever part nobody needed.</p>
+                </div>
+                <p class="wx-practice"><strong>Practice:</strong> Delete one ornament, step, or toggle that serves habit rather than the reader.</p>
+                <div class="wx-page-foot"><span>CODEX 2027</span><span>FOL. 04</span></div>
+              </div>
+            </article>
+            <article class="wx-face wx-face-back wx-paper">
+              <div class="wx-page-inner">
+                <div class="wx-page-meta"><span>V</span><span>OWNERSHIP</span></div>
+                <div class="wx-axiom-core">
+                  <p class="wx-roman-huge">V</p>
+                  <blockquote class="wx-quote">Never outsource a decision whose failure you are unwilling to read at three in the morning.</blockquote>
+                  <p class="wx-gloss">Tools amplify judgment; they never carry liability. Keep accountability human, written, and traceable to a single calm hand.</p>
+                </div>
+                <p class="wx-practice"><strong>Practice:</strong> Put one clear owner name and rollback note beside every irreversible change.</p>
+                <div class="wx-page-foot"><span>CODEX 2027</span><span>FOL. 05</span></div>
+              </div>
+            </article>
+          </div>
+
+          <div class="wx-leaf" data-leaf="1">
+            <article class="wx-face wx-face-front wx-paper">
+              <div class="wx-page-inner">
+                <div class="wx-page-meta"><span>II</span><span>VERIFICATION</span></div>
+                <div class="wx-axiom-core">
+                  <p class="wx-roman-huge">II</p>
+                  <blockquote class="wx-quote">Let machines draft at full speed; let deterministic tests sign the receipt.</blockquote>
+                  <p class="wx-gloss">Fluency feels identical to truth until reality sends the invoice. Measure every output against an oracle that cannot flatter you.</p>
+                </div>
+                <p class="wx-practice"><strong>Practice:</strong> Write the failure check first whenever an automated pipeline moves fast.</p>
+                <div class="wx-page-foot"><span>CODEX 2027</span><span>FOL. 02</span></div>
+              </div>
+            </article>
+            <article class="wx-face wx-face-back wx-paper">
+              <div class="wx-page-inner">
+                <div class="wx-page-meta"><span>III</span><span>ATTENTION</span></div>
+                <div class="wx-axiom-core">
+                  <p class="wx-roman-huge">III</p>
+                  <blockquote class="wx-quote">Silence is now a luxury material; spend it on fewer things that actually compound.</blockquote>
+                  <p class="wx-gloss">Every open tab taxes the same finite mind. Close nine tolerable loops so one remarkable piece of work can finish cleanly.</p>
+                </div>
+                <p class="wx-practice"><strong>Practice:</strong> Silence non-essential notifications for ninety unbroken minutes each morning.</p>
+                <div class="wx-page-foot"><span>CODEX 2027</span><span>FOL. 03</span></div>
+              </div>
+            </article>
+          </div>
+
+          <div class="wx-leaf wx-leaf-cover" data-leaf="0">
+            <div class="wx-face wx-face-front wx-cover-front">
+              <img src="assets/hero.jpg" alt="Obsidian linen hardcover book with gilt edges on smoked basalt" class="wx-cover-bg" width="1200" height="675">
+              <div class="wx-cover-scrim" aria-hidden="true"></div>
+              <div class="wx-cover-frame">
+                <p class="wx-cover-top">ORIGINZERO.ART · MMXXVII</p>
+                <svg class="wx-cover-orb" viewBox="0 0 120 120" width="98" height="98" aria-hidden="true">
+                  <circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="0.9"></circle>
+                  <circle cx="60" cy="60" r="38" fill="none" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3 3"></circle>
+                  <ellipse cx="60" cy="60" rx="52" ry="20" fill="none" stroke="currentColor" stroke-width="0.9"></ellipse>
+                  <ellipse cx="60" cy="60" rx="20" ry="52" fill="none" stroke="currentColor" stroke-width="0.7"></ellipse>
+                  <circle cx="60" cy="60" r="5" fill="currentColor"></circle>
+                </svg>
+                <p class="wx-cover-title">Wise Words</p>
+                <p class="wx-cover-sub">FIRST TEN AXIOMS · @2027</p>
+                <button type="button" id="wx-cover-trigger" class="wx-cover-seal">Break Seal &amp; Open</button>
+              </div>
+            </div>
+            <article class="wx-face wx-face-back wx-paper">
+              <div class="wx-page-inner">
+                <div class="wx-page-meta"><span>I</span><span>CLARITY</span></div>
+                <div class="wx-axiom-core">
+                  <p class="wx-roman-huge">I</p>
+                  <blockquote class="wx-quote">When answers become free, the craft moves upstream into the question.</blockquote>
+                  <p class="wx-gloss">Abundant synthesis punishes vague intent. The builder who defines the constraint before prompting saves days of polishing the wrong shape.</p>
+                </div>
+                <p class="wx-practice"><strong>Practice:</strong> Write one sentence stating what must be false before asking for options.</p>
+                <div class="wx-page-foot"><span>CODEX 2027</span><span>FOL. 01</span></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div class="wx-mobile-reader" id="wx-mobile-reader" aria-label="Mobile axiom card reader">
+        <div class="wx-mobile-card wx-paper">
+          <div class="wx-page-meta"><span id="wx-m-num">I</span><span id="wx-m-theme">CLARITY</span></div>
+          <blockquote id="wx-m-quote" class="wx-quote">When answers become free, the craft moves upstream into the question.</blockquote>
+          <p id="wx-m-gloss" class="wx-gloss">Abundant synthesis punishes vague intent. The builder who defines the constraint before prompting saves days of polishing the wrong shape.</p>
+          <p id="wx-m-practice" class="wx-practice">Practice: Write one sentence stating what must be false before asking for options.</p>
+        </div>
+      </div>
+
+      <div class="wx-turner-bar">
+        <button type="button" id="wx-prev-btn" class="wx-turn-btn" disabled>&larr; Previous Leaf</button>
+        <p id="wx-spread-status" class="wx-spread-status" role="status" aria-live="polite">Cover closed · Select Open or press Right Arrow</p>
+        <button type="button" id="wx-next-btn" class="wx-turn-btn">Next Leaf &rarr;</button>
+      </div>
+
+      <div class="wx-margin-box">
+        <label for="wx-note-input" class="wx-margin-label">Reader's Margin Note · <span id="wx-note-scope">Cover</span></label>
+        <textarea id="wx-note-input" class="wx-margin-area" rows="2" placeholder="Record a personal reflection on this spread (stored locally in your browser only)..."></textarea>
+        <p class="wx-margin-hint">Private by design: margin notes never leave your browser and are included when you download the keepsake.</p>
+      </div>
+    </section>
+
+    <section id="wx-folio-section" class="wx-folio-section" aria-labelledby="wx-folio-heading">
+      <div class="wx-measure">
+        <header class="wx-sec-head">
+          <p class="wx-kicker">READING SCROLL · UNABRIDGED</p>
+          <h2 id="wx-folio-heading" class="wx-sec-title">The First Ten Axioms, Laid Flat</h2>
+        </header>
+        <ol class="wx-scroll-list" id="wx-scroll-list"></ol>
+      </div>
+    </section>
+
+    <section class="wx-plates-section" aria-labelledby="wx-plates-heading">
+      <div class="wx-measure">
+        <header class="wx-sec-head">
+          <p class="wx-kicker">EXHIBITION PLATES · AI STILL LIFE</p>
+          <h2 id="wx-plates-heading" class="wx-sec-title">Three Companion Studies</h2>
+        </header>
+        <div class="wx-plate-grid">
+          <figure class="wx-plate-card">
+            <button type="button" class="wx-plate-btn" data-plate="assets/plate-armillary.jpg" data-caption="Plate I · Order of Inquiry: Ask precisely before multiplying answers.">
+              <img src="assets/plate-armillary.jpg" alt="Brushed brass astronomical armillary sphere resting on cream cotton rag paper" width="600" height="800" loading="lazy">
+            </button>
+            <figcaption><strong>PLATE I · INQUIRY</strong><span>Armillary study on cotton rag paper</span></figcaption>
+          </figure>
+          <figure class="wx-plate-card">
+            <button type="button" class="wx-plate-btn" data-plate="assets/plate-hourglass.jpg" data-caption="Plate II · Weight of Time: Guard silence and unbroken attention.">
+              <img src="assets/plate-hourglass.jpg" alt="Smoked glass hourglass filled with liquid silver sand on obsidian basalt" width="600" height="800" loading="lazy">
+            </button>
+            <figcaption><strong>PLATE II · ATTENTION</strong><span>Silver-sand hourglass on basalt plinth</span></figcaption>
+          </figure>
+          <figure class="wx-plate-card">
+            <button type="button" class="wx-plate-btn" data-plate="assets/plate-prism.jpg" data-caption="Plate III · First Principle: Separate signal from noise with clean geometry.">
+              <img src="assets/plate-prism.jpg" alt="Optical quartz triangular prism casting a gold caustic beam across obsidian stone" width="600" height="800" loading="lazy">
+            </button>
+            <figcaption><strong>PLATE III · VERIFICATION</strong><span>Optical quartz prism on slate</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="wx-inquire" class="wx-inquire-section" aria-labelledby="wx-inquire-title">
+      <div class="wx-measure wx-inquire-grid">
+        <div>
+          <p class="wx-kicker">ADAPT THIS CODEX</p>
+          <h2 id="wx-inquire-title" class="wx-sec-title">Bind Your Own Digital Volume</h2>
+          <p class="wx-inquire-copy">Commission a bespoke 3D book, founder manifesto, brand handbook, or annual report built around your stable, verified copy and imagery. Every brief routes directly to <a href="mailto:contact@originzero.art" class="wx-mail-link">contact@originzero.art</a>.</p>
+          <ul class="wx-inquire-points">
+            <li>Zero external trackers or third-party font requests</li>
+            <li>Custom 3D binding, paper stocks, and interactive plates</li>
+            <li>Keyboard accessible and mobile-native reading deck</li>
+          </ul>
+        </div>
+
+        <form id="wx-contact-form" class="wx-form" method="post" action="/api/contact" novalidate>
+          <div class="wx-field">
+            <label for="wx-name">Name</label>
+            <input id="wx-name" name="name" type="text" required autocomplete="name" placeholder="Your name">
+          </div>
+          <div class="wx-field">
+            <label for="wx-email">Email</label>
+            <input id="wx-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+          </div>
+          <div class="wx-field">
+            <label for="wx-format">Book Format</label>
+            <select id="wx-format" name="concept">
+              <option value="Codex 2027 · 3D Manifesto Book">3D Hardcover Manifesto Book</option>
+              <option value="Codex 2027 · Annual Report Folio">Annual Report or Monograph Folio</option>
+              <option value="Codex 2027 · Brand Handbook">Interactive Brand Handbook</option>
+            </select>
+          </div>
+          <div class="wx-hp" aria-hidden="true">
+            <label for="wx-website">Website</label>
+            <input id="wx-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="wx-field">
+            <label for="wx-msg">Edition Brief</label>
+            <textarea id="wx-msg" name="message" rows="4" required placeholder="Share your topic, target chapter count, and timeline..."></textarea>
+          </div>
+          <button type="submit" class="wx-primary-btn wx-submit-btn">Send Edition Brief</button>
+          <p id="wx-form-status" class="wx-form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="wx-plate-dialog" class="wx-dialog" aria-label="Full-resolution plate view">
+    <div class="wx-dialog-inner">
+      <button type="button" id="wx-dialog-close" class="wx-ghost-btn wx-dialog-close">Close Plate</button>
+      <img id="wx-dialog-img" src="assets/plate-armillary.jpg" alt="" width="600" height="800">
+      <p id="wx-dialog-cap" class="wx-dialog-cap"></p>
+    </div>
+  </dialog>
+
+  <dialog id="wx-oracle-dialog" class="wx-dialog" aria-label="Drawn axiom">
+    <div class="wx-oracle-inner wx-paper">
+      <p class="wx-kicker" id="wx-oracle-kicker">DRAWN AXIOM · MMXXVII</p>
+      <blockquote class="wx-quote" id="wx-oracle-quote"></blockquote>
+      <p class="wx-gloss" id="wx-oracle-gloss"></p>
+      <p class="wx-practice" id="wx-oracle-practice"></p>
+      <div class="wx-oracle-actions">
+        <button type="button" id="wx-oracle-jump" class="wx-primary-btn">Turn Book to Page</button>
+        <button type="button" id="wx-oracle-close" class="wx-outline-btn">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="wx-footer">
+    <div class="wx-footer-inner">
+      <a href="https://originzero.art/" class="wx-home-link">&larr; Return to originZero.Art</a>
+      <span>Codex MMXXVII · 100% AI-generated Art edition · No liability assumed</span>
+      <a href="mailto:contact@originzero.art" class="wx-home-link">contact@originzero.art</a>
+    </div>
+  </footer>
+
+  <noscript>
+    <p class="wx-noscript">JavaScript is disabled. The complete ten axioms remain readable on the pages above. Write to <a href="mailto:contact@originzero.art">contact@originzero.art</a> for inquiries.</p>
+  </noscript>
+  <script src="app.js" defer></script>
+</body>
+</html>

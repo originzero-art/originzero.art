@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kohi Nord · Asymmetric Harvest Lookbook &amp; Pour-Over Roastery</title>
+  <meta name="description" content="Copenhagen specialty coffee lookbook with tall editorial photography, live pour-over water and bloom calculator, roast origin filters, dialog order bag, and wholesale inquiry form.">
+  <link rel="canonical" href="https://originzero.art/work/nordic-roastery/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="roast-nav-bar">
+    <div class="roast-wrap roast-nav-row">
+      <a href="https://originzero.art/" class="roast-archive-link">&larr; originZero.Art</a>
+      <a href="#lookbook" class="roast-wordmark">Kohi Nord</a>
+      <nav class="roast-nav-links" aria-label="Primary">
+        <a href="#harvest">Harvest</a>
+        <a href="#wholesale">Wholesale</a>
+      </nav>
+      <button type="button" id="open-bag-btn" class="roast-bag-trigger">Order Bag (<span id="bag-qty">0</span>)</button>
+    </div>
+  </header>
+
+  <main id="lookbook">
+    <noscript>
+      <p class="roast-noscript">JavaScript is disabled. The pour-over calculator, harvest filters, and order bag require scripts; email <a href="mailto:contact@originzero.art" class="roast-inline-link">contact@originzero.art</a> for current lots.</p>
+    </noscript>
+    <section class="lookbook-hero" aria-labelledby="lookbook-title">
+      <div class="roast-wrap lookbook-columns">
+        <div class="lookbook-photo-col">
+          <figure class="lookbook-plate">
+            <img
+              src="assets/hero.jpg"
+              alt="Ceramic pour-over coffee dripper streaming light-roasted filter coffee into a glass server beside linen cloth and whole beans"
+              width="1200"
+              height="675"
+              class="lookbook-img"
+              decoding="async"
+              fetchpriority="high"
+            >
+            <figcaption class="plate-caption">
+              <span>PLATE 01 · SPRING HARVEST</span>
+              <span>Copenhagen · 12 kg cast-iron drum</span>
+            </figcaption>
+          </figure>
+          <div class="roast-stamp-card">
+            <p class="stamp-kicker">ROAST DISPATCH SCHEDULE</p>
+            <p class="stamp-line">Mondays at 07:00 CET. Rested 48 hours and sealed with degassing valves before shipping across Europe.</p>
+          </div>
+        </div>
+
+        <div class="lookbook-editorial-col">
+          <p class="roast-kicker">ASYMMETRIC HARVEST LOOKBOOK</p>
+          <h1 id="lookbook-title" class="lookbook-title">Light-Roasted Lots Brewed for Clarity.</h1>
+          <p class="lookbook-lead">Direct-trade washed coffees roasted softly to preserve bergamot aromatics, stone fruit sweetness, and crisp tea-like structure.</p>
+
+          <section class="brew-widget" aria-labelledby="brew-calc-title">
+            <div class="brew-head">
+              <p class="roast-kicker">POUR-OVER RATIO BENCH</p>
+              <h2 id="brew-calc-title" class="brew-title">Water, Dose &amp; Bloom Calculator</h2>
+            </div>
+
+            <div class="brew-inputs">
+              <label for="brew-method">Dripper
+                <select id="brew-method">
+                  <option value="v60">V60 02 Cone</option>
+                  <option value="kalita">Kalita Wave 185</option>
+                  <option value="origami">Origami Air S</option>
+                  <option value="aeropress">AeroPress Standard</option>
+                </select>
+              </label>
+
+              <label for="brew-dose"><span>Coffee Dose (<span id="dose-label">18 g</span>)</span>
+                <input id="brew-dose" type="range" min="12" max="45" value="18" step="1">
+              </label>
+
+              <label for="brew-ratio"><span>Ratio (1:<span id="ratio-label">16</span>)</span>
+                <input id="brew-ratio" type="range" min="14" max="18" value="16" step="0.5">
+              </label>
+            </div>
+
+            <dl class="brew-readout" aria-live="polite">
+              <div>
+                <dt>Total Water</dt>
+                <dd id="out-water">288 mL</dd>
+              </div>
+              <div>
+                <dt>Bloom Pour (0:00)</dt>
+                <dd id="out-bloom">54 mL · 40s</dd>
+              </div>
+              <div>
+                <dt>Main Pour Split</dt>
+                <dd id="out-split">117 mL + 117 mL</dd>
+              </div>
+              <div>
+                <dt>Target Temp / Time</dt>
+                <dd id="out-temp">93 C · 2:45</dd>
+              </div>
+            </dl>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section id="story" class="roast-section roast-linen-band" aria-labelledby="story-title">
+      <div class="roast-wrap">
+        <p class="roast-kicker">THREE-ACT CRAFT LEDGER</p>
+        <h2 id="story-title" class="roast-h2">Harvest &rarr; Roast &rarr; Pour</h2>
+        <ol class="story-triptych">
+          <li class="story-act">
+            <span class="story-step">ACT 01 / HARVEST</span>
+            <h3>High-Elevation Pickings</h3>
+            <p>Washed and honey micro-lots picked at peak Brix between 1,720 and 2,050 MASL, sorted on raised African beds until moisture locks at 10.8%.</p>
+          </li>
+          <li class="story-act">
+            <span class="story-step">ACT 02 / ROAST</span>
+            <h3>Soft Cast-Iron Development</h3>
+            <p>Small 12 kg batches dropped after a crisp 13% development ratio in Copenhagen, preserving floral aromatics instead of carbon bitterness.</p>
+          </li>
+          <li class="story-act">
+            <span class="story-step">ACT 03 / POUR</span>
+            <h3>Clean Mineral Extraction</h3>
+            <p>Rested 48 hours, sealed with one-way valves, and dialed for soft Scandinavian water at 92 to 94 C for balanced tea-like clarity.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="harvest" class="roast-section" aria-labelledby="harvest-title">
+      <div class="roast-wrap">
+        <div class="harvest-head">
+          <div>
+            <p class="roast-kicker">SINGLE-ORIGIN LEDGER</p>
+            <h2 id="harvest-title" class="roast-h2">Current Harvest Lots</h2>
+          </div>
+          <div class="origin-filters" role="group" aria-label="Filter lots by roast profile">
+            <button type="button" class="filter-chip is-selected" data-filter="all" aria-pressed="true">All Lots</button>
+            <button type="button" class="filter-chip" data-filter="light" aria-pressed="false">Light</button>
+            <button type="button" class="filter-chip" data-filter="medium" aria-pressed="false">Medium</button>
+            <button type="button" class="filter-chip" data-filter="decaf" aria-pressed="false">Decaf</button>
+          </div>
+        </div>
+
+        <div class="bag-options">
+          <label for="bag-weight">Pack Size
+            <select id="bag-weight">
+              <option value="250g">250 g Tin Box</option>
+              <option value="1kg">1 kg Roastery Pouch (-15%)</option>
+            </select>
+          </label>
+          <label for="bag-grind">Grind Prep
+            <select id="bag-grind">
+              <option value="Whole Bean">Whole Bean</option>
+              <option value="Filter V60">Filter V60</option>
+              <option value="Espresso">Espresso</option>
+            </select>
+          </label>
+          <label class="recurring-opt">
+            <input id="recurring-toggle" type="checkbox">
+            <span>Weekly Standing Order (-15%)</span>
+          </label>
+        </div>
+
+        <div class="lot-grid">
+          <article class="lot-card" data-profile="light">
+            <div class="lot-card-inner">
+              <div class="lot-face lot-face-front">
+                <p class="lot-origin">ETHIOPIA · WASHED · 2,050 MASL</p>
+                <h3>Worka Sakaro</h3>
+                <p class="lot-notes">Bergamot zest, white peach, orange blossom honey.</p>
+                <button type="button" class="lot-flip-btn" data-flip-toggle aria-pressed="false">Flip Profile &rarr;</button>
+                <div class="lot-bottom">
+                  <strong class="lot-price" data-unit="18">$18</strong>
+                  <button type="button" class="lot-add-btn" data-lot="Worka Sakaro" data-unit="18">Add to Bag</button>
+                </div>
+              </div>
+              <div class="lot-face lot-face-back" inert>
+                <p class="lot-origin">EXTRACTION RECIPE · LOT ET-04</p>
+                <h3>Brew Sheet</h3>
+                <dl class="lot-specs">
+                  <div><dt>Altitude</dt><dd>2,050 MASL</dd></div>
+                  <div><dt>Process</dt><dd>Washed Heirloom</dd></div>
+                  <div><dt>Recipe</dt><dd>18 g : 290 mL</dd></div>
+                  <div><dt>Temp / Time</dt><dd>93 C · 2:45</dd></div>
+                </dl>
+                <p class="lot-back-note">Bloom 54 mL for 40 seconds, then pour in two calm concentric spirals.</p>
+                <button type="button" class="lot-flip-btn lot-flip-back" data-flip-toggle aria-pressed="true">&larr; Front Label</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="lot-card" data-profile="light">
+            <div class="lot-card-inner">
+              <div class="lot-face lot-face-front">
+                <p class="lot-origin">KENYA · DOUBLE WASHED · 1,880 MASL</p>
+                <h3>Nyeri Othaya</h3>
+                <p class="lot-notes">Red currant, blood orange peel, sparkling cane finish.</p>
+                <button type="button" class="lot-flip-btn" data-flip-toggle aria-pressed="false">Flip Profile &rarr;</button>
+                <div class="lot-bottom">
+                  <strong class="lot-price" data-unit="21">$21</strong>
+                  <button type="button" class="lot-add-btn" data-lot="Nyeri Othaya" data-unit="21">Add to Bag</button>
+                </div>
+              </div>
+              <div class="lot-face lot-face-back" inert>
+                <p class="lot-origin">EXTRACTION RECIPE · LOT KE-09</p>
+                <h3>Brew Sheet</h3>
+                <dl class="lot-specs">
+                  <div><dt>Altitude</dt><dd>1,880 MASL</dd></div>
+                  <div><dt>Process</dt><dd>Double Washed SL28</dd></div>
+                  <div><dt>Recipe</dt><dd>16 g : 265 mL</dd></div>
+                  <div><dt>Temp / Time</dt><dd>94 C · 2:35</dd></div>
+                </dl>
+                <p class="lot-back-note">Coarser medium-fine grind highlights currant snap without astringency.</p>
+                <button type="button" class="lot-flip-btn lot-flip-back" data-flip-toggle aria-pressed="true">&larr; Front Label</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="lot-card" data-profile="medium">
+            <div class="lot-card-inner">
+              <div class="lot-face lot-face-front">
+                <p class="lot-origin">COLOMBIA · HONEY · 1,720 MASL</p>
+                <h3>Huila Pink Bourbon</h3>
+                <p class="lot-notes">Toasted almond, poached pear, silky milk cocoa.</p>
+                <button type="button" class="lot-flip-btn" data-flip-toggle aria-pressed="false">Flip Profile &rarr;</button>
+                <div class="lot-bottom">
+                  <strong class="lot-price" data-unit="17">$17</strong>
+                  <button type="button" class="lot-add-btn" data-lot="Huila Pink Bourbon" data-unit="17">Add to Bag</button>
+                </div>
+              </div>
+              <div class="lot-face lot-face-back" inert>
+                <p class="lot-origin">EXTRACTION RECIPE · LOT CO-12</p>
+                <h3>Brew Sheet</h3>
+                <dl class="lot-specs">
+                  <div><dt>Altitude</dt><dd>1,720 MASL</dd></div>
+                  <div><dt>Process</dt><dd>Yellow Honey</dd></div>
+                  <div><dt>Recipe</dt><dd>20 g : 310 mL</dd></div>
+                  <div><dt>Temp / Time</dt><dd>92 C · 3:05</dd></div>
+                </dl>
+                <p class="lot-back-note">Flat-bed Kalita Wave builds syrupy pear sweetness through the finish.</p>
+                <button type="button" class="lot-flip-btn lot-flip-back" data-flip-toggle aria-pressed="true">&larr; Front Label</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="lot-card" data-profile="decaf">
+            <div class="lot-card-inner">
+              <div class="lot-face lot-face-front">
+                <p class="lot-origin">MEXICO · MOUNTAIN WATER · DECAF</p>
+                <h3>Chiapas Quiet</h3>
+                <p class="lot-notes">Roasted hazelnut, dried fig, soft salted caramel.</p>
+                <button type="button" class="lot-flip-btn" data-flip-toggle aria-pressed="false">Flip Profile &rarr;</button>
+                <div class="lot-bottom">
+                  <strong class="lot-price" data-unit="16">$16</strong>
+                  <button type="button" class="lot-add-btn" data-lot="Chiapas Quiet" data-unit="16">Add to Bag</button>
+                </div>
+              </div>
+              <div class="lot-face lot-face-back" inert>
+                <p class="lot-origin">EXTRACTION RECIPE · LOT MX-03</p>
+                <h3>Brew Sheet</h3>
+                <dl class="lot-specs">
+                  <div><dt>Altitude</dt><dd>1,540 MASL</dd></div>
+                  <div><dt>Process</dt><dd>Mountain Water</dd></div>
+                  <div><dt>Recipe</dt><dd>18 g : 270 mL</dd></div>
+                  <div><dt>Temp / Time</dt><dd>90 C · 2:20</dd></div>
+                </dl>
+                <p class="lot-back-note">Gentle 90 C kettle keeps hazelnut oils smooth for late-evening cups.</p>
+                <button type="button" class="lot-flip-btn lot-flip-back" data-flip-toggle aria-pressed="true">&larr; Front Label</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="wholesale" class="roast-section roast-linen-band" aria-labelledby="ws-title">
+      <div class="roast-wrap ws-grid">
+        <div>
+          <p class="roast-kicker">CAFES, OFFICES &amp; HOTELS</p>
+          <h2 id="ws-title" class="roast-h2">Wholesale &amp; Roastery Inquiry</h2>
+          <p class="lookbook-lead">Ask for a 3-bag cupping flight, weekly espresso dial-in support, or private-label filter harvests tailored to your water chemistry.</p>
+          <p class="ws-note">Roastery desk: <a href="mailto:contact@originzero.art" class="roast-inline-link">contact@originzero.art</a></p>
+        </div>
+
+        <form id="roast-contact-form" class="ws-form" method="post" action="/api/contact" novalidate>
+          <div class="roast-hp" aria-hidden="true">
+            <label for="roast-website">Website</label>
+            <input id="roast-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <label class="ws-field" for="ws-name">Name or Cafe
+            <input id="ws-name" name="name" type="text" required minlength="2" maxlength="120" autocomplete="name" placeholder="Freja Mikkelsen">
+          </label>
+
+          <label class="ws-field" for="ws-email">Email Address
+            <input id="ws-email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="freja@harborcafe.example">
+          </label>
+
+          <label class="ws-field" for="ws-msg">Monthly Volume &amp; Harvest Notes
+            <textarea id="ws-msg" name="message" rows="4" required minlength="10" maxlength="4000" placeholder="Estimated kg per month, espresso vs filter mix, or cupping kit request."></textarea>
+          </label>
+
+          <button type="submit" id="ws-submit" class="ws-submit-btn">Send Wholesale Inquiry</button>
+          <p id="ws-status" class="ws-status" role="status" aria-live="polite"></p>
+          <p class="ws-fallback">Email directly: <a href="mailto:contact@originzero.art" class="roast-inline-link">contact@originzero.art</a></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="roast-footer">
+    <div class="roast-wrap roast-footer-row">
+      <span>Kohi Nord · Specialty Coffee Concept by originZero.Art</span>
+      <a href="https://originzero.art/" class="roast-inline-link">Back to originZero.Art &rarr;</a>
+    </div>
+    <span>Art concept lookbook (100% AI-generated harvest notes); swap with verified lot sheets. No liability assumed.</span>
+</footer>
+
+  <dialog id="order-drawer" class="bag-dialog" aria-labelledby="drawer-heading">
+    <div class="drawer-header">
+      <h2 id="drawer-heading">Quick Order Summary</h2>
+      <button type="button" id="close-bag-btn" class="filter-chip">Close</button>
+    </div>
+    <ul id="drawer-items" class="drawer-list"></ul>
+    <p id="drawer-empty" class="drawer-empty">No coffee lots added yet. Pick a harvest above.</p>
+    <div class="drawer-total-row">
+      <span>Estimated Subtotal</span>
+      <strong id="drawer-total">$0.00</strong>
+    </div>
+    <button type="button" id="bag-to-form-btn" class="ws-submit-btn drawer-action">Reference Bag in Wholesale Inquiry</button>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SHIELD // Zero-Origin Perimeter Defense &amp; Immutable Backup Lab</title>
+  <meta name="description" content="Stealth emerald bunker showcasing true zero-origin loopback isolation, PROXY Protocol v2 trust boundaries, atomic nftables inet filter rulesets with dead-man rollback, and 3-2-1-1-0 restic backups with S3 Object Lock Compliance Mode.">
+  <link rel="canonical" href="https://originzero.art/work/shield/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="sh-bunker">
+  <a href="#sh-main" class="sh-skip">Skip to perimeter lab</a>
+
+  <header class="sh-hud">
+    <div class="sh-hud-inner">
+      <a href="https://originzero.art/" class="sh-airlock" aria-label="Return to originZero.Art">
+        <span class="sh-airlock-dot" aria-hidden="true"></span>
+        <span>originZero.Art</span>
+      </a>
+      <nav class="sh-nav" aria-label="Defense sections">
+        <a href="#sh-rings">Defense Rings</a>
+        <a href="#sh-gen">Config Generator</a>
+        <a href="#sh-worm">3-2-1-1-0 WORM</a>
+        <a href="#sh-inquiry">Hardening Audit</a>
+      </nav>
+      <button type="button" id="sh-motion-toggle" class="sh-motion-btn" aria-pressed="false">Pause Sweep</button>
+    </div>
+  </header>
+
+  <main id="sh-main">
+    <noscript>
+      <p class="sh-wrap">Interactive nftables, PROXY v2, and restic generator requires JavaScript. For direct inquiries, email <a href="mailto:contact@originzero.art">contact@originzero.art</a>.</p>
+    </noscript>
+    <section id="sh-rings" class="sh-hero">
+      <div class="sh-wrap sh-hero-grid">
+        <div class="sh-hero-text">
+          <p class="sh-eyebrow">PERIMETER LAB · ZERO-ORIGIN ARCHITECTURE</p>
+          <h1 class="sh-h1">
+            Drop Every<br>
+            Uninvited Packet.<br>
+            <span class="sh-emerald">Lock Every Backup.</span>
+          </h1>
+          <p class="sh-lead">
+            Public origin IPs invite direct-to-origin bypasses, spoofed headers, and destructive credential wipes. Isolate services on <code>127.0.0.1</code>, trust PROXY Protocol v2 strictly from allowlisted edge proxies, apply atomic <code>nftables</code> transactions with dead-man rollback, and seal immutable <code>restic</code> repositories under S3 Object Lock Compliance Mode.
+          </p>
+          <div class="sh-cta-row">
+            <a href="#sh-gen" class="sh-btn-emerald">Generate Hardened Configs</a>
+            <a href="#sh-worm" class="sh-btn-caution">Review 3-2-1-1-0 Rule</a>
+          </div>
+        </div>
+
+        <div class="sh-radar-wrap">
+          <div class="sh-sphere-frame" role="img" aria-label="3D orbital Faraday defense sphere with four tilted emerald and yellow perimeter rings around the immutable WORM vault core">
+            <div class="sh-sphere-hud" aria-hidden="true">
+              <span>R4 · NFTABLES DROP</span>
+              <span>R3 · PROXY v2</span>
+            </div>
+            <div class="sh-sphere-scene" aria-hidden="true">
+              <div class="sh-sphere">
+                <div class="sh-orbit-ring sh-ring-1"></div>
+                <div class="sh-orbit-ring sh-ring-2"></div>
+                <div class="sh-orbit-ring sh-ring-3"></div>
+                <div class="sh-orbit-ring sh-ring-4"></div>
+                <div class="sh-core">
+                  <strong>VAULT</strong>
+                  <span>WORM 3-2-1-1-0</span>
+                </div>
+              </div>
+            </div>
+            <div class="sh-sphere-tags" aria-hidden="true">
+              <span class="sh-tag-edge">EDGE: 192.0.2.10</span>
+              <span class="sh-tag-ssh">SSH: 203.0.113.50</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="sh-wrap sh-plate-wrap">
+        <figure class="sh-bunker-plate">
+          <img src="assets/hero.jpg" alt="Obsidian geodesic Faraday dome surrounded by four glowing emerald orbital defense rings" width="1200" height="675" class="sh-hero-img" decoding="async" fetchpriority="high">
+          <figcaption class="sh-plate-cap">
+            <span>VISUAL PLATE 01 · GEODESIC FARADAY DOME</span>
+            <span>ZERO-ORIGIN SHIELD · 1200x675</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="sh-strip">
+      <div class="sh-wrap sh-pillars">
+        <article class="sh-pillar">
+          <span class="sh-p-code">RING 01</span>
+          <h2>Loopback Origin Isolation</h2>
+          <p>Bind application runtimes exclusively to <code>127.0.0.1</code> or internal <code>10.x</code> interfaces so direct scans never reach the origin daemon.</p>
+        </article>
+        <article class="sh-pillar">
+          <span class="sh-p-code">RING 02</span>
+          <h2>Strict PROXY Protocol v2</h2>
+          <p>Only accept client-IP headers from pinned RFC 5737 edge relay <code>192.0.2.10</code>. Never trust wildcard ranges that enable header spoofing.</p>
+        </article>
+        <article class="sh-pillar">
+          <span class="sh-p-code">RING 03</span>
+          <h2>Atomic nftables + Rollback</h2>
+          <p>Load full <code>inet filter</code> rulesets atomically with <code>nft -f</code> behind a Btrfs/ZFS pre-change snapshot and dead-man revert timer.</p>
+        </article>
+        <article class="sh-pillar">
+          <span class="sh-p-code">RING 04</span>
+          <h2>WORM 3-2-1-1-0 Recovery</h2>
+          <p>Encrypt client-side with <code>restic</code> (AES-256-CTR + Poly1305-AES), lock in S3 Compliance Mode, and run weekly read-data checks.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="sh-gen" class="sh-section">
+      <div class="sh-wrap">
+        <div class="sh-sec-head">
+          <p class="sh-eyebrow">INTERACTIVE CONFIG GENERATOR</p>
+          <h2 class="sh-h2">Zero-Origin nftables, PROXY v2 &amp; Restic Vault Builder</h2>
+          <p class="sh-sub">Toggle hardening controls and RFC 5737/3849 allowlist addresses to compute a live 0 to 100 Resilience Score and copy-ready configuration files.</p>
+        </div>
+
+        <div class="sh-lab-grid">
+          <div class="sh-panel">
+            <h3 class="sh-panel-title">Control Surface</h3>
+
+            <label class="sh-input-group">
+              <span>Edge Proxy IPv4 (RFC 5737)</span>
+              <input id="sh-edge-ip" type="text" value="192.0.2.10" maxlength="39" autocomplete="off">
+            </label>
+            <label class="sh-input-group">
+              <span>Bastion SSH IPv4 (RFC 5737)</span>
+              <input id="sh-ssh-ip" type="text" value="203.0.113.50" maxlength="39" autocomplete="off">
+            </label>
+
+            <div class="sh-checks">
+              <label class="sh-check">
+                <input id="sh-opt-edge" type="checkbox" checked>
+                <span>Restrict ingress TCP/443 strictly to Edge Proxy IP</span>
+              </label>
+              <label class="sh-check">
+                <input id="sh-opt-bastion" type="checkbox" checked>
+                <span>Pin SSH TCP/22 strictly to Bastion IP</span>
+              </label>
+              <label class="sh-check">
+                <input id="sh-opt-ipv6" type="checkbox" checked>
+                <span>Include IPv6 RFC 3849 (<code>2001:db8::10</code>) &amp; ICMPv6 ND</span>
+              </label>
+              <label class="sh-check">
+                <input id="sh-opt-deadman" type="checkbox" checked>
+                <span>Arm 120s dead-man rollback timer</span>
+              </label>
+              <label class="sh-check">
+                <input id="sh-opt-snap" type="checkbox" checked>
+                <span>Capture Btrfs/ZFS pre-change snapshot</span>
+              </label>
+              <label class="sh-check">
+                <input id="sh-opt-worm" type="checkbox" checked>
+                <span>Enable S3 Object Lock <strong>Compliance Mode</strong> (WORM)</span>
+              </label>
+              <label class="sh-check">
+                <input id="sh-opt-check" type="checkbox" checked>
+                <span>Schedule weekly <code>restic check --read-data-subset=10%</code></span>
+              </label>
+            </div>
+
+            <label class="sh-input-group">
+              <span>WORM Retention Lock Window</span>
+              <select id="sh-retention">
+                <option value="30">30 days (short compliance)</option>
+                <option value="90" selected>90 days (recommended baseline)</option>
+                <option value="365">365 days (archival lock)</option>
+              </select>
+            </label>
+
+            <div class="sh-score-box" aria-live="polite">
+              <div class="sh-score-top">
+                <span class="sh-score-lbl">RESILIENCE SCORE</span>
+                <strong id="sh-score-num" class="sh-score-val">100 / 100</strong>
+              </div>
+              <svg class="sh-meter-svg" viewBox="0 0 320 14" width="320" height="14" role="img" aria-labelledby="sh-meter-t sh-meter-d">
+                <title id="sh-meter-t">Zero-Origin Resilience Score Bar</title>
+                <desc id="sh-meter-d">Horizontal progress bar representing the computed 0 to 100 hardening resilience score across firewall, rollback, and immutable backup controls.</desc>
+                <rect x="0" y="0" width="320" height="14" fill="#101d18"></rect>
+                <rect id="sh-meter-fill" x="0" y="0" width="320" height="14" fill="#34d399"></rect>
+              </svg>
+              <p id="sh-score-msg" class="sh-score-msg">Hardened posture: zero-origin isolation, safe rollback, and immutable verified backups active.</p>
+            </div>
+          </div>
+
+          <div class="sh-output">
+            <div class="sh-out-bar">
+              <div class="sh-out-tabs" role="tablist" aria-label="Generated configuration file">
+                <button type="button" role="tab" id="sh-tab-nft" class="sh-out-tab is-active" aria-selected="true" aria-controls="sh-view-nft" data-view="nft">nftables.conf</button>
+                <button type="button" role="tab" id="sh-tab-nginx" class="sh-out-tab" aria-selected="false" aria-controls="sh-view-nginx" data-view="nginx">nginx-proxy-v2.conf</button>
+                <button type="button" role="tab" id="sh-tab-restic" class="sh-out-tab" aria-selected="false" aria-controls="sh-view-restic" data-view="restic">restic-32110.sh</button>
+              </div>
+              <button type="button" id="sh-copy-btn" class="sh-copy-btn">Copy Config</button>
+            </div>
+            <div id="sh-view-nft" role="tabpanel" aria-labelledby="sh-tab-nft">
+              <pre class="sh-code"><code id="sh-out-nft"></code></pre>
+            </div>
+            <div id="sh-view-nginx" role="tabpanel" aria-labelledby="sh-tab-nginx" hidden>
+              <pre class="sh-code"><code id="sh-out-nginx"></code></pre>
+            </div>
+            <div id="sh-view-restic" role="tabpanel" aria-labelledby="sh-tab-restic" hidden>
+              <pre class="sh-code"><code id="sh-out-restic"></code></pre>
+            </div>
+            <p id="sh-copy-note" class="sh-copy-note" aria-live="polite"></p>
+            <div class="sh-warnings-box">
+              <p class="sh-warn-title">Active Security Advisories</p>
+              <ul id="sh-advisories" class="sh-advisories"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sh-worm" class="sh-section sh-section-alt">
+      <div class="sh-wrap">
+        <div class="sh-sec-head">
+          <p class="sh-eyebrow">IMMUTABLE RECOVERY STANDARD</p>
+          <h2 class="sh-h2">The Modernized 3-2-1-1-0 Backup Contract</h2>
+          <p class="sh-sub">Governance mode can be overridden by compromised admin credentials. Compliance Mode enforces kernel-and-vault immutability until the retain-until timestamp expires.</p>
+        </div>
+
+        <ol class="sh-worm-grid">
+          <li><strong>3</strong><span>Copies total</span><p>Primary production volume plus two independent encrypted backup repositories.</p></li>
+          <li><strong>2</strong><span>Distinct media</span><p>Separate local NVMe/ZFS snapshot tier from S3-compatible object storage.</p></li>
+          <li><strong>1</strong><span>Offsite domain</span><p>Isolated failure zone, separate billing account, and distinct IAM credentials.</p></li>
+          <li><strong>1</strong><span>Immutable copy</span><p>S3 Object Lock Compliance Mode blocks deletion and retention shortening, even by root.</p></li>
+          <li><strong>0</strong><span>Unverified errors</span><p>Weekly <code>restic check --read-data-subset=10%</code> and periodic sandboxed restore drills.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="sh-inquiry" class="sh-section sh-section-form">
+      <div class="sh-wrap sh-form-grid">
+        <div>
+          <p class="sh-eyebrow">HARDENING ENGAGEMENT</p>
+          <h2 class="sh-h2">Commission Origin Shielding &amp; Backup Hardening</h2>
+          <p class="sh-sub">
+            Share your ingress topology, Linux distribution, SSH access path, and current backup verification posture. Every engagement begins under Mutual NDA with pre-change rollback snapshots.
+          </p>
+          <p class="sh-mail-note">Direct channel: <a href="mailto:contact@originzero.art?subject=Shield%20%C2%B7%20Zero-Origin%20Hardening">contact@originzero.art</a></p>
+        </div>
+
+        <form id="sh-contact-form" class="sh-form" method="post" action="/api/contact" novalidate>
+          <div class="sh-hp" aria-hidden="true">
+            <label for="sh-website">Leave empty</label>
+            <input id="sh-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <label class="sh-field">
+            <span>Name</span>
+            <input name="name" type="text" required minlength="2" maxlength="100" autocomplete="name" placeholder="Viktor Petrov">
+          </label>
+          <label class="sh-field">
+            <span>Work Email</span>
+            <input name="email" type="email" required maxlength="160" autocomplete="email" placeholder="viktor@infra.example">
+          </label>
+          <label class="sh-field">
+            <span>Infrastructure &amp; Backup Goals</span>
+            <textarea name="message" rows="4" required minlength="12" maxlength="2000" placeholder="Host count, edge proxy setup, current firewall stack, and RPO/RTO targets."></textarea>
+          </label>
+          <div class="sh-form-actions">
+            <button type="submit" class="sh-btn-emerald">Dispatch Request</button>
+            <a class="sh-btn-caution" href="mailto:contact@originzero.art?subject=Shield%20%C2%B7%20Zero-Origin%20Hardening">Mailto Fallback</a>
+          </div>
+          <p id="sh-form-status" class="sh-form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sh-footer">
+    <div class="sh-wrap sh-footer-row">
+      <span>SHIELD // ZERO-ORIGIN LAB BY <a href="https://originzero.art/">originZero.Art</a></span>
+      <span>RFC 5737 / RFC 3849 EXAMPLES ONLY · STRICT CSP · ZERO TRACKING</span>
+    </div>
+    <span>Art concept bunker (100% AI-generated firewall samples); stage before enabling rules. No liability assumed.</span>
+</footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kubernetes 1.33, Gateway API &amp; SRE Control Plane | originZero.Art</title>
+  <meta name="description" content="Alpine Ice Control Plane dashboard covering Kubernetes 1.33 Pod Security Admission and user namespaces, Gateway API HTTPRoute/GRPCRoute/ReferenceGrant, etcd 8 GB quota math, and multi-window SLO burn-rate alerts.">
+  <link rel="canonical" href="https://originzero.art/work/platform/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="cp-body">
+  <header class="cp-topbar-deck">
+    <div class="cp-topbar-inner">
+      <div class="cp-brand-cluster">
+        <a class="cp-home-chip" href="https://originzero.art/">originZero.Art / Index</a>
+        <div class="cp-cluster-id">
+          <span class="cp-k8s-ver">K8s 1.33</span>
+          <span class="cp-k8s-env">CLUSTER-DEMO · 192.0.2.0/24</span>
+        </div>
+      </div>
+      <nav class="cp-quick-nav" aria-label="Page sections">
+        <a href="#cp-workspace">Control Plane</a>
+        <a href="#cp-intake">SRE Intake</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="cp-shell">
+    <section class="cp-intro-band">
+      <div class="cp-intro-copy">
+        <div class="cp-intro-left">
+          <p class="cp-eyebrow">L7-L4 PLATFORM ENGINEERING · 2026-2027</p>
+          <h1 class="cp-headline">Alpine Ice Control Plane</h1>
+          <p class="cp-lead">Role-oriented Gateway API routing, Kubernetes 1.33 user-namespace isolation, bounded etcd Raft storage math, and multi-window SLO error-budget alerting.</p>
+        </div>
+        <div class="cp-summary-strip" aria-label="Platform invariants">
+          <div class="cp-sum-item">
+            <span>PSA PROFILE</span>
+            <strong>restricted</strong>
+          </div>
+          <div class="cp-sum-item">
+            <span>ETCD CEILING</span>
+            <strong>8 GiB max</strong>
+          </div>
+          <div class="cp-sum-item">
+            <span>FAST BURN</span>
+            <strong>14.4x / 1h+5m</strong>
+          </div>
+          <div class="cp-sum-item">
+            <span>GITOPS SYNC</span>
+            <strong>Pull / Atomic</strong>
+          </div>
+        </div>
+      </div>
+
+      <figure class="cp-tower-plate">
+        <div class="cp-tower-frame">
+          <img class="cp-tower-img" src="assets/hero.jpg" alt="Glacier-white cantilevered architectural modules and cobalt glass twin towers connected by skybridges on an alpine granite base." width="1200" height="675" loading="eager" fetchpriority="high" decoding="async">
+        </div>
+        <figcaption class="cp-tower-caption">
+          <span class="cp-tower-ref">TOPOLOGY PLATE</span>
+          <span>Decoupled twin control-plane towers linked via explicit contracts: operators own Gateway &amp; Raft storage while tenant routes stay isolated.</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="cp-story-strip" aria-label="Control plane lifecycle flow">
+      <article class="cp-story-card cp-tilt-left">
+        <div class="cp-story-face">
+          <span class="cp-story-step">01 · INGEST</span>
+          <h2>Role-Oriented Gateway</h2>
+          <p><code>HTTPRoute</code> and <code>GRPCRoute</code> attach to operator-owned listeners; cross-namespace backends stay closed until <code>ReferenceGrant</code> allows them.</p>
+          <button type="button" class="cp-story-jump" data-cp-jump="cp-tab-gateway">Open Gateway Tab -&gt;</button>
+        </div>
+      </article>
+
+      <div class="cp-story-bridge" aria-hidden="true">-&gt;</div>
+
+      <article class="cp-story-card cp-tilt-center">
+        <div class="cp-story-face">
+          <span class="cp-story-step">02 · RECONCILE</span>
+          <h2>Atomic Pull &amp; Quorum</h2>
+          <p>Watch bookmarks advance <code>resourceVersion</code> without relist storms, while MVCC compaction keeps etcd safely under the 8 GiB Raft ceiling.</p>
+          <button type="button" class="cp-story-jump" data-cp-jump="cp-tab-etcd">Open etcd Tab -&gt;</button>
+        </div>
+      </article>
+
+      <div class="cp-story-bridge" aria-hidden="true">-&gt;</div>
+
+      <article class="cp-story-card cp-tilt-right">
+        <div class="cp-story-face">
+          <span class="cp-story-step">03 · BURN-RATE GATE</span>
+          <h2>Error-Budget Halt</h2>
+          <p>Multi-window SRE burn rates (14.4x fast page, 6x slow page) freeze progressive canary weights before monthly downtime budgets evaporate.</p>
+          <button type="button" class="cp-story-jump" data-cp-jump="cp-tab-slo">Open SLO Lab -&gt;</button>
+        </div>
+      </article>
+    </section>
+
+    <section id="cp-workspace" class="cp-workspace" aria-label="Interactive control plane tabs">
+      <div class="cp-tab-strip" role="tablist" aria-label="Control plane modules">
+        <button id="cp-tab-slo" class="cp-tab-btn" type="button" role="tab" aria-selected="true" aria-controls="cp-panel-slo" tabindex="0">SLO Burn-Rate &amp; Canary Lab</button>
+        <button id="cp-tab-etcd" class="cp-tab-btn" type="button" role="tab" aria-selected="false" aria-controls="cp-panel-etcd" tabindex="-1">etcd Quota &amp; Informer Safety</button>
+        <button id="cp-tab-gateway" class="cp-tab-btn" type="button" role="tab" aria-selected="false" aria-controls="cp-panel-gateway" tabindex="-1">Gateway API &amp; PSA 1.33</button>
+      </div>
+
+      <div id="cp-panel-slo" class="cp-pane-frame" role="tabpanel" aria-labelledby="cp-tab-slo">
+        <div class="cp-slo-grid">
+          <div class="cp-controls-card">
+            <h2>Simulator Parameters</h2>
+            <div class="cp-ctl-group">
+              <label for="cp-slo-target">30-Day SLO Target</label>
+              <select id="cp-slo-target">
+                <option value="99.9">99.9% (43.2 min monthly budget)</option>
+                <option value="99.95">99.95% (21.6 min monthly budget)</option>
+                <option value="99.99">99.99% (4.32 min monthly budget)</option>
+              </select>
+            </div>
+
+            <div class="cp-ctl-group">
+              <div class="cp-ctl-head">
+                <label for="cp-err-rate">Observed 5m / 1h Error Rate</label>
+                <output id="cp-err-out" for="cp-err-rate">0.80%</output>
+              </div>
+              <input id="cp-err-rate" type="range" min="0" max="5" step="0.05" value="0.8">
+            </div>
+
+            <div class="cp-ctl-group">
+              <div class="cp-ctl-head">
+                <label for="cp-canary-wt">HTTPRoute Canary Traffic Weight</label>
+                <output id="cp-canary-out" for="cp-canary-wt">15%</output>
+              </div>
+              <input id="cp-canary-wt" type="range" min="0" max="100" step="5" value="15">
+            </div>
+
+            <div class="cp-ctl-group">
+              <div class="cp-ctl-head">
+                <label for="cp-days-elapsed">Days Elapsed in 30-Day Window</label>
+                <output id="cp-days-out" for="cp-days-elapsed">12 d</output>
+              </div>
+              <input id="cp-days-elapsed" type="range" min="0" max="29" step="1" value="12">
+            </div>
+
+            <p class="cp-formula-note">Burn rate = observed error rate / (100% - SLO). Multi-window alerts <strong>AND</strong> both windows (long AND short) to cut false-positive pages while keeping fast detection. A 14.4x rate exhausts the 30-day budget in ~50 hours; 6x exhausts it in 5 days.</p>
+          </div>
+
+          <div class="cp-telemetry-stack">
+            <div class="cp-container-zone">
+              <div class="cp-metric-shelf" aria-live="polite" aria-atomic="true">
+                <article class="cp-metric-tile">
+                  <span class="cp-m-label">CURRENT BURN</span>
+                  <strong id="cp-out-burn">8.00x</strong>
+                  <small id="cp-out-alert" class="cp-alert-pill" data-severity="warn">PAGE: 6x SLOW BURN</small>
+                </article>
+                <article class="cp-metric-tile">
+                  <span class="cp-m-label">BUDGET REMAINING</span>
+                  <strong id="cp-out-rem-min">25.9 min</strong>
+                  <small id="cp-out-rem-pct">60.0% of 43.2 min</small>
+                </article>
+                <article class="cp-metric-tile">
+                  <span class="cp-m-label">TIME TO ZERO</span>
+                  <strong id="cp-out-tte">54.0 h</strong>
+                  <small id="cp-out-stable">Stable weight: 85%</small>
+                </article>
+              </div>
+            </div>
+
+            <div class="cp-burn-table-wrap">
+              <table class="cp-burn-table">
+                <caption>Multi-Window Alert Matrix (Google SRE Pattern)</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Tier</th>
+                    <th scope="col">Burn</th>
+                    <th scope="col">Windows (Long AND Short)</th>
+                    <th scope="col">Budget</th>
+                    <th scope="col">State</th>
+                  </tr>
+                </thead>
+                <tbody id="cp-alert-rows"></tbody>
+              </table>
+            </div>
+
+            <div class="cp-route-sheet">
+              <div class="cp-sheet-bar">
+                <span>gateway-api-canary-httproute.yaml</span>
+                <button id="cp-copy-yaml" type="button" class="cp-copy-chip">Copy YAML</button>
+              </div>
+              <pre class="cp-yaml-view"><code id="cp-httproute-yaml"></code></pre>
+              <span id="cp-copy-feedback" class="cp-copy-feedback" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="cp-panel-etcd" class="cp-pane-frame" role="tabpanel" aria-labelledby="cp-tab-etcd" hidden>
+        <div class="cp-container-zone">
+          <div class="cp-two-cards">
+            <article class="cp-info-card">
+              <h2>etcd Raft Storage Quota &amp; Defrag Math</h2>
+              <p>Default <code>--quota-backend-bytes</code> is <strong>2 GiB</strong> (with <code>1.5 MB</code> default <code>--max-request-bytes</code>); production clusters should stay below the <strong>8 GiB</strong> ceiling so leader snapshots, WAL replay, and Raft heartbeats stay predictable.</p>
+              <div class="cp-etcd-calc">
+                <div class="cp-ctl-group">
+                  <div class="cp-ctl-head">
+                    <label for="cp-etcd-used">Live Keyspace Size (GiB)</label>
+                    <output id="cp-etcd-used-out" for="cp-etcd-used">3.4 GiB</output>
+                  </div>
+                  <input id="cp-etcd-used" type="range" min="0.4" max="9.0" step="0.2" value="3.4">
+                </div>
+                <div class="cp-ctl-group">
+                  <div class="cp-ctl-head">
+                    <label for="cp-etcd-rev">Uncompacted Revision Churn (GiB)</label>
+                    <output id="cp-etcd-rev-out" for="cp-etcd-rev">1.6 GiB</output>
+                  </div>
+                  <input id="cp-etcd-rev" type="range" min="0" max="4.0" step="0.2" value="1.6">
+                </div>
+                <dl class="cp-etcd-readout" aria-live="polite">
+                  <div>
+                    <dt>Total DB Footprint</dt>
+                    <dd id="cp-etcd-total">5.0 GiB</dd>
+                  </div>
+                  <div>
+                    <dt>vs. 8 GiB Ceiling</dt>
+                    <dd id="cp-etcd-status">HEALTHY (62.5%)</dd>
+                  </div>
+                </dl>
+              </div>
+              <p class="cp-small-note">Procedure: compact stale MVCC revisions first, then run serial one-member-at-a-time <code>etcdctl defrag</code> (blocks reads and writes synchronously on the target member!). After hitting <code>NOSPACE</code>, run <code>etcdctl alarm disarm</code> once space is reclaimed to lift read-only mode.</p>
+            </article>
+
+            <article class="cp-info-card">
+              <h2>List/Watch/Bookmark Informer Safety</h2>
+              <p>Unbounded controller relists spike API server memory and saturate etcd reads. Enforce deterministic client and GitOps invariants:</p>
+              <ul class="cp-check-list">
+                <li><strong>Watch Bookmarks:</strong> Request <code>allowWatchBookmarks=true</code> so idle streams advance <code>resourceVersion</code> without full LIST sweeps on reconnect.</li>
+                <li><strong>ResourceVersion="0" Reads:</strong> Serve non-quorum cache reads from the API server watch cache rather than hammering the Raft leader.</li>
+                <li><strong>Chunked Pagination:</strong> Cap initial LIST calls with <code>limit=500</code> and jittered exponential backoff on <code>429 Too Many Requests</code> or <code>410 Gone</code>.</li>
+                <li><strong>Atomic Pull GitOps &amp; selfHeal Warning:</strong> Reconcilers pull signed manifests, dry-run validate schemas, and roll back on failed readiness probes. Pause automated <code>selfHeal</code> during break-glass hotfixes so the reconciler does not revert incident mitigations.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div id="cp-panel-gateway" class="cp-pane-frame" role="tabpanel" aria-labelledby="cp-tab-gateway" hidden>
+        <div class="cp-container-zone">
+          <div class="cp-three-cards">
+            <article class="cp-info-card">
+              <span class="cp-badge-blue">GATEWAY API v1.3+</span>
+              <h3>Role-Oriented Routing</h3>
+              <p>Replaces monolithic legacy <code>Ingress</code> annotations with separated ownership: cluster operators own <code>GatewayClass</code> and <code>Gateway</code>, while application teams manage <code>HTTPRoute</code> and method-level <code>GRPCRoute</code> objects.</p>
+            </article>
+            <article class="cp-info-card">
+              <span class="cp-badge-blue">CROSS-NAMESPACE</span>
+              <h3>ReferenceGrant Boundary</h3>
+              <p>Routes in namespace <code>edge</code> cannot reference a <code>Service</code> or TLS <code>Secret</code> inside namespace <code>payments</code> until the target namespace explicitly applies a matching <code>ReferenceGrant</code> paired with the cross-namespace <code>HTTPRoute</code>.</p>
+            </article>
+            <article class="cp-info-card">
+              <span class="cp-badge-blue">K8S 1.32 / 1.33</span>
+              <h3>PSA restricted &amp; User Namespaces</h3>
+              <p>Enforce <code>pod-security.kubernetes.io/enforce: restricted</code> across tenant namespaces (non-root, seccomp RuntimeDefault, drop ALL capabilities). Kubernetes 1.33 enables <code>UserNamespacesSupport</code> by default, but pods must still opt in with <code>spec.hostUsers: false</code> on Linux &gt;= 6.3 and containerd 2.0+.</p>
+            </article>
+          </div>
+          <div class="cp-route-sheet cp-refgrant-sheet">
+            <div class="cp-sheet-bar">
+              <span>referencegrant-edge-to-payments.yaml (pairs with cross-namespace HTTPRoute)</span>
+            </div>
+            <pre class="cp-yaml-view"><code>apiVersion: gateway.networking.k8s.io/v1beta1
+kind: ReferenceGrant
+metadata:
+  name: allow-edge-httproute
+  namespace: payments
+spec:
+  from:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      namespace: edge
+  to:
+    - group: ""
+      kind: Service
+      name: payments-v2-stable</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cp-intake" class="cp-intake-band">
+      <div class="cp-intake-copy">
+        <p class="cp-eyebrow">RELIABILITY ENGINEERING INTAKE</p>
+        <h2>Commission a Platform &amp; SRE Review</h2>
+        <p>Engage originZero.Art for Kubernetes 1.33 upgrade readiness, Gateway API migrations from legacy Ingress, etcd storage stabilization, atomic GitOps hardening, and multi-window SLO design.</p>
+        <p class="cp-contact-alt">Direct email: <a href="mailto:contact@originzero.art">contact@originzero.art</a></p>
+      </div>
+
+      <form id="cp-contact-form" class="cp-intake-card" method="post" action="/api/contact" novalidate>
+        <input type="hidden" name="concept" value="Platform · Kubernetes SRE">
+        <div class="cp-hp-slot" aria-hidden="true">
+          <label for="cp-website">Website</label>
+          <input id="cp-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="cp-field-pair">
+          <div class="cp-ctl-group">
+            <label for="cp-name">Full Name</label>
+            <input id="cp-name" name="name" type="text" required minlength="2" maxlength="120" autocomplete="name" placeholder="Morgan Lee">
+            <span class="cp-err-text">Enter at least 2 characters.</span>
+          </div>
+          <div class="cp-ctl-group">
+            <label for="cp-email">Work Email</label>
+            <input id="cp-email" name="email" type="email" required maxlength="180" autocomplete="email" placeholder="sre@platform.example">
+            <span class="cp-err-text">Enter a valid email address.</span>
+          </div>
+        </div>
+
+        <div class="cp-ctl-group">
+          <label for="cp-message">Cluster Scope &amp; Reliability Goals</label>
+          <textarea id="cp-message" name="message" rows="4" required minlength="12" maxlength="2000" placeholder="Describe cluster count, Kubernetes version, Gateway API controller, and current SLO / etcd bottlenecks."></textarea>
+          <span class="cp-err-text">Provide at least 12 characters of context.</span>
+        </div>
+
+        <div class="cp-intake-actions">
+          <button id="cp-submit-btn" type="submit" class="cp-primary-btn">Send SRE Intake</button>
+          <a class="cp-secondary-link" href="mailto:contact@originzero.art?subject=Platform%20Kubernetes%20SRE%20Intake">Email fallback</a>
+        </div>
+        <p id="cp-form-status" class="cp-form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="cp-footer">
+    <span>originZero.Art · Alpine Ice Control Plane (L7-L4)</span>
+    <span>Self-hosted fonts · Strict CSP · Zero external calls</span>
+    <a href="https://originzero.art/">Back to originZero.Art</a>
+    <span>Art concept console (100% AI-generated cluster specs); swap with verified manifests. No liability assumed.</span>
+</footer>
+
+  <noscript>
+    <p class="cp-noscript">JavaScript disabled. Core documentation remains available; contact contact@originzero.art directly.</p>
+  </noscript>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

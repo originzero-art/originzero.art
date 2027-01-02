@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atelier Kengo · Architectural Cover &amp; Plate Filmstrip</title>
+  <meta name="description" content="Full-viewport architectural monograph cover, horizontal scroll-snap plate filmstrip, dynamic scale-ratio drafting ledger (1:50, 1:100, 1:500), and ISO title-block commission form.">
+  <link rel="canonical" href="https://originzero.art/work/atelier-kengo/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="kengo-bar">
+    <div class="kengo-bar-wrap">
+      <div class="kengo-bar-left">
+        <a href="https://originzero.art/" class="kengo-index-stamp" aria-label="Return to originZero.Art portfolio">← originZero.Art</a>
+        <a href="#cover" class="kengo-monogram">
+          <span class="kengo-chop" aria-hidden="true">AK</span>
+          <span>ATELIER KENGO</span>
+        </a>
+      </div>
+      <nav class="kengo-nav" aria-label="Monograph sections">
+        <a href="#monograph">Monograph</a>
+        <a href="#plates">Plates</a>
+        <a href="#scale-sheet">Scale Ledger</a>
+        <a href="#title-block">Commission</a>
+      </nav>
+      <span class="kengo-coords">47.37N / 8.54E</span>
+    </div>
+  </header>
+
+  <main>
+    <noscript>
+      <p class="kengo-noscript">JavaScript is disabled. The 3D monograph page turner, scale-ratio ledger, and drawing sheet dialog require scripts; write to <a href="mailto:contact@originzero.art" class="kengo-mail-ref">contact@originzero.art</a> for archival dossiers.</p>
+    </noscript>
+    <section id="cover" class="kengo-cover" aria-label="Architectural monograph cover">
+      <div class="kengo-cover-meta">
+        <span>MONOGRAPH 04 · ZURICH / KYOTO</span>
+        <span>BOARD-FORMED CONCRETE &amp; HINOKI</span>
+      </div>
+      <h1 class="kengo-cover-title">Measured Light in Timber &amp; Stone.</h1>
+      <figure class="kengo-cover-plate">
+        <img
+          src="assets/hero.jpg"
+          alt="Concrete and cedar architectural pavilion reflected in a quiet dark stone basin"
+          class="kengo-cover-img"
+          width="1200"
+          height="675"
+        >
+        <figcaption class="kengo-cover-cap">
+          <span>FIG. 01 · LAKEFRONT PAVILION · ZURICH · 2026</span>
+          <a href="#monograph" class="kengo-scroll-cue">Open 3D Monograph ↓</a>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="monograph" class="kengo-book-section" aria-labelledby="kengo-book-heading">
+      <div class="kengo-wrap">
+        <div class="kengo-strip-header">
+          <div>
+            <p class="kengo-eyebrow">INTERACTIVE 3D HARDCOVER EDITION</p>
+            <h2 id="kengo-book-heading" class="kengo-h2">Open-Book Architectural Monograph</h2>
+          </div>
+          <div class="kengo-book-toolbar">
+            <span id="kengo-book-status" class="kengo-counter" aria-live="polite">Cover · 0 / 4</span>
+            <button type="button" id="kengo-book-prev" class="kengo-step" aria-label="Previous monograph spread">← Prev</button>
+            <button type="button" id="kengo-book-next" class="kengo-step" aria-label="Next monograph spread">Next →</button>
+          </div>
+        </div>
+
+        <div class="kengo-spread-dots" role="tablist" aria-label="Jump to monograph spread">
+          <button type="button" class="kengo-spread-tab is-current" role="tab" aria-selected="true" data-go-spread="0">Cover</button>
+          <button type="button" class="kengo-spread-tab" role="tab" aria-selected="false" data-go-spread="1">I. Concrete</button>
+          <button type="button" class="kengo-spread-tab" role="tab" aria-selected="false" data-go-spread="2">II. Joinery</button>
+          <button type="button" class="kengo-spread-tab" role="tab" aria-selected="false" data-go-spread="3">III. Kyoto</button>
+          <button type="button" class="kengo-spread-tab" role="tab" aria-selected="false" data-go-spread="4">IV. Dossier</button>
+        </div>
+
+        <div class="kengo-book-stage" id="kengo-book-stage" data-spread="0" tabindex="0" role="region" aria-roledescription="interactive monograph book" aria-label="Four-spread 3D hardcover monograph. Use Arrow Left and Arrow Right keys to turn pages.">
+          <button type="button" class="kengo-edge-hit kengo-edge-prev" id="kengo-edge-prev" aria-label="Turn to previous page"></button>
+
+          <div class="kengo-book-rig" id="kengo-book-rig">
+            <div class="kengo-board-left" aria-hidden="true"></div>
+            <div class="kengo-paper-stack-left" aria-hidden="true"></div>
+            <div class="kengo-spine-groove" aria-hidden="true"></div>
+            <div class="kengo-paper-stack-right" aria-hidden="true"></div>
+
+            <!-- Static back inside endpaper (visible on right at spread 4) -->
+            <div class="kengo-endpaper-right">
+              <div class="kengo-page-inner kengo-page-dossier">
+                <p class="kengo-page-kicker">IV. COMMISSION DOSSIER · RECTO</p>
+                <h3 class="kengo-page-title">Begin a Schematic Inquiry</h3>
+                <p class="kengo-page-copy">Private residences, gallery wings, and civic timber pavilions accepted on a strict two-commission annual quota across Europe and Japan.</p>
+                <dl class="kengo-page-specs">
+                  <div><dt>Offices</dt><dd>Zurich / Kyoto</dd></div>
+                  <div><dt>Typical Horizon</dt><dd>18 to 30 Months</dd></div>
+                  <div><dt>Lead Format</dt><dd>ISO A1 / BIM-L3</dd></div>
+                  <div><dt>Archive</dt><dd>Edition 04 / 2026</dd></div>
+                </dl>
+                <div class="kengo-page-actions">
+                  <a href="#title-block" class="kengo-book-cta">Issue Title Block ↓</a>
+                  <button type="button" class="kengo-book-reset" data-go-spread="0">Close Folio</button>
+                </div>
+                <span class="kengo-folio-num">PAGE 08</span>
+              </div>
+            </div>
+
+            <!-- Leaf 4: Front = III. Kyoto Pavilion recto / Back = IV. Commission Dossier verso -->
+            <article class="kengo-leaf kengo-leaf-4" data-leaf="4" aria-label="Leaf 4">
+              <div class="kengo-face kengo-face-front">
+                <div class="kengo-page-inner">
+                  <p class="kengo-page-kicker">III. KYOTO PAVILION · RECTO</p>
+                  <h3 class="kengo-page-title">Solstice Court &amp; Dual Wings</h3>
+                  <p class="kengo-page-copy">Two parallel hinoki wings frame an acoustic moss courtyard along a strict east-west meridian. Raked Shirakawa gravel drains seasonal rain silently into subterranean stone cisterns.</p>
+                  <dl class="kengo-page-specs">
+                    <div><dt>Location</dt><dd>Sakyo-ku, Kyoto</dd></div>
+                    <div><dt>Footprint</dt><dd>19 × 15 m (285 m²)</dd></div>
+                    <div><dt>Aperture</dt><dd>31.4 deg Solstice</dd></div>
+                    <div><dt>Screen Span</dt><dd>6.4 m Clear Shoji</dd></div>
+                  </dl>
+                  <span class="kengo-folio-num">PAGE 06</span>
+                </div>
+              </div>
+              <div class="kengo-face kengo-face-back">
+                <div class="kengo-page-inner kengo-page-dark">
+                  <p class="kengo-page-kicker kengo-kicker-light">IV. COMMISSION DOSSIER · VERSO</p>
+                  <h3 class="kengo-page-title kengo-title-light">Four-Phase Delivery</h3>
+                  <ol class="kengo-phase-list">
+                    <li><strong>01</strong><span>Site Datum &amp; Solar Model</span></li>
+                    <li><strong>02</strong><span>Schematic Timber Proportion</span></li>
+                    <li><strong>03</strong><span>1:1 Full-Scale Joinery Mockup</span></li>
+                    <li><strong>04</strong><span>Site Supervision &amp; Handover</span></li>
+                  </ol>
+                  <p class="kengo-page-copy kengo-copy-light">Set in Syne, Inter, and JetBrains Mono for archival digital monograph inspection.</p>
+                  <span class="kengo-folio-num kengo-num-light">PAGE 07</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Leaf 3: Front = II. Cedar Joinery recto / Back = III. Kyoto Pavilion verso -->
+            <article class="kengo-leaf kengo-leaf-3" data-leaf="3" aria-label="Leaf 3">
+              <div class="kengo-face kengo-face-front">
+                <div class="kengo-page-inner">
+                  <p class="kengo-page-kicker">II. CEDAR JOINERY · RECTO</p>
+                  <h3 class="kengo-page-title">Dry-Fitted Hinoki &amp; Shadow</h3>
+                  <p class="kengo-page-copy">Vertical kiln-dried cedar slats regulate afternoon glare while concealing acoustic mineral wool behind 12 mm shadow reveals. Compression joints lock without visible perimeter fasteners.</p>
+                  <dl class="kengo-page-specs">
+                    <div><dt>Timber Species</dt><dd>Kiso Hinoki Cypress</dd></div>
+                    <div><dt>Slat Module</dt><dd>40 × 65 mm @ 80 OC</dd></div>
+                    <div><dt>Moisture Band</dt><dd>11.5% Kiln Stabilized</dd></div>
+                    <div><dt>Fastening</dt><dd>Concealed Dowel Pin</dd></div>
+                  </dl>
+                  <span class="kengo-folio-num">PAGE 04</span>
+                </div>
+              </div>
+              <div class="kengo-face kengo-face-back">
+                <div class="kengo-page-inner kengo-page-plate-stone">
+                  <p class="kengo-page-kicker kengo-kicker-light">PLATE III · KYOTO SECTION</p>
+                  <svg class="kengo-leaf-diagram" viewBox="0 0 280 180" width="280" height="180" aria-hidden="true">
+                    <line x1="20" y1="140" x2="260" y2="140" stroke="#f7f5f0" stroke-width="1.5"></line>
+                    <rect x="36" y="72" width="84" height="68" fill="none" stroke="#f7f5f0" stroke-width="1.2"></rect>
+                    <rect x="160" y="54" width="84" height="86" fill="none" stroke="#f7f5f0" stroke-width="1.2"></rect>
+                    <line x1="24" y1="72" x2="132" y2="72" stroke="#c83722" stroke-width="2"></line>
+                    <line x1="148" y1="54" x2="256" y2="54" stroke="#c83722" stroke-width="2"></line>
+                    <line x1="120" y1="140" x2="160" y2="140" stroke="#b99368" stroke-width="3"></line>
+                    <circle cx="140" cy="40" r="10" fill="none" stroke="#f7f5f0" stroke-width="1"></circle>
+                    <line x1="140" y1="50" x2="140" y2="138" stroke="#f7f5f0" stroke-width="0.7" stroke-dasharray="4 4"></line>
+                  </svg>
+                  <p class="kengo-plate-note">CROSS-SECTION 1:100 · COURTYARD LIGHT WELL &amp; EAVE DATUM</p>
+                  <span class="kengo-folio-num kengo-num-light">PAGE 05</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Leaf 2: Front = I. Concrete & Light recto / Back = II. Cedar Joinery verso -->
+            <article class="kengo-leaf kengo-leaf-2" data-leaf="2" aria-label="Leaf 2">
+              <div class="kengo-face kengo-face-front">
+                <div class="kengo-page-inner">
+                  <p class="kengo-page-kicker">I. CONCRETE &amp; LIGHT · RECTO</p>
+                  <h3 class="kengo-page-title">Cantilevered Mass &amp; Mirror Basin</h3>
+                  <p class="kengo-page-copy">Board-formed architectural concrete projects 3.8 meters over a still granite pool. High-summer sun is intercepted before reaching low-iron glazing, casting a rhythmic horizontal datum inside the pavilion.</p>
+                  <dl class="kengo-page-specs">
+                    <div><dt>Location</dt><dd>Lake Zurich, CH</dd></div>
+                    <div><dt>Cantilever</dt><dd>3.8 m Unpropped Slab</dd></div>
+                    <div><dt>Formwork</dt><dd>Rough-Sawn Douglas Fir</dd></div>
+                    <div><dt>Pool Depth</dt><dd>180 mm Dark Granite</dd></div>
+                  </dl>
+                  <span class="kengo-folio-num">PAGE 02</span>
+                </div>
+              </div>
+              <div class="kengo-face kengo-face-back">
+                <div class="kengo-page-inner kengo-page-plate-cedar">
+                  <p class="kengo-page-kicker kengo-kicker-light">PLATE II · TIMBER MODULE</p>
+                  <svg class="kengo-leaf-diagram" viewBox="0 0 280 180" width="280" height="180" aria-hidden="true">
+                    <line x1="28" y1="30" x2="28" y2="150" stroke="#f7f5f0" stroke-width="1.4"></line>
+                    <line x1="56" y1="30" x2="56" y2="150" stroke="#f7f5f0" stroke-width="1.4"></line>
+                    <line x1="84" y1="30" x2="84" y2="150" stroke="#f7f5f0" stroke-width="1.4"></line>
+                    <line x1="112" y1="30" x2="112" y2="150" stroke="#f7f5f0" stroke-width="1.4"></line>
+                    <line x1="140" y1="30" x2="140" y2="150" stroke="#c83722" stroke-width="2"></line>
+                    <line x1="168" y1="30" x2="168" y2="150" stroke="#f7f5f0" stroke-width="1.4"></line>
+                    <line x1="196" y1="30" x2="196" y2="150" stroke="#f7f5f0" stroke-width="1.4"></line>
+                    <line x1="224" y1="30" x2="224" y2="150" stroke="#f7f5f0" stroke-width="1.4"></line>
+                    <line x1="252" y1="30" x2="252" y2="150" stroke="#f7f5f0" stroke-width="1.4"></line>
+                    <rect x="20" y="80" width="240" height="20" fill="none" stroke="#f7f5f0" stroke-width="1.2"></rect>
+                  </svg>
+                  <p class="kengo-plate-note">DETAIL 1:50 · MORTISE SLAT SCREEN &amp; HORIZONTAL BATTEN</p>
+                  <span class="kengo-folio-num kengo-num-light">PAGE 03</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Leaf 1: Front = Hardcover Linen Cover / Back = I. Concrete & Light photo plate -->
+            <article class="kengo-leaf kengo-leaf-1" data-leaf="1" aria-label="Leaf 1: Monograph cover">
+              <div class="kengo-face kengo-face-front kengo-hardcover">
+                <div class="kengo-cover-cloth">
+                  <div class="kengo-cloth-top">
+                    <span class="kengo-chop" aria-hidden="true">AK</span>
+                    <span class="kengo-cloth-meta">MONOGRAPH 04</span>
+                  </div>
+                  <figure class="kengo-cloth-figure">
+                    <img
+                      src="assets/hero.jpg"
+                      alt="Concrete and cedar Lakefront Pavilion mirrored in dark stone water"
+                      class="kengo-cloth-img"
+                      width="1200"
+                      height="675"
+                    >
+                  </figure>
+                  <div class="kengo-cloth-bottom">
+                    <h3 class="kengo-cloth-title">Measured Light<br>in Timber &amp; Stone</h3>
+                    <p class="kengo-cloth-sub">ZURICH / KYOTO · 2026 EDITION</p>
+                  </div>
+                </div>
+              </div>
+              <div class="kengo-face kengo-face-back">
+                <div class="kengo-page-inner kengo-page-photo">
+                  <p class="kengo-page-kicker">PLATE I · ZURICH PAVILION</p>
+                  <figure class="kengo-leaf-figure">
+                    <img
+                      src="assets/hero.jpg"
+                      alt="Board-formed concrete eave and vertical cedar screen reflected over black granite pool"
+                      class="kengo-leaf-img"
+                      width="1200"
+                      height="675"
+                    >
+                    <figcaption>Cantilever azimuth study looking north across the reflection basin.</figcaption>
+                  </figure>
+                  <span class="kengo-folio-num">PAGE 01</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <button type="button" class="kengo-edge-hit kengo-edge-next" id="kengo-edge-next" aria-label="Turn to next page"></button>
+        </div>
+
+        <p class="kengo-book-hint">Tip: Click either page edge, use the tabs above, or focus the monograph and press ← / → keys.</p>
+      </div>
+    </section>
+
+    <section id="plates" class="kengo-filmstrip-section">
+      <div class="kengo-wrap kengo-strip-header">
+        <div>
+          <p class="kengo-eyebrow">HORIZONTAL PLATE ARCHIVE</p>
+          <h2 class="kengo-h2">Selected Works Filmstrip</h2>
+        </div>
+        <div class="kengo-strip-controls">
+          <span id="kengo-plate-counter" class="kengo-counter" aria-live="polite">01 / 05</span>
+          <button type="button" id="kengo-prev" class="kengo-step" aria-label="Previous plate">←</button>
+          <button type="button" id="kengo-next" class="kengo-step" aria-label="Next plate">→</button>
+        </div>
+      </div>
+
+      <div class="kengo-filmstrip" id="kengo-filmstrip" tabindex="0" aria-label="Scroll-snap architectural plate filmstrip">
+        <article class="kengo-plate-card" data-plate="01">
+          <div class="kengo-plate-art kengo-tone-slate">
+            <span class="kengo-plate-num">PLATE 01</span>
+            <span class="kengo-datum-line" aria-hidden="true"></span>
+          </div>
+          <div class="kengo-plate-body">
+            <h3>Lakefront Pavilion</h3>
+            <p>Zurich, CH · 420 m² · Cantilevered concrete eave over dark granite mirror pool.</p>
+            <button type="button" class="kengo-sheet-btn" data-project="pavilion">Open Drawing Sheet</button>
+          </div>
+        </article>
+
+        <article class="kengo-plate-card" data-plate="02">
+          <div class="kengo-plate-art kengo-tone-cedar">
+            <span class="kengo-plate-num">PLATE 02</span>
+            <span class="kengo-datum-line" aria-hidden="true"></span>
+          </div>
+          <div class="kengo-plate-body">
+            <h3>Kyoto Courtyard House</h3>
+            <p>Kyoto, JP · 285 m² · Dual hinoki timber wings framing a quiet gravel court.</p>
+            <button type="button" class="kengo-sheet-btn" data-project="courtyard">Open Drawing Sheet</button>
+          </div>
+        </article>
+
+        <article class="kengo-plate-card" data-plate="03">
+          <div class="kengo-plate-art kengo-tone-vermilion">
+            <span class="kengo-plate-num">PLATE 03</span>
+            <span class="kengo-datum-line" aria-hidden="true"></span>
+          </div>
+          <div class="kengo-plate-body">
+            <h3>Kunsthalle North Wing</h3>
+            <p>Basel, CH · 1,840 m² · Precast sawtooth north skylight bays for paper archives.</p>
+            <button type="button" class="kengo-sheet-btn" data-project="kunsthalle">Open Drawing Sheet</button>
+          </div>
+        </article>
+
+        <article class="kengo-plate-card" data-plate="04">
+          <div class="kengo-plate-art kengo-tone-stone">
+            <span class="kengo-plate-num">PLATE 04</span>
+            <span class="kengo-datum-line" aria-hidden="true"></span>
+          </div>
+          <div class="kengo-plate-body">
+            <h3>Engadin Library</h3>
+            <p>St. Moritz, CH · 690 m² · Alpine larch joinery stepped into Vals quartzite slope.</p>
+            <button type="button" class="kengo-sheet-btn" data-project="library">Open Drawing Sheet</button>
+          </div>
+        </article>
+
+        <article class="kengo-plate-card" data-plate="05">
+          <div class="kengo-plate-art kengo-tone-charcoal">
+            <span class="kengo-plate-num">PLATE 05</span>
+            <span class="kengo-datum-line" aria-hidden="true"></span>
+          </div>
+          <div class="kengo-plate-body">
+            <h3>Naoshima Tea Study</h3>
+            <p>Kagawa, JP · 118 m² · Rammed earth enclosure oriented to winter solstice sun.</p>
+            <button type="button" class="kengo-sheet-btn" data-project="teastudy">Open Drawing Sheet</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="scale-sheet" class="kengo-scale-section">
+      <div class="kengo-wrap">
+        <div class="kengo-strip-header">
+          <div>
+            <p class="kengo-eyebrow">DRAFTING CALIBRATION</p>
+            <h2 class="kengo-h2">Scale-Ratio Drawing Ledger</h2>
+          </div>
+          <div class="kengo-scale-switch" role="group" aria-label="Select architectural drawing scale">
+            <button type="button" class="kengo-scale-btn" data-ratio="50" aria-pressed="false">1:50</button>
+            <button type="button" class="kengo-scale-btn is-selected" data-ratio="100" aria-pressed="true">1:100</button>
+            <button type="button" class="kengo-scale-btn" data-ratio="500" aria-pressed="false">1:500</button>
+          </div>
+        </div>
+
+        <div class="kengo-ruler-strip" aria-live="polite">
+          <span id="kengo-scale-caption">SCALE 1:100 · FLOOR PLAN COORDINATION (1 cm = 1.0 m)</span>
+          <svg viewBox="0 0 240 22" width="240" height="22" class="kengo-ruler-svg" aria-hidden="true">
+            <line x1="0" y1="14" x2="240" y2="14" stroke="#141413" stroke-width="1.5"></line>
+            <line x1="0" y1="6" x2="0" y2="18" stroke="#141413" stroke-width="1.5"></line>
+            <line x1="60" y1="9" x2="60" y2="14" stroke="#141413" stroke-width="1"></line>
+            <line x1="120" y1="6" x2="120" y2="18" stroke="#c83722" stroke-width="1.5"></line>
+            <line x1="180" y1="9" x2="180" y2="14" stroke="#141413" stroke-width="1"></line>
+            <line x1="240" y1="6" x2="240" y2="18" stroke="#141413" stroke-width="1.5"></line>
+          </svg>
+        </div>
+
+        <div class="kengo-ledger-table" id="kengo-ledger-rows" role="table" aria-label="Scaled project dimensions"></div>
+      </div>
+    </section>
+
+    <section id="title-block" class="kengo-titleblock-section">
+      <div class="kengo-wrap">
+        <p class="kengo-eyebrow">NEW COMMISSION BRIEF</p>
+        <form id="kengo-commission-form" class="kengo-iso-block" method="post" action="/api/contact" novalidate>
+          <div class="kengo-iso-head">
+            <div class="kengo-iso-cell">
+              <span class="kengo-cell-key">OFFICE</span>
+              <strong>ATELIER KENGO · ZURICH / KYOTO</strong>
+            </div>
+            <div class="kengo-iso-cell">
+              <span class="kengo-cell-key">SHEET NO.</span>
+              <strong>AK-01 / REV A</strong>
+            </div>
+            <div class="kengo-iso-cell">
+              <span class="kengo-cell-key">ACTIVE SCALE</span>
+              <strong id="kengo-form-scale">1:100</strong>
+            </div>
+          </div>
+
+          <div class="kengo-hp-cell" aria-hidden="true">
+            <label for="ak-website">Website</label>
+            <input id="ak-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="kengo-iso-row">
+            <label class="kengo-iso-input" for="ak-name">
+              <span class="kengo-cell-key">CLIENT / REPRESENTATIVE</span>
+              <input id="ak-name" name="name" type="text" required minlength="2" maxlength="120" placeholder="Kenji Takahashi" autocomplete="name">
+            </label>
+            <label class="kengo-iso-input" for="ak-email">
+              <span class="kengo-cell-key">RETURN EMAIL</span>
+              <input id="ak-email" name="email" type="email" required maxlength="254" placeholder="studio@example.com" autocomplete="email">
+            </label>
+          </div>
+
+          <div class="kengo-iso-row kengo-iso-single">
+            <label class="kengo-iso-input" for="ak-typology">
+              <span class="kengo-cell-key">PROJECT TYPOLOGY</span>
+              <select id="ak-typology" name="typology">
+                <option value="Private Residence">Private Residence</option>
+                <option value="Gallery / Cultural Wing">Gallery / Cultural Wing</option>
+                <option value="Timber Civic Pavilion">Timber Civic Pavilion</option>
+                <option value="Adaptive Reuse">Adaptive Reuse</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="kengo-iso-row kengo-iso-single">
+            <label class="kengo-iso-input" for="ak-message">
+              <span class="kengo-cell-key">SITE, APPROXIMATE AREA &amp; TIMELINE</span>
+              <textarea id="ak-message" name="message" rows="4" required minlength="10" maxlength="4000" placeholder="Include city, site topography, target square meters, and desired schematic start date."></textarea>
+            </label>
+          </div>
+
+          <div class="kengo-iso-foot">
+            <button type="submit" id="kengo-submit-btn" class="kengo-submit">Issue Commission Sheet</button>
+            <a href="mailto:contact@originzero.art" class="kengo-mail-ref">Direct: contact@originzero.art</a>
+            <p id="kengo-form-status" class="kengo-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="kengo-footer">
+    <div class="kengo-wrap kengo-foot-row">
+      <span>ATELIER KENGO · Interactive Portfolio Concept by <a href="https://originzero.art/" class="kengo-foot-anchor">originZero.Art</a></span>
+      <span>Architectural Monograph · ISO Title Block</span>
+    </div>
+    <span>Art concept edition (100% AI-generated project text); ready for verified studio archives. No liability assumed.</span>
+</footer>
+
+  <dialog id="kengo-dialog" class="kengo-dialog" aria-labelledby="kengo-dlg-name">
+    <div class="kengo-dlg-bar">
+      <h2 id="kengo-dlg-name">Drawing Sheet</h2>
+      <button type="button" id="kengo-dlg-close" class="kengo-step">Close</button>
+    </div>
+    <dl id="kengo-dlg-data" class="kengo-dlg-dl"></dl>
+    <p id="kengo-dlg-summary" class="kengo-dlg-summary"></p>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

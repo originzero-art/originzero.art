@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dossier VII · Principal-Architect Low-Level Design (LLD) Studio</title>
+  <meta name="description" content="Archival engineering binder showcasing C4 architecture hierarchies, co-located MADR ADRs, interactive FMEA RPN risk-priority calculator, explicit finite-state machine transition guard tester, and capacity math.">
+  <link rel="canonical" href="https://originzero.art/work/lld/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="ld-desk">
+  <a href="#ld-dossier" class="ld-skip">Skip to engineering dossier</a>
+
+  <div class="ld-binder">
+    <div class="ld-spine" aria-hidden="true"></div>
+
+    <div class="ld-sheet">
+      <header class="ld-topbar">
+        <a href="https://originzero.art/" class="ld-stamp-back" aria-label="Return to originZero.Art">
+          <span class="ld-stamp-box">ARCH</span>
+          <span class="ld-stamp-text">originZero.Art</span>
+        </a>
+        <p class="ld-doc-ref">REF: OZ-LLD-2027-07 · REV 4.2 · STATUS: APPROVED FOR REVIEW</p>
+      </header>
+      <noscript>
+        <p class="ld-caption">Interactive blueprint flip-folio, FMEA calculator, and FSM guard tester require JavaScript. For direct inquiries, email <a href="mailto:contact@originzero.art">contact@originzero.art</a>.</p>
+      </noscript>
+
+      <section class="ld-cover" aria-labelledby="ld-title">
+        <div class="ld-cover-main">
+          <p class="ld-folio-tag">Archival Engineering Binder · Principal Design Studio</p>
+          <h1 id="ld-title" class="ld-title">Low-Level Design<br>Built to Survive Production.</h1>
+          <p class="ld-intro">
+            Architecture slide decks evaporate at the first network partition. Real systems ship with C4 component boundaries, Git-co-located MADR decision records, quantified FMEA failure tables, explicit finite state machines, and capacity arithmetic.
+          </p>
+          <div class="ld-jump-actions">
+            <button type="button" class="ld-btn-umber" data-open-tab="fmea">Open FMEA Calculator</button>
+            <button type="button" class="ld-btn-paper" data-open-tab="fsm">Test FSM Guard Table</button>
+          </div>
+        </div>
+        <aside class="ld-index-card" aria-label="Dossier rubric">
+          <p class="ld-index-title">5-Part LLD Rubric</p>
+          <ul>
+            <li><span>I</span> C4 Hierarchy (L1 to L4)</li>
+            <li><span>II</span> MADR Records (/docs/adr/)</li>
+            <li><span>III</span> FMEA RPN Risk Matrix</li>
+            <li><span>IV</span> Closed State Machine Table</li>
+            <li><span>V</span> Capacity &amp; Working-Set Math</li>
+          </ul>
+          <p class="ld-index-score">Target Readiness: <strong>100 / 100</strong></p>
+        </aside>
+        <figure class="ld-cover-plate">
+          <img src="assets/hero.jpg" alt="Open archival linen-bound architectural blueprint book resting beside brass dividers on travertine stone" width="1200" height="675" class="ld-hero-img" decoding="async" fetchpriority="high">
+          <figcaption class="ld-cover-cap">
+            <span>PLATE 00 · ARCHIVAL BLUEPRINT BINDING</span>
+            <span>LINEN FOLIO · BRASS DIVIDERS · 1200x675</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section id="ld-folio" class="ld-folio-section" aria-labelledby="ld-folio-heading">
+        <div class="ld-folio-head">
+          <div>
+            <p class="ld-sec-label">Interactive 3D Spread · Brass-Ring Folio</p>
+            <h2 id="ld-folio-heading" class="ld-h2">Blueprint Flip-Folio Open Book</h2>
+          </div>
+          <p id="ld-folio-status" class="ld-folio-status" role="status" aria-live="polite">Spread 0 of 4: Cover</p>
+        </div>
+
+        <div class="ld-folio-controls" role="group" aria-label="Turn blueprint folio spreads">
+          <button type="button" id="ld-folio-prev" class="ld-folio-nav-btn" aria-label="Previous spread" disabled>&larr; Prev</button>
+          <div class="ld-folio-pills">
+            <button type="button" class="ld-folio-pill is-on" data-set-folio="0" aria-pressed="true">Cover</button>
+            <button type="button" class="ld-folio-pill" data-set-folio="1" aria-pressed="false">01. C4</button>
+            <button type="button" class="ld-folio-pill" data-set-folio="2" aria-pressed="false">02. ADRs</button>
+            <button type="button" class="ld-folio-pill" data-set-folio="3" aria-pressed="false">03. FMEA &amp; FSM</button>
+            <button type="button" class="ld-folio-pill" data-set-folio="4" aria-pressed="false">04. Capacity</button>
+          </div>
+          <button type="button" id="ld-folio-next" class="ld-folio-nav-btn" aria-label="Next spread">Next &rarr;</button>
+        </div>
+
+        <div class="ld-folio-stage" tabindex="0" aria-label="Interactive 3D open blueprint book. Use Left and Right arrow keys to turn pages.">
+          <div id="ld-folio-book" class="ld-folio-book" data-folio="0">
+            <div class="ld-base-page ld-base-left" data-mobile-spread="0">
+              <div class="ld-page-inner">
+                <p class="ld-pg-ref">INSIDE BOARD · OZ-LLD-2027-07</p>
+                <h3 class="ld-pg-title">Binder Colophon</h3>
+                <p class="ld-pg-lead">Four double-sided blueprint spreads bound along a six-ring brass spine. Each leaf pairs architectural invariants with verifiable implementation contracts.</p>
+                <dl class="ld-pg-dl">
+                  <div><dt>Document Class</dt><dd>Principal LLD Packet</dd></div>
+                  <div><dt>Review Gate</dt><dd>100 / 100 Rubric</dd></div>
+                  <div><dt>Revision</dt><dd>4.2 · Sealed</dd></div>
+                  <div><dt>Navigation</dt><dd>Buttons, click, or &larr;/&rarr;</dd></div>
+                </dl>
+                <p class="ld-pg-foot"><span>FOLIO 00-L</span><span>originZero.Art</span></p>
+              </div>
+            </div>
+
+            <div class="ld-base-page ld-base-right" data-mobile-spread="4">
+              <div class="ld-page-inner">
+                <p class="ld-pg-ref">SPREAD 04-R · SIGN-OFF</p>
+                <h3 class="ld-pg-title">Production Readiness Seal</h3>
+                <p class="ld-pg-lead">All four design layers align before implementation begins: trust boundaries, Git-co-located ADRs, bounded risk matrices, exhaustive FSM guards, and RAM/IOPS sizing.</p>
+                <ul class="ld-pg-list">
+                  <li>Zero dual-write races across broker outages</li>
+                  <li>Monotonic epoch fencing on distributed leases</li>
+                  <li>Idempotent replay rejection with HTTP 409</li>
+                  <li>Headroom verified at peak failover multiplier</li>
+                </ul>
+                <div class="ld-pg-actions">
+                  <button type="button" class="ld-btn-umber" data-open-tab="cap">Open Capacity Estimator</button>
+                </div>
+                <p class="ld-pg-foot"><span>BACK BOARD</span><span>END OF FOLIO</span></p>
+              </div>
+            </div>
+
+            <div class="ld-leaf ld-leaf-1">
+              <div class="ld-face ld-face-front" data-mobile-spread="0">
+                <div class="ld-page-inner ld-cover-leaf">
+                  <p class="ld-pg-ref">DOSSIER VII · COVER PLATE</p>
+                  <div class="ld-seal-box">
+                    <span class="ld-seal-roman">VII</span>
+                    <h3 class="ld-cover-leaf-title">Settlement System Blueprint</h3>
+                    <p class="ld-cover-leaf-sub">C4 Context &middot; MADR ADRs &middot; FMEA &middot; FSM &middot; Capacity</p>
+                  </div>
+                  <p class="ld-pg-hint">Click the right page or press &rarr; to turn Spread 01.</p>
+                  <p class="ld-pg-foot"><span>FOLIO 00-R</span><span>TURN LEAF I &rarr;</span></p>
+                </div>
+              </div>
+              <div class="ld-face ld-face-back" data-mobile-spread="1">
+                <div class="ld-page-inner">
+                  <p class="ld-pg-ref">SPREAD 01-L · C4 HIERARCHY</p>
+                  <h3 class="ld-pg-title">L1 Context &amp; L2 Containers</h3>
+                  <p class="ld-pg-lead">Fix external actors and trust boundaries before specifying runtimes or databases.</p>
+                  <ul class="ld-pg-list">
+                    <li><strong>L1 Actors:</strong> Merchant/Buyer over HTTPS + WebAuthn; Card Processor via mTLS webhook.</li>
+                    <li><strong>API Gateway:</strong> TLS 1.3 termination with GCRA rate limiting at ingress.</li>
+                    <li><strong>Order Service:</strong> Stateless Rust runtime enforcing idempotent writes.</li>
+                    <li><strong>PostgreSQL + Outbox:</strong> Domain row and event log share one ACID commit.</li>
+                  </ul>
+                  <p class="ld-pg-foot"><span>&larr; COVER</span><span>FOLIO 01-L</span></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ld-leaf ld-leaf-2">
+              <div class="ld-face ld-face-front" data-mobile-spread="1">
+                <div class="ld-page-inner">
+                  <p class="ld-pg-ref">SPREAD 01-R · C4 HIERARCHY</p>
+                  <h3 class="ld-pg-title">L3 Components &amp; L4 Code</h3>
+                  <p class="ld-pg-lead">Keep component seams narrow so state transitions remain pure, testable, and co-located with source.</p>
+                  <dl class="ld-pg-dl">
+                    <div><dt>Ingress Guard</dt><dd>Idempotency-Key + schema</dd></div>
+                    <div><dt>FSM Reducer</dt><dd>Pure exhaustive match</dd></div>
+                    <div><dt>Ledger Writer</dt><dd>Double-entry + epoch</dd></div>
+                    <div><dt>L4 Source</dt><dd><code>src/orders/fsm.rs</code></dd></div>
+                  </dl>
+                  <div class="ld-pg-actions">
+                    <button type="button" class="ld-btn-paper" data-open-tab="c4">Inspect Interactive C4</button>
+                  </div>
+                  <p class="ld-pg-foot"><span>FOLIO 01-R</span><span>TURN LEAF II &rarr;</span></p>
+                </div>
+              </div>
+              <div class="ld-face ld-face-back" data-mobile-spread="2">
+                <div class="ld-page-inner">
+                  <p class="ld-pg-ref">SPREAD 02-L · /DOCS/ADR/</p>
+                  <h3 class="ld-pg-title">MADR ADRs 0001 &amp; 0002</h3>
+                  <p class="ld-pg-lead">Decisions live beside the migrations they constrain, carrying full PR blame and deprecation states.</p>
+                  <div class="ld-pg-note">
+                    <strong>ADR-0001 · Transactional Outbox [ACCEPTED]</strong>
+                    <p>Eliminates dual-write loss by committing outbound events inside the SQL transaction and relaying logically.</p>
+                  </div>
+                  <div class="ld-pg-note">
+                    <strong>ADR-0002 · Monotonic Fencing Tokens [ACCEPTED]</strong>
+                    <p>Storage rejects conditional writes when <code>token &lt; current_token</code> after VM stalls or GC pauses.</p>
+                  </div>
+                  <p class="ld-pg-foot"><span>&larr; 01. C4</span><span>FOLIO 02-L</span></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ld-leaf ld-leaf-3">
+              <div class="ld-face ld-face-front" data-mobile-spread="2">
+                <div class="ld-page-inner">
+                  <p class="ld-pg-ref">SPREAD 02-R · /DOCS/ADR/</p>
+                  <h3 class="ld-pg-title">MADR ADRs 0003 &amp; 0004</h3>
+                  <p class="ld-pg-lead">Guard retries and state replays structurally instead of patching logs after an incident.</p>
+                  <div class="ld-pg-note">
+                    <strong>ADR-0003 · 24h Idempotency Keys [ACCEPTED]</strong>
+                    <p>Unique <code>(tenant_id, key)</code> paired with SHA-256 request hash; payload mismatch fails closed with HTTP 409.</p>
+                  </div>
+                  <div class="ld-pg-note">
+                    <strong>ADR-0004 · Closed Enum FSM [REVIEW]</strong>
+                    <p>Bans catch-all wildcard match arms across <code>(State, Event)</code> pairs and emits structured rejection metrics.</p>
+                  </div>
+                  <div class="ld-pg-actions">
+                    <button type="button" class="ld-btn-paper" data-open-tab="adr">Read Full ADR Stack</button>
+                  </div>
+                  <p class="ld-pg-foot"><span>FOLIO 02-R</span><span>TURN LEAF III &rarr;</span></p>
+                </div>
+              </div>
+              <div class="ld-face ld-face-back" data-mobile-spread="3">
+                <div class="ld-page-inner">
+                  <p class="ld-pg-ref">SPREAD 03-L · RISK MATRIX</p>
+                  <h3 class="ld-pg-title">FMEA Failure Thresholds</h3>
+                  <p class="ld-pg-lead">Quantify risk via <code>RPN = S &times; O &times; D</code> (1 to 10 scale) so mitigation budget follows verified exposure.</p>
+                  <dl class="ld-pg-dl">
+                    <div><dt>Critical (&ge;200)</dt><dd>Immediate block &amp; fix</dd></div>
+                    <div><dt>Elevated (100-199)</dt><dd>Mitigate before GA</dd></div>
+                    <div><dt>Top Baseline</dt><dd>Broker dual-write (315)</dd></div>
+                    <div><dt>Second Baseline</dt><dd>Stale leader write (240)</dd></div>
+                  </dl>
+                  <div class="ld-pg-actions">
+                    <button type="button" class="ld-btn-paper" data-open-tab="fmea">Open FMEA Calculator</button>
+                  </div>
+                  <p class="ld-pg-foot"><span>&larr; 02. ADRs</span><span>FOLIO 03-L</span></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ld-leaf ld-leaf-4">
+              <div class="ld-face ld-face-front" data-mobile-spread="3">
+                <div class="ld-page-inner">
+                  <p class="ld-pg-ref">SPREAD 03-R · STATE MACHINE</p>
+                  <h3 class="ld-pg-title">Explicit FSM Transitions</h3>
+                  <p class="ld-pg-lead">Every state edge declares its preconditions explicitly; illegal dispatches never mutate ledger records.</p>
+                  <ul class="ld-pg-list">
+                    <li><code>DRAFT &rarr; SUBMIT &rarr; SUBMITTED</code> (schema valid)</li>
+                    <li><code>SUBMITTED &rarr; RESERVE &rarr; RESERVED</code> (<code>inventory_available</code>)</li>
+                    <li><code>RESERVED &rarr; CHARGE &rarr; CHARGED</code> (<code>payment_authorized</code>)</li>
+                    <li><code>CHARGED &rarr; REFUND &rarr; REFUNDED</code> (compensating entry)</li>
+                  </ul>
+                  <div class="ld-pg-actions">
+                    <button type="button" class="ld-btn-paper" data-open-tab="fsm">Test FSM Guard Table</button>
+                  </div>
+                  <p class="ld-pg-foot"><span>FOLIO 03-R</span><span>TURN LEAF IV &rarr;</span></p>
+                </div>
+              </div>
+              <div class="ld-face ld-face-back" data-mobile-spread="4">
+                <div class="ld-page-inner">
+                  <p class="ld-pg-ref">SPREAD 04-L · ARITHMETIC</p>
+                  <h3 class="ld-pg-title">Capacity &amp; Working-Set Model</h3>
+                  <p class="ld-pg-lead">Compute peak QPS, storage write amplification, and 24-hour RAM residency before choosing instance sizes.</p>
+                  <dl class="ld-pg-dl">
+                    <div><dt>Peak Traffic</dt><dd>Steady QPS &times; Failover</dd></div>
+                    <div><dt>Write IOPS</dt><dd>Peak Writes &times; 2.5 WAF</dd></div>
+                    <div><dt>Daily Disk</dt><dd>Writes &times; 86,400 &times; Bytes</dd></div>
+                    <div><dt>Hot RAM Set</dt><dd>Daily Data &times; 2x Index</dd></div>
+                  </dl>
+                  <p class="ld-pg-note-sm">Baseline example: 450 QPS steady at 4.0x peak, 25% writes, 512 B rows &rarr; 1,800 peak QPS, 1,125 IOPS, 9.3 GiB hot RAM.</p>
+                  <p class="ld-pg-foot"><span>&larr; 03. FMEA</span><span>FOLIO 04-L</span></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ld-folio-gutter" aria-hidden="true">
+              <span class="ld-brass-ring"></span>
+              <span class="ld-brass-ring"></span>
+              <span class="ld-brass-ring"></span>
+              <span class="ld-brass-ring"></span>
+              <span class="ld-brass-ring"></span>
+              <span class="ld-brass-ring"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="ld-dossier" class="ld-dossier" aria-label="Interactive five-tab engineering dossier">
+        <div class="ld-tabs" role="tablist" aria-label="LLD dossier sections">
+          <button type="button" role="tab" id="ld-tab-c4" class="ld-tab is-current" aria-selected="true" aria-controls="ld-pane-c4" data-tab="c4">01 · C4 Model</button>
+          <button type="button" role="tab" id="ld-tab-adr" class="ld-tab" aria-selected="false" aria-controls="ld-pane-adr" data-tab="adr">02 · MADR ADRs</button>
+          <button type="button" role="tab" id="ld-tab-fmea" class="ld-tab" aria-selected="false" aria-controls="ld-pane-fmea" data-tab="fmea">03 · FMEA Matrix</button>
+          <button type="button" role="tab" id="ld-tab-fsm" class="ld-tab" aria-selected="false" aria-controls="ld-pane-fsm" data-tab="fsm">04 · State Machine</button>
+          <button type="button" role="tab" id="ld-tab-cap" class="ld-tab" aria-selected="false" aria-controls="ld-pane-cap" data-tab="cap">05 · Capacity Math</button>
+        </div>
+
+        <article id="ld-pane-c4" role="tabpanel" aria-labelledby="ld-tab-c4" class="ld-pane">
+          <div class="ld-pane-head">
+            <div>
+              <p class="ld-sec-label">Tab 01 · Hierarchical Zoom</p>
+              <h2 class="ld-h2">C4 Model: Context Through Code</h2>
+            </div>
+            <div class="ld-c4-switch" role="group" aria-label="Select C4 abstraction level">
+              <button type="button" class="ld-mini-tab is-on" data-c4="1" aria-pressed="true">L1 Context</button>
+              <button type="button" class="ld-mini-tab" data-c4="2" aria-pressed="false">L2 Containers</button>
+              <button type="button" class="ld-mini-tab" data-c4="3" aria-pressed="false">L3 Components</button>
+              <button type="button" class="ld-mini-tab" data-c4="4" aria-pressed="false">L4 Code</button>
+            </div>
+          </div>
+
+          <figure class="ld-blueprint-box">
+            <svg id="ld-c4-svg" viewBox="0 0 760 270" width="760" height="270" class="ld-c4-svg" role="img" aria-labelledby="ld-c4-t ld-c4-d">
+              <title id="ld-c4-t">Settlement System C4 Architecture Diagram</title>
+              <desc id="ld-c4-d">Interactive four-layer C4 diagram covering context actors, containers, order service components, and Git source files.</desc>
+              <rect x="0" y="0" width="760" height="270" fill="#efe9dc"></rect>
+              <g id="ld-c4-layer-1">
+                <rect x="34" y="95" width="150" height="80" fill="#ffffff" stroke="#1c1917" stroke-width="1.5"></rect>
+                <text x="109" y="128" text-anchor="middle" fill="#1c1917" font-family="Inter, sans-serif" font-size="13" font-weight="600">Merchant / Buyer</text>
+                <text x="109" y="148" text-anchor="middle" fill="#57534e" font-family="JetBrains Mono, monospace" font-size="10">HTTPS + WebAuthn</text>
+                <line x1="184" y1="135" x2="275" y2="135" stroke="#7c2d12" stroke-width="2"></line>
+                <rect x="275" y="70" width="210" height="130" fill="#7c2d12" stroke="#1c1917" stroke-width="1.5"></rect>
+                <text x="380" y="118" text-anchor="middle" fill="#f6f2ea" font-family="Playfair Display, Georgia, serif" font-size="19" font-weight="700">Settlement System</text>
+                <text x="380" y="142" text-anchor="middle" fill="#fed7aa" font-family="JetBrains Mono, monospace" font-size="10">TRUST BOUNDARY · L1</text>
+                <text x="380" y="164" text-anchor="middle" fill="#f6f2ea" font-family="Inter, sans-serif" font-size="11">Orders · Ledger · Inventory</text>
+                <line x1="485" y1="135" x2="576" y2="135" stroke="#7c2d12" stroke-width="2"></line>
+                <rect x="576" y="95" width="150" height="80" fill="#ffffff" stroke="#1c1917" stroke-width="1.5" stroke-dasharray="5 3"></rect>
+                <text x="651" y="128" text-anchor="middle" fill="#1c1917" font-family="Inter, sans-serif" font-size="13" font-weight="600">Card Processor</text>
+                <text x="651" y="148" text-anchor="middle" fill="#57534e" font-family="JetBrains Mono, monospace" font-size="10">mTLS Webhook API</text>
+              </g>
+              <g id="ld-c4-layer-2" hidden>
+                <rect x="28" y="34" width="704" height="202" fill="none" stroke="#7c2d12" stroke-width="1.5" stroke-dasharray="6 4"></rect>
+                <text x="44" y="54" fill="#7c2d12" font-family="JetBrains Mono, monospace" font-size="10">SETTLEMENT SYSTEM BOUNDARY · L2 CONTAINERS</text>
+                <rect x="54" y="88" width="142" height="96" fill="#ffffff" stroke="#1c1917" stroke-width="1.5"></rect>
+                <text x="125" y="126" text-anchor="middle" fill="#1c1917" font-family="Inter, sans-serif" font-size="12" font-weight="600">API Gateway</text>
+                <text x="125" y="146" text-anchor="middle" fill="#57534e" font-family="JetBrains Mono, monospace" font-size="10">TLS 1.3 · Rate Limiter</text>
+                <line x1="196" y1="136" x2="236" y2="136" stroke="#1c1917" stroke-width="1.5"></line>
+                <rect x="236" y="88" width="142" height="96" fill="#15803d" stroke="#1c1917" stroke-width="1.5"></rect>
+                <text x="307" y="126" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="12" font-weight="600">Order Service</text>
+                <text x="307" y="146" text-anchor="middle" fill="#dcfce7" font-family="JetBrains Mono, monospace" font-size="10">Rust · Idempotent</text>
+                <line x1="378" y1="116" x2="418" y2="104" stroke="#1c1917" stroke-width="1.5"></line>
+                <line x1="378" y1="156" x2="418" y2="170" stroke="#1c1917" stroke-width="1.5"></line>
+                <rect x="418" y="68" width="144" height="62" fill="#ffffff" stroke="#1c1917" stroke-width="1.5"></rect>
+                <text x="490" y="96" text-anchor="middle" fill="#1c1917" font-family="Inter, sans-serif" font-size="12" font-weight="600">PostgreSQL Primary</text>
+                <text x="490" y="114" text-anchor="middle" fill="#57534e" font-family="JetBrains Mono, monospace" font-size="10">Orders + Outbox Table</text>
+                <rect x="418" y="144" width="144" height="62" fill="#ffffff" stroke="#1c1917" stroke-width="1.5"></rect>
+                <text x="490" y="172" text-anchor="middle" fill="#1c1917" font-family="Inter, sans-serif" font-size="12" font-weight="600">Outbox Relay</text>
+                <text x="490" y="190" text-anchor="middle" fill="#57534e" font-family="JetBrains Mono, monospace" font-size="10">Logical Replication</text>
+                <line x1="562" y1="175" x2="594" y2="175" stroke="#1c1917" stroke-width="1.5"></line>
+                <rect x="594" y="144" width="118" height="62" fill="#1c1917"></rect>
+                <text x="653" y="172" text-anchor="middle" fill="#f6f2ea" font-family="Inter, sans-serif" font-size="12" font-weight="600">Event Bus</text>
+                <text x="653" y="190" text-anchor="middle" fill="#d6d3d1" font-family="JetBrains Mono, monospace" font-size="10">At-least-once</text>
+              </g>
+              <g id="ld-c4-layer-3" hidden>
+                <rect x="44" y="34" width="672" height="202" fill="#ffffff" stroke="#15803d" stroke-width="1.5"></rect>
+                <text x="62" y="54" fill="#15803d" font-family="JetBrains Mono, monospace" font-size="10">ORDER SERVICE INTERNALS · L3 COMPONENTS</text>
+                <rect x="70" y="84" width="136" height="106" fill="#f6f2ea" stroke="#1c1917"></rect>
+                <text x="138" y="128" text-anchor="middle" fill="#1c1917" font-family="Inter, sans-serif" font-size="12" font-weight="600">Ingress Guard</text>
+                <text x="138" y="148" text-anchor="middle" fill="#57534e" font-family="JetBrains Mono, monospace" font-size="9">Idempotency-Key</text>
+                <text x="138" y="164" text-anchor="middle" fill="#57534e" font-family="JetBrains Mono, monospace" font-size="9">Schema Validator</text>
+                <line x1="206" y1="137" x2="236" y2="137" stroke="#7c2d12" stroke-width="1.5"></line>
+                <rect x="236" y="84" width="136" height="106" fill="#f6f2ea" stroke="#7c2d12" stroke-width="1.5"></rect>
+                <text x="304" y="128" text-anchor="middle" fill="#7c2d12" font-family="Inter, sans-serif" font-size="12" font-weight="600">FSM Reducer</text>
+                <text x="304" y="148" text-anchor="middle" fill="#57534e" font-family="JetBrains Mono, monospace" font-size="9">Pure Transition Fn</text>
+                <text x="304" y="164" text-anchor="middle" fill="#57534e" font-family="JetBrains Mono, monospace" font-size="9">Exhaustive Match</text>
+                <line x1="372" y1="137" x2="402" y2="137" stroke="#7c2d12" stroke-width="1.5"></line>
+                <rect x="402" y="84" width="136" height="106" fill="#f6f2ea" stroke="#1c1917"></rect>
+                <text x="470" y="128" text-anchor="middle" fill="#1c1917" font-family="Inter, sans-serif" font-size="12" font-weight="600">Ledger Writer</text>
+                <text x="470" y="148" text-anchor="middle" fill="#57534e" font-family="JetBrains Mono, monospace" font-size="9">Double-Entry Tx</text>
+                <text x="470" y="164" text-anchor="middle" fill="#57534e" font-family="JetBrains Mono, monospace" font-size="9">Fencing Token</text>
+                <line x1="538" y1="137" x2="568" y2="137" stroke="#7c2d12" stroke-width="1.5"></line>
+                <rect x="568" y="84" width="124" height="106" fill="#f6f2ea" stroke="#1c1917"></rect>
+                <text x="630" y="128" text-anchor="middle" fill="#1c1917" font-family="Inter, sans-serif" font-size="12" font-weight="600">Outbox Sink</text>
+                <text x="630" y="148" text-anchor="middle" fill="#57534e" font-family="JetBrains Mono, monospace" font-size="9">Same DB Commit</text>
+              </g>
+              <g id="ld-c4-layer-4" hidden>
+                <rect x="44" y="42" width="672" height="186" fill="#1c1917" stroke="#7c2d12" stroke-width="1.5"></rect>
+                <text x="72" y="76" fill="#fed7aa" font-family="JetBrains Mono, monospace" font-size="11">// L4 lives in Git source, never stale UML slides</text>
+                <text x="72" y="106" fill="#f6f2ea" font-family="JetBrains Mono, monospace" font-size="12">src/orders/fsm.rs            -&gt; TransitionError | NextState</text>
+                <text x="72" y="132" fill="#f6f2ea" font-family="JetBrains Mono, monospace" font-size="12">src/orders/ledger.rs         -&gt; assert_balanced(debits, credits)</text>
+                <text x="72" y="158" fill="#f6f2ea" font-family="JetBrains Mono, monospace" font-size="12">migrations/0042_outbox.sql   -&gt; transactional event append</text>
+                <text x="72" y="184" fill="#86efac" font-family="JetBrains Mono, monospace" font-size="12">docs/adr/0001-outbox.md      -&gt; reviewed in same pull request</text>
+              </g>
+            </svg>
+            <figcaption id="ld-c4-caption" class="ld-caption">Level 1 Context: Clarifies system scope, human actors, external payment dependencies, and primary trust boundaries before touching infrastructure.</figcaption>
+          </figure>
+        </article>
+
+        <article id="ld-pane-adr" role="tabpanel" aria-labelledby="ld-tab-adr" class="ld-pane" hidden>
+          <p class="ld-sec-label">Tab 02 · /docs/adr/ (MADR v4)</p>
+          <h2 class="ld-h2">Co-Located Markdown Architectural Decision Records</h2>
+          <p class="ld-pane-copy">Store ADRs beside the code they govern so architecture changes receive the same line-by-line PR review, blame history, and deprecation lifecycle as migrations.</p>
+
+          <div class="ld-adr-stack">
+            <details class="ld-adr" open>
+              <summary><span class="ld-adr-id">ADR-0001</span> Transactional Outbox Over Dual-Write Publish <span class="ld-adr-state ld-state-ok">ACCEPTED</span></summary>
+              <div class="ld-adr-body">
+                <p><strong>Context:</strong> Publishing to the broker inside an HTTP handler after a SQL commit risks silent event loss when the process crashes between the two network calls.</p>
+                <p><strong>Decision:</strong> Persist domain mutations and outbound event rows in one ACID transaction; relay asynchronously via logical replication with idempotent consumers.</p>
+                <p><strong>Trade-off:</strong> Adds slight relay lag (tens of milliseconds) and requires consumers to deduplicate on <code>event_id</code>.</p>
+              </div>
+            </details>
+            <details class="ld-adr">
+              <summary><span class="ld-adr-id">ADR-0002</span> Monotonic Fencing Tokens on Distributed Leases <span class="ld-adr-state ld-state-ok">ACCEPTED</span></summary>
+              <div class="ld-adr-body">
+                <p><strong>Context:</strong> GC pauses or VM stalls can cause a worker whose lease expired to wake up and overwrite newer settlement state.</p>
+                <p><strong>Decision:</strong> Every lease acquisition increments a monotonic epoch token persisted by the storage engine. Writes with <code>token &lt; current_token</code> fail closed.</p>
+                <p><strong>Trade-off:</strong> Storage schema carries an integer epoch column checked on every conditional update.</p>
+              </div>
+            </details>
+            <details class="ld-adr">
+              <summary><span class="ld-adr-id">ADR-0003</span> Client-Supplied Idempotency Keys With 24h TTL <span class="ld-adr-state ld-state-ok">ACCEPTED</span></summary>
+              <div class="ld-adr-body">
+                <p><strong>Context:</strong> Mobile retries and edge proxy timeouts inevitably replay mutating <code>POST /charges</code> requests.</p>
+                <p><strong>Decision:</strong> Enforce unique <code>(tenant_id, idempotency_key)</code> storing request SHA-256 hash and cached status body. Mismatched payload with same key returns HTTP 409.</p>
+              </div>
+            </details>
+            <details class="ld-adr">
+              <summary><span class="ld-adr-id">ADR-0004</span> Closed Enum State Transitions With Zero Wildcard Arms <span class="ld-adr-state ld-state-rev">REVIEW</span></summary>
+              <div class="ld-adr-body">
+                <p><strong>Context:</strong> Catch-all <code>default: return state</code> handlers hide illegal transitions during incident replays.</p>
+                <p><strong>Decision:</strong> Require exhaustive pattern matching across all <code>(State, Event)</code> pairs and emit structured rejection metrics on every guard violation.</p>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <article id="ld-pane-fmea" role="tabpanel" aria-labelledby="ld-tab-fmea" class="ld-pane" hidden>
+          <div class="ld-pane-head">
+            <div>
+              <p class="ld-sec-label">Tab 03 · Interactive Risk Matrix</p>
+              <h2 class="ld-h2">FMEA Calculator (RPN = S &times; O &times; D)</h2>
+              <p class="ld-pane-copy">Adjust Severity (S), Occurrence (O), and Detection difficulty (D) from 1 to 10. Higher scores indicate greater operational risk; rows sort automatically by descending RPN.</p>
+            </div>
+            <div class="ld-fmea-tools">
+              <button type="button" id="ld-fmea-sort" class="ld-mini-tab is-on">Sort Descending</button>
+              <button type="button" id="ld-fmea-reset" class="ld-mini-tab">Reset Baseline</button>
+            </div>
+          </div>
+
+          <div class="ld-fmea-summary" aria-live="polite">
+            <div><span>Peak RPN</span><strong id="ld-peak-rpn">0</strong></div>
+            <div><span>Critical (&ge;200)</span><strong id="ld-crit-count">0</strong></div>
+            <div><span>Mean RPN</span><strong id="ld-mean-rpn">0</strong></div>
+          </div>
+
+          <div class="ld-fmea-list" id="ld-fmea-list"></div>
+        </article>
+
+        <article id="ld-pane-fsm" role="tabpanel" aria-labelledby="ld-tab-fsm" class="ld-pane" hidden>
+          <div class="ld-pane-head">
+            <div>
+              <p class="ld-sec-label">Tab 04 · Interactive Guard Tester</p>
+              <h2 class="ld-h2">Explicit Finite-State Machine</h2>
+              <p class="ld-pane-copy">Every event passes through an explicit <code>(state, event, guards)</code> table. Illegal transitions fail loudly and record an audit violation instead of corrupting order state.</p>
+            </div>
+            <div class="ld-fsm-state-badge" aria-live="polite">
+              <span>CURRENT STATE</span>
+              <strong id="ld-fsm-current">DRAFT</strong>
+            </div>
+          </div>
+
+          <div class="ld-fsm-guards">
+            <label class="ld-guard-check"><input type="checkbox" id="ld-g-inv" checked> Guard: <code>inventory_available == true</code></label>
+            <label class="ld-guard-check"><input type="checkbox" id="ld-g-pay" checked> Guard: <code>payment_authorized == true</code></label>
+          </div>
+
+          <div class="ld-fsm-diagram-wrap">
+            <svg viewBox="0 0 760 156" width="760" height="156" class="ld-fsm-svg" role="img" aria-labelledby="ld-fsm-t ld-fsm-d">
+              <title id="ld-fsm-t">Order Settlement Finite-State Machine</title>
+              <desc id="ld-fsm-d">State transition diagram from DRAFT through SUBMITTED, RESERVED, CHARGED, and REFUNDED, with dashed cancellation and expiry paths to CANCELED and EXPIRED.</desc>
+              <rect x="0" y="0" width="760" height="156" fill="#efe9dc"></rect>
+              <line x1="112" y1="54" x2="176" y2="54" stroke="#78716c" stroke-width="1.5"></line>
+              <line x1="278" y1="54" x2="342" y2="54" stroke="#78716c" stroke-width="1.5"></line>
+              <line x1="444" y1="54" x2="508" y2="54" stroke="#78716c" stroke-width="1.5"></line>
+              <line x1="610" y1="54" x2="652" y2="54" stroke="#78716c" stroke-width="1.5"></line>
+              <path d="M65 78 L65 130 L264 130" fill="none" stroke="#78716c" stroke-width="1.3" stroke-dasharray="4 3"></path>
+              <path d="M227 78 L227 116 L264 116" fill="none" stroke="#78716c" stroke-width="1.3" stroke-dasharray="4 3"></path>
+              <path d="M368 78 L368 88 L316 88 L316 96" fill="none" stroke="#78716c" stroke-width="1.3" stroke-dasharray="4 3"></path>
+              <path d="M393 78 L393 116 L438 116" fill="none" stroke="#78716c" stroke-width="1.3" stroke-dasharray="4 3"></path>
+
+              <g class="ld-state-node" data-node="DRAFT"><rect x="18" y="30" width="94" height="48" rx="3"></rect><text x="65" y="59" text-anchor="middle">DRAFT</text></g>
+              <g class="ld-state-node" data-node="SUBMITTED"><rect x="176" y="30" width="102" height="48" rx="3"></rect><text x="227" y="59" text-anchor="middle">SUBMITTED</text></g>
+              <g class="ld-state-node" data-node="RESERVED"><rect x="342" y="30" width="102" height="48" rx="3"></rect><text x="393" y="59" text-anchor="middle">RESERVED</text></g>
+              <g class="ld-state-node" data-node="CHARGED"><rect x="508" y="30" width="102" height="48" rx="3"></rect><text x="559" y="59" text-anchor="middle">CHARGED</text></g>
+              <g class="ld-state-node" data-node="REFUNDED"><rect x="652" y="30" width="92" height="48" rx="3"></rect><text x="698" y="59" text-anchor="middle">REFUNDED</text></g>
+              <g class="ld-state-node" data-node="CANCELED"><rect x="264" y="96" width="104" height="40" rx="3"></rect><text x="316" y="121" text-anchor="middle">CANCELED</text></g>
+              <g class="ld-state-node" data-node="EXPIRED"><rect x="438" y="96" width="104" height="40" rx="3"></rect><text x="490" y="121" text-anchor="middle">EXPIRED</text></g>
+            </svg>
+          </div>
+
+          <div class="ld-fsm-events" role="group" aria-label="Trigger FSM event">
+            <button type="button" class="ld-ev-btn" data-ev="SUBMIT">SUBMIT</button>
+            <button type="button" class="ld-ev-btn" data-ev="RESERVE">RESERVE</button>
+            <button type="button" class="ld-ev-btn" data-ev="CHARGE">CHARGE</button>
+            <button type="button" class="ld-ev-btn" data-ev="TIMEOUT">TIMEOUT</button>
+            <button type="button" class="ld-ev-btn" data-ev="CANCEL">CANCEL</button>
+            <button type="button" class="ld-ev-btn" data-ev="REFUND">REFUND</button>
+            <button type="button" class="ld-ev-btn ld-ev-reset" data-ev="RESET">RESET TO DRAFT</button>
+          </div>
+
+          <div class="ld-log-box">
+            <p class="ld-log-head">Transition Audit Log</p>
+            <ul id="ld-fsm-log" class="ld-fsm-log" aria-live="polite"></ul>
+          </div>
+        </article>
+
+        <article id="ld-pane-cap" role="tabpanel" aria-labelledby="ld-tab-cap" class="ld-pane" hidden>
+          <p class="ld-sec-label">Tab 05 · Back-of-the-Envelope Sizing</p>
+          <h2 class="ld-h2">Capacity, IOPS &amp; Working-Set Estimator</h2>
+          <p class="ld-pane-copy">Model peak traffic, failover headroom, storage write amplification, and hot RAM working set before selecting instance classes or partitioning keys.</p>
+
+          <div class="ld-cap-grid">
+            <div class="ld-cap-inputs">
+              <label class="ld-cap-field">
+                <span>Steady-State QPS <strong id="ld-cap-qps-v">450</strong></span>
+                <input id="ld-cap-qps" type="range" min="50" max="5000" step="50" value="450">
+              </label>
+              <label class="ld-cap-field">
+                <span>Peak Multiplier (Flash + Failover) <strong id="ld-cap-mult-v">4.0x</strong></span>
+                <input id="ld-cap-mult" type="range" min="1.5" max="10" step="0.5" value="4">
+              </label>
+              <label class="ld-cap-field">
+                <span>Write Share (%) <strong id="ld-cap-write-v">25%</strong></span>
+                <input id="ld-cap-write" type="range" min="5" max="80" step="5" value="25">
+              </label>
+              <label class="ld-cap-field">
+                <span>Average Row Size (Bytes) <strong id="ld-cap-bytes-v">512 B</strong></span>
+                <input id="ld-cap-bytes" type="range" min="128" max="4096" step="64" value="512">
+              </label>
+            </div>
+            <dl class="ld-cap-out" aria-live="polite">
+              <div><dt>Peak Traffic</dt><dd id="ld-out-peak">1,800 QPS</dd></div>
+              <div><dt>Peak Write IOPS (2.5x WAF)</dt><dd id="ld-out-iops">1,125 IOPS</dd></div>
+              <div><dt>Daily New Data (Steady)</dt><dd id="ld-out-disk">4.6 GiB / day</dd></div>
+              <div><dt>24h Hot Working Set (RAM + 2x Index)</dt><dd id="ld-out-ram">9.3 GiB</dd></div>
+            </dl>
+          </div>
+        </article>
+      </section>
+
+      <section id="ld-commission" class="ld-commission">
+        <div class="ld-comm-copy">
+          <p class="ld-sec-label">Commission Slip · Advisory</p>
+          <h2 class="ld-h2">Schedule an Architecture Review or LLD Blueprint</h2>
+          <p class="ld-pane-copy">
+            Deliver a scoped low-level design packet covering C4 boundaries, ADR records, FMEA failure mitigation, state-machine soundness, and capacity headroom prior to implementation.
+          </p>
+          <p class="ld-comm-mail">Direct slip: <a href="mailto:contact@originzero.art?subject=LLD%20%C2%B7%20Architecture%20Studio">contact@originzero.art</a></p>
+        </div>
+
+        <form id="ld-contact-form" class="ld-form" method="post" action="/api/contact" novalidate>
+          <div class="ld-trap" aria-hidden="true">
+            <label for="ld-website">Website</label>
+            <input id="ld-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <label class="ld-field">
+            <span>Architect / Lead Name</span>
+            <input name="name" type="text" required minlength="2" maxlength="100" autocomplete="name" placeholder="Nadia Haddad">
+          </label>
+          <label class="ld-field">
+            <span>Work Email</span>
+            <input name="email" type="email" required maxlength="160" autocomplete="email" placeholder="nadia@systems.example">
+          </label>
+          <label class="ld-field">
+            <span>System Scope &amp; Design Risks</span>
+            <textarea name="message" rows="4" required minlength="12" maxlength="2000" placeholder="Describe the service boundary, peak load assumptions, and highest-risk failure mode."></textarea>
+          </label>
+          <div class="ld-form-bar">
+            <button type="submit" class="ld-btn-umber">File Review Request</button>
+            <a class="ld-btn-paper" href="mailto:contact@originzero.art?subject=LLD%20%C2%B7%20Architecture%20Studio">Email Fallback</a>
+          </div>
+          <p id="ld-form-status" class="ld-form-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <footer class="ld-footer">
+        <span>Dossier VII · Archival concept by <a href="https://originzero.art/">originZero.Art</a></span>
+        <span>Self-hosted typography · Strict CSP · Zero external requests</span>
+        <span>Art concept folio (100% AI-generated design tables); populate with verified system data. No liability assumed.</span>
+</footer>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nocturne Reel · Cinematography Art Concept | originZero.Art</title>
+  <meta name="description" content="AI-generated 65mm anamorphic cinematography Art concept featuring a 2.39:1 screening room MP4 sequence, synced procedural score, LUT grade switcher, and adaptable client model.">
+  <link rel="canonical" href="https://originzero.art/work/cinema/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="cm-body">
+  <header class="cm-header">
+    <div class="cm-header-in">
+      <a href="https://originzero.art/" class="cm-return">&larr; originZero.Art</a>
+      <span class="cm-mark">NOCTURNE REEL · 65MM CONCEPT</span>
+      <a href="#cm-commission" class="cm-top-link">Commission</a>
+    </div>
+  </header>
+
+  <main class="cm-main">
+    <div class="cm-art-banner" role="note">
+      <strong>ART CONCEPT DISCLAIMER · 100% AI-GENERATED:</strong> This cinematography room is an illustrative design model only. Displayed imagery, video, score, and shot specs are AI-generated/procedural art outputs; originZero.Art assumes zero responsibility for factual accuracy until replaced with deterministic, verified client material.
+    </div>
+
+    <section class="cm-title-band" aria-labelledby="cm-h1">
+      <p class="cm-super">ANAMORPHIC CINEMATOGRAPHY</p>
+      <h1 id="cm-h1">Light, Silence &amp; Anamorphic Proportion.</h1>
+      <p class="cm-lead">Screen a 15-second, 2.39:1 film study built from three wide plates with slow camera push, vignette, film grain, and an original orchestral-pad score. Starts paused and muted.</p>
+    </section>
+
+    <section class="cm-theater" aria-label="Screening room">
+      <div class="cm-screen-frame" id="cm-screen" data-lut="neutral" data-gate="2.39">
+        <video id="cm-film" class="cm-film" src="assets/cinema.mp4" poster="assets/hero.jpg" preload="metadata" playsinline muted loop></video>
+      </div>
+
+      <div class="cm-deck">
+        <div class="cm-deck-left">
+          <button type="button" id="cm-play" class="cm-btn-gold" aria-pressed="false">Screen Film</button>
+          <button type="button" id="cm-sound" class="cm-btn-line" aria-pressed="true">Unmute Score</button>
+          <span id="cm-clock" class="cm-clock">00:00 / 00:15</span>
+        </div>
+        <div class="cm-lut-row" role="group" aria-label="Color grade look">
+          <button type="button" class="cm-lut is-on" data-lut="neutral" aria-pressed="true">Neutral</button>
+          <button type="button" class="cm-lut" data-lut="dawn" aria-pressed="false">Golden</button>
+          <button type="button" class="cm-lut" data-lut="teal" aria-pressed="false">Nocturne</button>
+          <button type="button" class="cm-lut" data-lut="mono" aria-pressed="false">Silver BW</button>
+        </div>
+        <div class="cm-gate-row" role="group" aria-label="Gate mask ratio">
+          <button type="button" class="cm-gate is-on" data-gate="2.39" aria-pressed="true">2.39:1</button>
+          <button type="button" class="cm-gate" data-gate="1.85" aria-pressed="false">1.85:1</button>
+          <button type="button" class="cm-gate" data-gate="1.33" aria-pressed="false">4:3</button>
+        </div>
+      </div>
+
+      <p id="cm-caption" class="cm-caption" role="status" aria-live="polite">Act I: Basalt Dawn (00:00 to 00:05). Press Screen Film to play the anamorphic study.</p>
+    </section>
+
+    <section class="cm-acts" aria-labelledby="cm-acts-h2">
+      <h2 id="cm-acts-h2">Three-Act Shot Ledger</h2>
+      <div class="cm-shot-grid">
+        <button type="button" class="cm-shot is-now" data-seek="0">
+          <img src="assets/c1-t.jpg" alt="Volcanic basalt sea cliffs in dawn mist" width="480" height="270">
+          <div class="cm-shot-meta">
+            <span>ACT I · 00:00 · 40MM ANAMORPHIC</span>
+            <h3>Basalt Dawn</h3>
+            <p>Low horizon fog, calm ocean swells, soft tungsten glare (illustrative spec).</p>
+          </div>
+        </button>
+        <button type="button" class="cm-shot" data-seek="5.2">
+          <img src="assets/c2-t.jpg" alt="Sunlit brutalist concrete hall with shafts of light" width="480" height="270">
+          <div class="cm-shot-meta">
+            <span>ACT II · 00:05 · 50MM SPHERICAL</span>
+            <h3>Concrete Skylight</h3>
+            <p>High-contrast directional shafts slicing airborne dust motes (illustrative spec).</p>
+          </div>
+        </button>
+        <button type="button" class="cm-shot" data-seek="10.2">
+          <img src="assets/c3-t.jpg" alt="Alpine observatory dome under midnight crescent moon" width="480" height="270">
+          <div class="cm-shot-meta">
+            <span>ACT III · 00:10 · 65MM WIDE</span>
+            <h3>Alpine Dome</h3>
+            <p>Deep cobalt night silhouette resolving onto a faint amber horizon (illustrative spec).</p>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <section id="cm-commission" class="cm-commission" aria-labelledby="cm-comm-h2">
+      <div class="cm-comm-copy">
+        <p class="cm-super">CLIENT-READY SHELL</p>
+        <h2 id="cm-comm-h2">Built to Hold Verified Cinema Work</h2>
+        <p>Replace this AI-generated screening study with real director reels, festival laurels, and verified camera packages. Direct inquiries: <a href="mailto:contact@originzero.art" class="cm-mail">contact@originzero.art</a>.</p>
+      </div>
+      <form id="cm-form" class="cm-form" method="post" action="/api/contact" novalidate>
+        <label>Name<input name="name" type="text" required placeholder="Your name"></label>
+        <label>Email<input name="email" type="email" required placeholder="you@example.com"></label>
+        <input class="cm-hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label>Production Brief<textarea name="message" rows="4" required placeholder="Reel count, screening ratios, color pipeline, and target date..."></textarea></label>
+        <button type="submit" class="cm-btn-gold">Send Film Brief</button>
+        <p id="cm-form-msg" class="cm-caption" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="cm-foot">
+    <div class="cm-foot-in">
+      <a href="https://originzero.art/" class="cm-return">&larr; Return to originZero.Art</a>
+      <span>Art concept only: 100% AI-generated film stills, procedural score, and sample notes; zero liability assumed until replaced with client-verified facts.</span>
+    </div>
+  </footer>
+  <noscript><p class="cm-noscript">Enable JavaScript for interactive screening controls and LUT switching. Contact: contact@originzero.art.</p></noscript>
+  <script src="app.js" defer></script>
+</body>
+</html>

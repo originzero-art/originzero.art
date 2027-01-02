@@ -1,0 +1,48 @@
+# originZero.Art
+
+> Completely unique, zero-framework "Art" concept models (100% AI-generated sample content; adaptable to deterministic websites built on stable client-supplied information; zero liability assumed for displayed AI sample facts).
+
+Canonical: https://originzero.art/
+Updated: 2027-01-02
+Contact: contact@originzero.art
+
+## Commercial Concept Websites
+- [Iron Pulse Athletic](https://originzero.art/work/iron-pulse/): Dark athletic club with schedule filter, trial booking dialog, and coaching intake form.
+- [Maison Vermeil](https://originzero.art/work/maison-vermeil/): Centered Parisian broadsheet with a 3D hinged vellum tasting-menu gatefold and salon brief.
+- [Kinetix Cloud](https://originzero.art/work/kinetix-cloud/): Split-screen IDE workbench with JSON webhook playground and solutions inquiry form.
+- [Atelier Kengo](https://originzero.art/work/atelier-kengo/): Interactive 3D hardcover open-book monograph with flippable spreads, scroll-snap filmstrip, and scale lab.
+- [Vanguard Chambers](https://originzero.art/work/vanguard-chambers/): Sticky-index European law dossier with jurisdiction filters and confidential intake form.
+- [Monolith M-01](https://originzero.art/work/monolith-audio/): Centered hardware stage with live 3D rotating wireframe acoustic chamber and harmonic wavefield.
+- [Lumina Studio](https://originzero.art/work/lumina-dental/): Soft Nordic arch clinic with theme toggle, care timeline, and treatment fee estimator.
+- [FORMA // 08](https://originzero.art/work/forma-brutalist/): Neo-brutalist 12-column poster grid with variable type tester and project ticket form.
+- [Kohi Nord](https://originzero.art/work/nordic-roastery/): Asymmetric coffee harvest lookbook with pour-over ratio calculator and dialog bag.
+- [Meridian Logistics](https://originzero.art/work/meridian-freight/): Maritime command deck with live 3D rotating Earth globe, great-circle arcs, and TEU/CO2 estimator.
+
+## Engineering Domain Concepts
+- [Governance & AI Risk](https://originzero.art/work/governance/): ISO/IEC 42001, NIST AI RMF, EU AI Act risk-tier and dual-control quorum calculator.
+- [AI & Context Lab](https://originzero.art/work/ai/): FastMCP, A2A, and live Canvas 2D KV-cache prefix-hit token budgeter.
+- [Zero-Trust Runtime SOC](https://originzero.art/work/security/): BPF LSM vs kprobes, ATT&CK/ATLAS/D3FEND, and Tetragon TracingPolicy YAML generator.
+- [Platform & SRE Control Plane](https://originzero.art/work/platform/): Kubernetes 1.33 PSA, Gateway API, multi-window SLO burn-rate, and HTTPRoute canary simulator.
+- [Systems & Python 3.14t](https://originzero.art/work/software/): PEP 779 free-threaded Python, WASI, EU CRA SBOM, and full-jitter retry storm Canvas lab.
+- [Storage Engines Ledger](https://originzero.art/work/data/): PostgreSQL 18 io_uring/UUIDv7, Apache Iceberg v3 Deletion Vectors, VARIANT, and HNSW RAM calculator.
+- [Post-Quantum Vault](https://originzero.art/work/crypto/): NIST FIPS 203/204/205 byte budgets vs QUIC 1,200 B Initial packet and AEAD nonce limits.
+- [Immutable Linux Console](https://originzero.art/work/server/): bootc OCI OS, SEV-SNP/TDX, Podman Quadlets, and workload-aware sysctl auditor.
+- [Internet Protocols](https://originzero.art/work/networking/): QUIC/HTTP3, ECH, WireGuard MTU/MSS calculator, and BGP RPKI/ASPA validator.
+- [Clos Fabrics & Raft](https://originzero.art/work/topology/): Interactive SVG Clos link-cut fabric, UEC 1.0 packet spraying vs RoCEv2 PFC, and Raft quorum lab.
+- [Silicon & Optics Sheet](https://originzero.art/work/hardware/): 800G PAM4 KP4 FEC link loss budgeter and L1-to-NVMe/CXL 3.0 latency staircase.
+
+## Developer Tool Concepts
+- [Verified Diagrams Studio](https://originzero.art/work/diagrams/): Declarative D2/ELK graph editor with live accessible SVG and 5-rule AST invariant verifier.
+- [AI Citation Lab (GEO)](https://originzero.art/work/geo/): Live /llms.txt, granular AI crawler robots.txt, and JSON-LD entity builder.
+- [Deterministic CI Gate](https://originzero.art/work/verify/): Browser-side static code, CSP, DOM-XSS, dash, and AI-slop gate analyzer.
+- [Low-Level Design Studio](https://originzero.art/work/lld/): Interactive 3D brass-ring blueprint flip-folio with C4/MADR dossier, FMEA RPN sorter, and FSM guard tester.
+- [Zero-Origin Shield Lab](https://originzero.art/work/shield/): Interactive nftables, PROXY protocol v2, rollback timer, and Restic 3-2-1-1-0 WORM generator.
+
+## Media, Film & Book Art Concepts
+- [Sonic Lab (Music & Audio)](https://originzero.art/work/music/): Three mastered procedural stereo MP3 cues, harmonic spectrum canvas, and real-time tone filter console.
+- [Kinetic Reel (Video & Motion)](https://originzero.art/work/video/): Playable 1280x720 H.264 MP4 reel with chapter jumps, speed toggle, and 16:9/4:3/1:1/9:16 aspect mask preview.
+- [Nocturne Reel (Cinematography)](https://originzero.art/work/cinema/): 2.39:1 anamorphic screening room MP4 sequence with synced orchestral-pad score, LUT grades, and gate masks.
+- [Codex MMXXVII (Wise Words @2027)](https://originzero.art/work/wise-words/): Interactive 3D hardcover commonplace book holding the first ten original 2027 axioms, three archival paper stocks, oracle draw, and local margin-note keepsake export.
+
+## Live Utility
+- [audit.originzero.art](https://audit.originzero.art/): Free read-only 21-check perimeter scanner (TLS 1.3, HSTS, strict CSP, DNSSEC, `/llms.txt`, JSON-LD, DOM XSS sinks).

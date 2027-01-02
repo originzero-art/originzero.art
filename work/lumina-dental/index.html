@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en" data-atmosphere="daylight">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lumina Studio · Calm Preventive Dental Care</title>
+  <meta name="description" content="Editorial Scandinavian dental studio with a rounded arch hero banner, floating clinic status strip, calm care timeline, fee estimator, and first-visit booking form.">
+  <link rel="canonical" href="https://originzero.art/work/lumina-dental/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="clinic-bar">
+    <div class="clinic-shell clinic-bar-inner">
+      <a href="https://originzero.art/" class="clinic-back">originZero.Art</a>
+      <a href="#top" class="clinic-logo">Lumina Studio</a>
+      <nav class="clinic-nav" aria-label="Clinic navigation">
+        <a href="#timeline">Approach</a>
+        <a href="#fees">Fees</a>
+        <a href="#first-visit">First Visit</a>
+      </nav>
+      <button type="button" id="atmosphere-switch" class="clinic-mode-btn" aria-pressed="false">Evening Mode</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <noscript>
+      <p class="clinic-noscript">JavaScript is disabled. The fee estimator, evening mode toggle, and online booking form require scripts; email <a href="mailto:contact@originzero.art" class="clinic-link">contact@originzero.art</a> directly.</p>
+    </noscript>
+    <section class="arch-stage" aria-labelledby="arch-heading">
+      <div class="clinic-shell arch-center">
+        <p class="clinic-kicker">NORDIC PREVENTIVE CLINIC</p>
+        <h1 id="arch-heading" class="arch-title">Quiet Dentistry Shaped Around Daylight.</h1>
+        <p class="arch-lead">Longer appointments, clear printed estimates before treatment begins, and calm acoustic rooms dressed in oak and travertine.</p>
+
+        <figure class="arch-frame">
+          <img
+            src="assets/hero.jpg"
+            alt="Sunlit Lumina Studio reception desk milled from pale travertine beneath vertical oak wall slats"
+            width="1200"
+            height="675"
+            class="arch-photo"
+            decoding="async"
+            fetchpriority="high"
+          >
+        </figure>
+
+        <dl class="status-strip" aria-label="Live clinic availability">
+          <div class="status-cell">
+            <dt>New Patients</dt>
+            <dd>Open This Month</dd>
+          </div>
+          <div class="status-cell">
+            <dt>Next Consultation</dt>
+            <dd>Tuesday, 10:30</dd>
+          </div>
+          <div class="status-cell">
+            <dt>Average Visit</dt>
+            <dd>55 Unrushed Minutes</dd>
+          </div>
+          <div class="status-cell">
+            <dt>Quiet Room Rating</dt>
+            <dd>34 dBA Acoustic Floor</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="timeline" class="clinic-section" aria-labelledby="timeline-heading">
+      <div class="clinic-shell">
+        <div class="timeline-head">
+          <div>
+            <p class="clinic-kicker">THE FIRST 90 MINUTES</p>
+            <h2 id="timeline-heading" class="clinic-h2">Three-Step Calm Care Timeline</h2>
+          </div>
+          <button type="button" id="depth-toggle" class="clinic-depth-btn" aria-pressed="false">Reduce Motion</button>
+        </div>
+        <ol class="care-track">
+          <li class="care-step">
+            <span class="care-num">01</span>
+            <h3>Listen &amp; Optical Scan</h3>
+            <p>We begin with tea in the lounge, review your comfort preferences, and capture radiation-free 3D impressions instead of cold putty trays.</p>
+            <small>20 minutes · Zero pressure</small>
+          </li>
+          <li class="care-step">
+            <span class="care-num">02</span>
+            <h3>Map Your Plain-Language Plan</h3>
+            <p>Your clinician walks through high-resolution scans on screen with a written range of fees, optional priorities, and realistic visit spacing.</p>
+            <small>15 minutes · Printed summary</small>
+          </li>
+          <li class="care-step">
+            <span class="care-num">03</span>
+            <h3>Maintain With Gentle Hygiene</h3>
+            <p>Warm air-polishing removes biofilm without scraping vibrations, followed by a calm check-out window and six-month recall note.</p>
+            <small>45 minutes · Warm water rinse</small>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="fees" class="clinic-section clinic-tinted" aria-labelledby="fees-heading">
+      <div class="clinic-shell estimator-grid">
+        <div>
+          <p class="clinic-kicker">UPFRONT FEE ESTIMATE</p>
+          <h2 id="fees-heading" class="clinic-h2">Plan Your Visit &amp; Budget</h2>
+          <p class="clinic-copy">Select treatments below to preview typical out-of-pocket ranges and expected chair time before calling reception.</p>
+
+          <fieldset class="cadence-toggle">
+            <legend class="clinic-sr">Plan type</legend>
+            <label><input type="radio" name="visit-plan" value="single" checked><span>Single Visit</span></label>
+            <label><input type="radio" name="visit-plan" value="member"><span>Preventive Membership (-12%)</span></label>
+          </fieldset>
+
+          <div class="procedure-stack">
+            <label class="procedure-row">
+              <input type="checkbox" class="fee-check" data-lo="110" data-hi="140" data-mins="40" checked>
+              <span class="proc-title">Comprehensive Exam &amp; Optical Scan</span>
+              <span class="proc-price">$110 - $140</span>
+            </label>
+            <label class="procedure-row">
+              <input type="checkbox" class="fee-check" data-lo="95" data-hi="130" data-mins="45" checked>
+              <span class="proc-title">Guided Biofilm Hygiene</span>
+              <span class="proc-price">$95 - $130</span>
+            </label>
+            <label class="procedure-row">
+              <input type="checkbox" class="fee-check" data-lo="290" data-hi="390" data-mins="60">
+              <span class="proc-title">Enamel-Safe Whitening</span>
+              <span class="proc-price">$290 - $390</span>
+            </label>
+            <label class="procedure-row">
+              <input type="checkbox" class="fee-check" data-lo="0" data-hi="0" data-mins="30">
+              <span class="proc-title">Clear Aligner Consultation</span>
+              <span class="proc-price">Complimentary</span>
+            </label>
+          </div>
+        </div>
+
+        <aside class="estimate-card" aria-live="polite">
+          <p class="clinic-kicker">ESTIMATED RANGE</p>
+          <p id="fee-output" class="estimate-total">$205 - $270</p>
+          <p id="duration-output" class="estimate-detail">Chair time: 85 minutes (2 recommended blocks)</p>
+          <button type="button" id="copy-estimate-btn" class="clinic-btn-ghost">Include Summary in Message</button>
+          <a href="#first-visit" class="clinic-btn-solid">Proceed to First-Visit Form</a>
+        </aside>
+      </div>
+    </section>
+
+    <section id="first-visit" class="clinic-section" aria-labelledby="visit-heading">
+      <div class="clinic-shell visit-layout">
+        <div class="visit-intro">
+          <p class="clinic-kicker">FIRST-VISIT REQUEST</p>
+          <h2 id="visit-heading" class="clinic-h2">Reserve a Calm Consultation</h2>
+          <p class="clinic-copy">Share a preferred morning or afternoon window. Reception replies personally with two open times and a plain-text fee guide.</p>
+          <p class="clinic-note">Direct desk email: <a href="mailto:contact@originzero.art" class="clinic-link">contact@originzero.art</a></p>
+        </div>
+
+        <form id="visit-form" class="visit-form" method="post" action="/api/contact" novalidate>
+          <div class="clinic-honeypot" aria-hidden="true">
+            <label for="clinic-website">Website</label>
+            <input id="clinic-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <label class="visit-label" for="visitor-name">Your Name
+            <input id="visitor-name" name="name" type="text" required minlength="2" maxlength="120" autocomplete="name" placeholder="Hannah Lind">
+          </label>
+
+          <label class="visit-label" for="visitor-email">Email Address
+            <input id="visitor-email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="hannah@example.com">
+          </label>
+
+          <label class="visit-label" for="visitor-note">Preferred Days &amp; Care Notes
+            <textarea id="visitor-note" name="message" rows="4" required minlength="8" maxlength="4000" placeholder="Morning slots preferred, interested in hygiene and optical checkup."></textarea>
+          </label>
+
+          <button type="submit" id="visit-submit" class="clinic-btn-solid">Request First Visit</button>
+          <p id="visit-status" class="visit-status" role="status" aria-live="polite"></p>
+          <p class="visit-fallback">Need urgent scheduling help? Email <a href="mailto:contact@originzero.art" class="clinic-link">contact@originzero.art</a>.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="clinic-footer">
+    <div class="clinic-shell clinic-footer-row">
+      <span>Lumina Studio · Preventive Care Concept by originZero.Art</span>
+      <a href="https://originzero.art/" class="clinic-link">&larr; Return to Portfolio</a>
+    </div>
+    <span>Art concept clinic (100% AI-generated sample fees); not medical advice. No liability assumed.</span>
+</footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

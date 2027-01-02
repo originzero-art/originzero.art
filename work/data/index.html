@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data · Storage Engines | originZero.Art</title>
+  <meta name="description" content="L7-L6 storage engine telemetry ledger: PostgreSQL 18 native io_uring AIO, B-tree skip scan, uuidv7, Apache Iceberg v3 deletion vectors and VARIANT, LSM WAF/RAF/SAF, and HNSW RAM sizing.">
+  <link rel="canonical" href="https://originzero.art/work/data/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preload" href="/fonts/playfair-display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body class="fl-body">
+  <a class="fl-skip" href="#fl-ledger">Skip to ledger</a>
+
+  <header class="fl-ribbon">
+    <div class="fl-ribbon-inner">
+      <a class="fl-home-pill" href="https://originzero.art/">
+        <span class="fl-dot" aria-hidden="true"></span>
+        <span>originZero.Art</span>
+      </a>
+      <p class="fl-folio">FOLIO L7-L6 · STORAGE TELEMETRY LEDGER</p>
+      <nav class="fl-nav" aria-label="Ledger navigation">
+        <a href="#engine-stack">3D Stack</a>
+        <a href="#twin-engines">Twin Engines</a>
+        <a href="#lsm-matrix">WAF / RAF / SAF</a>
+        <a href="#fl-calc">Calculator</a>
+        <a href="#fl-intake">Intake</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="fl-ledger" class="fl-main">
+    <section class="fl-hero">
+      <div class="fl-hero-text">
+        <p class="fl-eyebrow">OLTP &amp; Lakehouse Convergence · 2026-2027 Edition</p>
+        <h1 class="fl-display">Two Engines.<br>One Durable Truth.</h1>
+        <p class="fl-sub">
+          Modern data platforms fuse PostgreSQL 18 asynchronous I/O for low-latency transactional
+          writes with Apache Iceberg v3 binary deletion vectors for petabyte analytical scans.
+          Every read, compaction, and vector edge carries an explicit physical cost.
+        </p>
+      </div>
+      <dl class="fl-kpi-strip">
+        <div class="fl-kpi">
+          <dt>PG18 io_uring</dt>
+          <dd>2x-3x</dd>
+          <dd class="fl-kpi-sub">seq scan &amp; VACUUM speedup</dd>
+        </div>
+        <div class="fl-kpi">
+          <dt>Iceberg v3</dt>
+          <dd>Puffin DV</dd>
+          <dd class="fl-kpi-sub">single bitmap per data file</dd>
+        </div>
+        <div class="fl-kpi">
+          <dt>XID Horizon</dt>
+          <dd>2.1B</dd>
+          <dd class="fl-kpi-sub">MVCC wraparound ceiling</dd>
+        </div>
+        <div class="fl-kpi">
+          <dt>HNSW Quant</dt>
+          <dd>1/4 to 1/32</dd>
+          <dd class="fl-kpi-sub">vector bytes only (not graph)</dd>
+        </div>
+      </dl>
+      <figure class="fl-masthead-plate">
+        <img class="fl-plate-img" src="assets/hero.jpg" alt="Translucent emerald crystal storage slabs etched with glowing gold circuit pathways hovering over dark obsidian glass" width="1200" height="675" decoding="async" fetchpriority="high">
+        <figcaption class="fl-plate-cap">
+          <span>PLATE 01 · STRATIFIED STORAGE CRYSTAL</span>
+          <span>HOT RAM -&gt; WAL / IO_URING -&gt; PUFFIN DV -&gt; PARQUET</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="engine-stack" class="fl-section fl-stack-section" aria-label="Interactive 3D isometric stratified storage engine stack">
+      <div class="fl-stack-header">
+        <div>
+          <span class="fl-badge">SECTION 01 · ISOMETRIC ARCHITECTURE</span>
+          <h2>Stratified Engine Stack</h2>
+          <p class="fl-section-lead">
+            Inspect how transactional writes and lakehouse reads traverse four physical planes.
+            Hover the crystal stack or toggle between collapsed and exploded isometric views.
+          </p>
+        </div>
+        <div class="fl-stack-toggle" role="group" aria-label="Stack projection mode">
+          <button type="button" id="fl-btn-flat" class="fl-tog-btn" aria-pressed="false">Flat</button>
+          <button type="button" id="fl-btn-explode" class="fl-tog-btn fl-tog-active" aria-pressed="true">3D Explode</button>
+        </div>
+      </div>
+
+      <div class="fl-stack-layout">
+        <div id="fl-iso-stage" class="fl-iso-stage fl-is-exploded">
+          <div class="fl-iso-rig">
+            <button type="button" class="fl-slab fl-slab-1 fl-slab-selected" data-slab="ram" aria-label="Inspect Hot RAM and B+Tree layer">
+              <span class="fl-slab-idx">01</span>
+              <span class="fl-slab-name">Hot RAM / B+Tree</span>
+              <span class="fl-slab-spec">PG18 · uuidv7 · Skip Scan</span>
+            </button>
+            <button type="button" class="fl-slab fl-slab-2" data-slab="wal" aria-label="Inspect WAL and io_uring layer">
+              <span class="fl-slab-idx">02</span>
+              <span class="fl-slab-name">WAL / io_uring</span>
+              <span class="fl-slab-spec">Native AIO · 2x-3x Pipeline</span>
+            </button>
+            <button type="button" class="fl-slab fl-slab-3" data-slab="puffin" aria-label="Inspect Puffin Deletion Vector layer">
+              <span class="fl-slab-idx">03</span>
+              <span class="fl-slab-name">Puffin DV</span>
+              <span class="fl-slab-spec">Iceberg v3 · Roaring Bitmap</span>
+            </button>
+            <button type="button" class="fl-slab fl-slab-4" data-slab="parquet" aria-label="Inspect Parquet Object layer">
+              <span class="fl-slab-idx">04</span>
+              <span class="fl-slab-name">Parquet Object Layer</span>
+              <span class="fl-slab-spec">Zstd Columnar · VARIANT</span>
+            </button>
+          </div>
+        </div>
+
+        <aside class="fl-slab-detail" id="fl-slab-detail" aria-live="polite">
+          <span class="fl-res-lbl" id="fl-slab-tag">PLANE 01 · HOT MEMORY</span>
+          <h3 id="fl-slab-title">Hot RAM / B+Tree</h3>
+          <p id="fl-slab-body">
+            Sub-millisecond point lookups hit pinned shared buffers backed by time-ordered
+            uuidv7() leaf pages. Multi-column B-tree skip scans traverse low-cardinality leading
+            keys without maintaining redundant composite indexes.
+          </p>
+          <dl class="fl-slab-stats">
+            <div>
+              <dt>Typical Latency</dt>
+              <dd id="fl-slab-lat">80 ns - 120 us</dd>
+            </div>
+            <div>
+              <dt>Read / Write Bias</dt>
+              <dd id="fl-slab-amp">RAF 1.0x - 1.2x</dd>
+            </div>
+            <div>
+              <dt>Key Invariant</dt>
+              <dd id="fl-slab-inv">Checksum-guarded 8 KiB pages</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section id="twin-engines" class="fl-twin-wrap" aria-label="OLTP versus Lakehouse side-by-side ledger">
+      <article class="fl-ledger-col fl-col-oltp">
+        <header class="fl-col-head">
+          <span class="fl-badge">LEDGER A · OLTP</span>
+          <h2>PostgreSQL 18 Core Engine</h2>
+          <p class="fl-col-meta">Heap pages · B-tree · MVCC · WAL</p>
+        </header>
+
+        <div class="fl-entry">
+          <h3>Native Asynchronous I/O (<code>io_method</code>)</h3>
+          <p>
+            PostgreSQL 18 ships built-in AIO with <code>io_uring</code>, <code>worker</code>, and
+            <code>sync</code> backends. Sequential scans, bitmap heap scans, and
+            <code>VACUUM</code> pipeline multiple NVMe or cloud-volume page reads in flight
+            instead of stalling on synchronous OS read-ahead, achieving roughly 2x to 3x higher
+            cold-cache throughput on high-IOPS storage.
+          </p>
+        </div>
+
+        <div class="fl-entry">
+          <h3>B-Tree Skip Scan &amp; Native <code>uuidv7()</code></h3>
+          <p>
+            Multi-column B-tree indexes now skip across distinct values of low-cardinality leading
+            keys, shrinking redundant index proliferation. Built-in <code>uuidv7()</code> generates
+            time-ordered RFC 9562 keys so inserts append monotonically to rightmost leaf pages
+            instead of fragmenting cache with random <code>uuidv4</code> splits.
+          </p>
+        </div>
+
+        <div class="fl-entry">
+          <h3>Security Defaults &amp; Checksums</h3>
+          <p>
+            <code>initdb</code> enables page-level data checksums by default to catch silent
+            media bit-rot before replicas propagate corrupted blocks. Native OAuth 2.0 client
+            authentication enters core while legacy MD5 password auth is deprecated in favor of
+            <code>scram-sha-256</code>.
+          </p>
+        </div>
+
+        <div class="fl-entry fl-entry-alert">
+          <h3>MVCC Tuple Overhead &amp; XID Wraparound Guardrails</h3>
+          <p>
+            Every heap row carries a <strong>24-byte <code>HeapTupleHeaderData</code></strong>
+            MVCC header (xmin/xmax/ctid/infomask) before user columns. 32-bit transaction IDs wrap
+            at <code>2^32</code> (~2.14B forward horizon). Default
+            <code>autovacuum_freeze_max_age</code> triggers aggressive freezing at
+            <code>200,000,000</code> XIDs; below roughly <code>3,000,000</code> remaining XIDs
+            PostgreSQL refuses writes to avert silent visibility inversion.
+          </p>
+        </div>
+
+        <pre class="fl-snippet"><code># postgresql.conf (Linux >= 5.10 NVMe host)
+io_method = 'io_uring'
+effective_io_concurrency = 64
+autovacuum_freeze_max_age = 200000000
+password_encryption = 'scram-sha-256'
+
+# PITR RTO/RPO check: base backup verify + freeze age query
+$ pg_verifybackup /var/backups/pg18-base
+SELECT datname, age(datfrozenxid) FROM pg_database;</code></pre>
+      </article>
+
+      <article class="fl-ledger-col fl-col-lake">
+        <header class="fl-col-head">
+          <span class="fl-badge fl-badge-sand">LEDGER B · LAKEHOUSE</span>
+          <h2>Apache Iceberg v3 Table Format</h2>
+          <p class="fl-col-meta">Parquet · Puffin DV · Snapshot DAG</p>
+        </header>
+
+        <div class="fl-entry">
+          <h3>Binary Deletion Vectors (Puffin)</h3>
+          <p>
+            Iceberg v2 accumulated many small positional delete files per partition during
+            streaming upserts, causing steep read amplification. Format v3 consolidates deletes
+            into Roaring-bitmap Deletion Vectors stored inside Puffin sidecar files: at most one
+            active vector per data file, merged in RAM in microseconds.
+          </p>
+        </div>
+
+        <div class="fl-entry">
+          <h3>Native Shreddable <code>VARIANT</code> Type</h3>
+          <p>
+            Semi-structured logs, traces, and webhook payloads land directly in a typed
+            <code>VARIANT</code> column. Engines shred frequently queried sub-paths into columnar
+            Parquet statistics so predicates prune row groups without decompressing full JSON
+            blobs on every analytical query.
+          </p>
+        </div>
+
+        <div class="fl-entry">
+          <h3>Zero-Copy v2 -&gt; v3 Upgrades</h3>
+          <p>
+            Upgrading an existing warehouse requires no petabyte rewrite. Setting
+            <code>format-version = 3</code> in table metadata leaves immutable Parquet data files
+            untouched while unlocking Deletion Vectors, row lineage IDs, nanosecond timestamps,
+            and default column values for future commits.
+          </p>
+        </div>
+
+        <div class="fl-entry fl-entry-alert">
+          <h3>Snapshot Expiration &amp; Orphan Hygiene</h3>
+          <p>
+            Unbounded time-travel snapshots pin obsolete data files and Puffin sidecars on object
+            storage indefinitely. Schedule rolling <code>expire_snapshots</code> paired with a
+            conservative safety window (72h+) so running readers never hit 404 object faults.
+          </p>
+        </div>
+
+        <pre class="fl-snippet"><code>ALTER TABLE telemetry.events
+SET TBLPROPERTIES (
+  'format-version' = '3',
+  'write.delete.mode' = 'merge-on-read',
+  'write.parquet.compression-codec' = 'zstd'
+);</code></pre>
+      </article>
+    </section>
+
+    <section id="lsm-matrix" class="fl-section">
+      <div class="fl-section-head">
+        <span class="fl-badge">SECTION 02</span>
+        <h2>RUM Trade-Offs: B+Tree vs Leveled &amp; Tiered LSM</h2>
+      </div>
+      <div class="fl-table-scroll">
+        <table class="fl-table">
+          <thead>
+            <tr>
+              <th>Storage Engine</th>
+              <th>Write Amp (WAF)</th>
+              <th>Read Amp (RAF)</th>
+              <th>Space Amp (SAF)</th>
+              <th>Primary Production Fit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>B+Tree Heap (PG18)</td>
+              <td>Low-Med (WAL + FPI)</td>
+              <td>1.0x - 1.2x</td>
+              <td>~1.2x - 1.5x (bloat)</td>
+              <td>Point lookups, ACID updates, FK joins</td>
+            </tr>
+            <tr>
+              <td>LSM Leveled (L=10)</td>
+              <td>High (10x - 30x)</td>
+              <td>Low (Bloom + 1 run/lvl)</td>
+              <td>Low (~1.11x)</td>
+              <td>Mixed read/write KV, NVMe SSD longevity</td>
+            </tr>
+            <tr>
+              <td>LSM Size-Tiered</td>
+              <td>Low (3x - 8x)</td>
+              <td>Higher (multiple runs)</td>
+              <td>High (~2.0x peak)</td>
+              <td>Write-heavy telemetry, append logs</td>
+            </tr>
+            <tr>
+              <td>Iceberg v3 + Puffin DV</td>
+              <td>Low (CoW/MoR batch)</td>
+              <td>Low (1 DV per file)</td>
+              <td>~1.05x post-compact</td>
+              <td>Streaming upserts over object storage</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fl-section-lead fl-rum-note">
+        <strong>Compaction &amp; Dual-Write Notes:</strong> Burst writes can trigger LSM
+        <strong>L0 compaction write stalls</strong> once pending L0 SSTables exceed soft/hard
+        thresholds, spiking p99 latency. Avoid application-level dual writes to PostgreSQL and
+        Kafka; commit domain state plus an event row inside one <strong>transactional outbox</strong>
+        and relay via CDC. Document PITR recovery objectives explicitly (e.g. RPO &lt;= 60 s via
+        continuous WAL archiving, RTO &lt;= 15 min measured by periodic restore drills).
+      </p>
+    </section>
+
+    <section id="fl-calc" class="fl-section fl-calc-panel">
+      <div class="fl-section-head">
+        <span class="fl-badge fl-badge-sand">SECTION 03</span>
+        <h2>Interactive Storage, Deletion Vector &amp; HNSW RAM Calculator</h2>
+      </div>
+      <p class="fl-section-lead">
+        Model HNSW in-memory footprint alongside LSM/B+Tree write amplification, Iceberg v3 Puffin
+        deletion-vector read reduction, and PostgreSQL 18 <code>io_method</code> scan throughput.
+      </p>
+
+      <div class="fl-calc-grid">
+        <div class="fl-controls">
+          <label class="fl-ctrl">
+            <span>Vector Count <strong id="fl-out-count">5.0M</strong></span>
+            <input id="fl-in-count" type="range" min="100000" max="50000000" step="100000" value="5000000">
+          </label>
+          <label class="fl-ctrl">
+            <span>Embedding Dimensions</span>
+            <select id="fl-in-dims">
+              <option value="384">384 dims</option>
+              <option value="768">768 dims</option>
+              <option value="1024">1024 dims</option>
+              <option value="1536" selected>1536 dims</option>
+              <option value="3072">3072 dims</option>
+            </select>
+          </label>
+          <label class="fl-ctrl">
+            <span>Quantization Format</span>
+            <select id="fl-in-quant">
+              <option value="fp32" selected>fp32 (4 B / dim)</option>
+              <option value="int8">int8 scalar (1 B / dim)</option>
+              <option value="binary">binary 1-bit (0.125 B / dim)</option>
+            </select>
+          </label>
+          <label class="fl-ctrl">
+            <span>HNSW Edge Degree (M) <strong id="fl-out-m">16</strong></span>
+            <input id="fl-in-m" type="range" min="8" max="64" step="4" value="16">
+          </label>
+          <label class="fl-ctrl">
+            <span>Write Workload Ratio <strong id="fl-out-write">35%</strong></span>
+            <input id="fl-in-write" type="range" min="5" max="90" step="5" value="35">
+          </label>
+          <label class="fl-ctrl">
+            <span>Compaction / Engine Profile</span>
+            <select id="fl-in-engine">
+              <option value="leveled" selected>LSM Leveled (L=10)</option>
+              <option value="tiered">LSM Size-Tiered</option>
+              <option value="btree">PostgreSQL 18 B+Tree</option>
+            </select>
+          </label>
+          <label class="fl-ctrl">
+            <span>PG18 I/O Method</span>
+            <select id="fl-in-io">
+              <option value="io_uring" selected>io_uring (native AIO)</option>
+              <option value="worker">worker (AIO pool)</option>
+              <option value="sync">sync (legacy blocking)</option>
+            </select>
+          </label>
+          <label class="fl-ctrl">
+            <span>Iceberg Update Files / Partition <strong id="fl-out-dfiles">48</strong></span>
+            <input id="fl-in-dfiles" type="range" min="4" max="200" step="4" value="48">
+          </label>
+        </div>
+
+        <div class="fl-results" id="fl-results" aria-live="polite">
+          <div class="fl-res-card">
+            <span class="fl-res-lbl">Estimated HNSW RAM (with 1.15x slab overhead)</span>
+            <strong class="fl-res-big" id="fl-res-ram">-- GiB</strong>
+            <div class="fl-res-sub" id="fl-res-ram-break">Vectors: -- GiB · Graph links: -- GiB</div>
+            <div class="fl-bar-track">
+              <progress id="fl-prog-ram" class="fl-prog" max="256" value="0"></progress>
+            </div>
+            <span class="fl-bar-note" id="fl-res-node-fit">Node sizing: --</span>
+          </div>
+
+          <div class="fl-res-metrics">
+            <div class="fl-mini">
+              <span>WAF</span>
+              <strong id="fl-res-waf">--</strong>
+            </div>
+            <div class="fl-mini">
+              <span>RAF</span>
+              <strong id="fl-res-raf">--</strong>
+            </div>
+            <div class="fl-mini">
+              <span>SAF</span>
+              <strong id="fl-res-saf">--</strong>
+            </div>
+          </div>
+
+          <div class="fl-res-card">
+            <span class="fl-res-lbl">Iceberg v3 Deletion Vector vs v2 Positional Deletes</span>
+            <strong class="fl-res-mid" id="fl-res-dv">--</strong>
+            <div class="fl-res-sub" id="fl-res-dv-sub">--</div>
+          </div>
+
+          <div class="fl-res-card">
+            <span class="fl-res-lbl">PostgreSQL 18 Scan / VACUUM Throughput</span>
+            <strong class="fl-res-mid" id="fl-res-io">--</strong>
+            <div class="fl-res-sub" id="fl-res-io-sub">--</div>
+          </div>
+
+          <p class="fl-formula">
+            Formula: <code>N * (dims * bpd + 2 * M * 4 + 16) * 1.15 / 1024^3</code> GiB. Assumes
+            compact <code>uint32</code> node IDs at layer 0 (vs <code>uint64</code> pointers and
+            upper-layer <code>~M/ln(M)</code> links). Quantization (<code>1/4</code> int8,
+            <code>1/32</code> binary) shrinks vector bytes only; graph edges remain uncompressed.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="fl-intake" class="fl-section">
+      <div class="fl-intake-layout">
+        <div class="fl-intake-copy">
+          <span class="fl-badge">SECTION 04</span>
+          <h2>Database &amp; Lakehouse Engineering Intake</h2>
+          <p>
+            Request an architecture review for PostgreSQL 18 AIO upgrades, XID wraparound
+            remediation, Iceberg v3 migrations, or HNSW quantization sizing. All briefs are handled
+            directly under Mutual NDA.
+          </p>
+          <p class="fl-intake-note">
+            No third-party CRM scripts. Direct fallback:
+            <a href="mailto:contact@originzero.art?subject=Data%20Storage%20Engines%20Intake">contact@originzero.art</a>
+          </p>
+        </div>
+
+        <form id="fl-contact-form" class="fl-form" method="post" action="/api/contact" novalidate>
+          <input type="hidden" name="concept" value="Data · Storage Engines">
+          <div class="fl-trap" aria-hidden="true">
+            <label for="fl-website">Website</label>
+            <input id="fl-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <label class="fl-input-group" for="fl-name">
+            <span>Name</span>
+            <input id="fl-name" name="name" type="text" required minlength="2" maxlength="100" autocomplete="name" placeholder="Jordan Vega">
+            <span class="fl-val-msg">Please enter at least 2 characters.</span>
+          </label>
+          <label class="fl-input-group" for="fl-email">
+            <span>Email</span>
+            <input id="fl-email" name="email" type="email" required maxlength="160" autocomplete="email" placeholder="jordan@example.invalid">
+            <span class="fl-val-msg">Please enter a valid email address.</span>
+          </label>
+          <label class="fl-input-group" for="fl-message">
+            <span>Dataset Size, Engine &amp; Target SLA</span>
+            <textarea id="fl-message" name="message" rows="5" required minlength="15" maxlength="3000" placeholder="TB scale, PostgreSQL version, Parquet/Iceberg partition cadence, vector dimensions, or p99 query latency..."></textarea>
+            <span class="fl-val-msg">Provide at least 15 characters describing your workload.</span>
+          </label>
+          <div class="fl-form-actions">
+            <button type="submit" class="fl-submit">Submit Engineering Brief</button>
+            <a class="fl-mailto" href="mailto:contact@originzero.art?subject=Data%20Storage%20Engines%20Brief">Email fallback -&gt;</a>
+          </div>
+          <p id="fl-status" class="fl-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="fl-footer">
+    <a class="fl-footer-home" href="https://originzero.art/">&lt;- Return to originZero.Art</a>
+    <span>L7-L6 Storage Engines · Deep Forest Telemetry Ledger</span>
+    <span>Art concept ledger (100% AI-generated figures); substitute real benchmark runs. Zero liability assumed.</span>
+</footer>
+  <noscript>
+    <p class="fl-noscript">JavaScript is disabled. The interactive calculator requires scripting; ledger documentation remains available and inquiries route to contact@originzero.art.</p>
+  </noscript>
+</body>
+</html>

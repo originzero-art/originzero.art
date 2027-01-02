@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sonic Lab · Music &amp; Sound Design Art Concept | originZero.Art</title>
+  <meta name="description" content="AI-generated music and sound design Art concept with three playable stereo compositions, real-time harmonic spectrum visualizer, low-pass filter console, and adaptable client model.">
+  <link rel="canonical" href="https://originzero.art/work/music/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="ms-body">
+  <header class="ms-bar">
+    <div class="ms-bar-in">
+      <a href="https://originzero.art/" class="ms-back">&larr; originZero.Art</a>
+      <span class="ms-brand">SONIC LAB // AUDIO CONCEPT</span>
+      <nav class="ms-nav" aria-label="Primary">
+        <a href="#console">Console</a>
+        <a href="#tracks">Tracks</a>
+        <a href="#art-model">Art Notice</a>
+        <a href="#brief">Brief</a>
+      </nav>
+      <button type="button" id="ms-vis-toggle" class="ms-btn-dim" aria-pressed="false">Pause Visuals</button>
+    </div>
+  </header>
+
+  <main class="ms-main">
+    <aside class="ms-notice-strip" id="art-model" aria-label="Art concept and AI content notice">
+      <strong>ART CONCEPT MODEL · 100% AI-GENERATED:</strong> This showcase demonstrates a reusable audio design interface only. All text, metrics, studio specs, and demo compositions are synthetic AI/procedural art outputs; originZero.Art assumes zero liability for factual accuracy until replaced with verified, stable client-provided data.
+    </aside>
+
+    <section class="ms-stage" aria-labelledby="ms-h1">
+      <div class="ms-stage-grid">
+        <div class="ms-copy">
+          <p class="ms-eyebrow">MUSIC &amp; SOUND DIRECTION</p>
+          <h1 id="ms-h1">Original Soundscapes Built for Calm Attention.</h1>
+          <p class="ms-lead">Audition three mastered stereo compositions directly in your browser. Playback starts paused with zero autoplay, paired with a live harmonic waveform canvas and real-time tone shaping.</p>
+          <div class="ms-hero-actions">
+            <button type="button" id="ms-play-hero" class="ms-btn-brass">Play Track 01</button>
+            <a href="#brief" class="ms-btn-outline">Adapt for My Brand</a>
+          </div>
+          <dl class="ms-spec-row">
+            <div><dt>Tracks</dt><dd>3 Mastered MP3</dd></div>
+            <div><dt>Loudness</dt><dd>-16 LUFS</dd></div>
+            <div><dt>Channels</dt><dd>44.1 kHz Stereo</dd></div>
+          </dl>
+        </div>
+        <figure class="ms-plate">
+          <img src="assets/hero.jpg" alt="Matte-black analog modular synthesizer console and brushed brass ribbon microphone on dark slate" width="1200" height="675" fetchpriority="high">
+          <figcaption>PLATE 01 · AI-GENERATED STUDIO VISUAL (NOT A REAL FACILITY)</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="console" class="ms-section" aria-labelledby="ms-console-h2">
+      <div class="ms-sec-head">
+        <p class="ms-eyebrow">01 / LIVE AUDIO DECK</p>
+        <h2 id="ms-console-h2">Stereo Player &amp; Tone Filter</h2>
+      </div>
+      <div class="ms-deck">
+        <div class="ms-deck-top">
+          <div>
+            <span id="ms-active-tag" class="ms-tag">TRACK 01 · 72 BPM · D MINOR 9</span>
+            <h3 id="ms-active-title">Slate Nocturne</h3>
+          </div>
+          <div class="ms-transport">
+            <button type="button" id="ms-prev" class="ms-ctrl">Prev</button>
+            <button type="button" id="ms-play" class="ms-btn-brass" aria-pressed="false">Play Audio</button>
+            <button type="button" id="ms-next" class="ms-ctrl">Next</button>
+          </div>
+        </div>
+
+        <canvas id="ms-scope" width="960" height="190" role="img" aria-label="Harmonic waveform visualization responding to active track playback."></canvas>
+
+        <div class="ms-scrub-row">
+          <span id="ms-cur" class="ms-time">0:00</span>
+          <input id="ms-seek" type="range" min="0" max="100" value="0" aria-label="Seek track position">
+          <span id="ms-dur" class="ms-time">0:20</span>
+        </div>
+
+        <div class="ms-mixer">
+          <label class="ms-fader">
+            <span>Low-Pass Filter <strong id="ms-lp-out">12000 Hz</strong></span>
+            <input id="ms-lp" type="range" min="280" max="12000" step="20" value="12000">
+          </label>
+          <label class="ms-fader">
+            <span>Master Gain <strong id="ms-vol-out">80%</strong></span>
+            <input id="ms-vol" type="range" min="0" max="100" step="1" value="80">
+          </label>
+          <label class="ms-fader">
+            <span>Playback Rate <strong id="ms-rate-out">1.00x</strong></span>
+            <input id="ms-rate" type="range" min="0.75" max="1.25" step="0.05" value="1.00">
+          </label>
+        </div>
+
+        <audio id="ms-audio" preload="metadata" src="assets/nocturne.mp3"></audio>
+        <p id="ms-status" class="ms-status" role="status" aria-live="polite">Ready. Audio is paused by default; press Play Audio to listen.</p>
+      </div>
+    </section>
+
+    <section id="tracks" class="ms-section" aria-labelledby="ms-tracks-h2">
+      <div class="ms-sec-head">
+        <p class="ms-eyebrow">02 / DEMO CATALOG (SYNTHETIC)</p>
+        <h2 id="ms-tracks-h2">Three Original Procedural Cues</h2>
+      </div>
+      <div class="ms-track-grid">
+        <button type="button" class="ms-track-card is-selected" data-track-idx="0" aria-pressed="true">
+          <span class="ms-track-num">01</span>
+          <strong>Slate Nocturne</strong>
+          <small>72 BPM · Dm9 Pad &amp; Bell · 0:20</small>
+        </button>
+        <button type="button" class="ms-track-card" data-track-idx="1" aria-pressed="false">
+          <span class="ms-track-num">02</span>
+          <strong>Pulse Modular</strong>
+          <small>108 BPM · Am Arpeggio &amp; Sub · 0:18</small>
+        </button>
+        <button type="button" class="ms-track-card" data-track-idx="2" aria-pressed="false">
+          <span class="ms-track-num">03</span>
+          <strong>Glass Lydian</strong>
+          <small>84 BPM · F Lydian Chimes · 0:18</small>
+        </button>
+      </div>
+    </section>
+
+    <section id="brief" class="ms-section" aria-labelledby="ms-brief-h2">
+      <div class="ms-brief-grid">
+        <div>
+          <p class="ms-eyebrow">03 / ADAPT THIS MODEL</p>
+          <h2 id="ms-brief-h2">Commission a Deterministic Audio Site</h2>
+          <p class="ms-lead">Replace these AI-generated Art placeholder cues with your own mastered tracks, licensing rights, and verified discography. Inquiries route directly to <a href="mailto:contact@originzero.art" class="ms-link">contact@originzero.art</a>.</p>
+        </div>
+        <form id="ms-form" class="ms-form" method="post" action="/api/contact" novalidate>
+          <label>Name<input name="name" type="text" required placeholder="Your name"></label>
+          <label>Email<input name="email" type="email" required placeholder="you@example.com"></label>
+          <input class="ms-hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label>Project Brief<textarea name="message" rows="4" required placeholder="Audio catalog, licensing notes, pages needed, and launch target..."></textarea></label>
+          <button type="submit" class="ms-btn-brass">Send Audio Brief</button>
+          <p id="ms-form-msg" class="ms-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ms-foot">
+    <div class="ms-foot-in">
+      <a href="https://originzero.art/" class="ms-back">&larr; Return to originZero.Art</a>
+      <span>Art concept model only: 100% AI-generated placeholder copy and procedural audio; adaptable to verified client data. No liability assumed for displayed sample info.</span>
+    </div>
+  </footer>
+  <noscript><p class="ms-noscript">Enable JavaScript for waveform visualization and tone controls. Direct contact: contact@originzero.art.</p></noscript>
+  <script src="app.js" defer></script>
+</body>
+</html>

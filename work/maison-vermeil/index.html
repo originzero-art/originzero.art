@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maison Vermeil · Grand Parisian Broadsheet, Paris</title>
+  <meta name="description" content="Centered Parisian fine dining broadsheet featuring engraved crest masthead, panoramic dining photography, two-column Roman-numeral tasting menu with exclusive pairings, and private salon inquiry.">
+  <link rel="canonical" href="https://originzero.art/work/maison-vermeil/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="vermeil-masthead" id="top">
+    <div class="vermeil-folio-strip">
+      <a href="https://originzero.art/" class="vermeil-folio-return">Return to originZero.Art</a>
+      <span class="vermeil-edition">NO. 02 · RUE SAINT-HONORÉ · PARIS</span>
+      <a href="#correspondence" class="vermeil-folio-jump">Private Salon</a>
+    </div>
+
+    <div class="vermeil-crest-block">
+      <svg class="vermeil-emblem" viewBox="0 0 96 56" width="84" height="49" aria-hidden="true">
+        <path d="M8 46h80" stroke="#8a6133" stroke-width="1"></path>
+        <path d="M18 10h60" stroke="#8a6133" stroke-width="1"></path>
+        <path d="M48 6l12 22-12 22-12-22z" fill="none" stroke="#1b1714" stroke-width="1.4"></path>
+        <circle cx="48" cy="28" r="4" fill="#8a6133"></circle>
+        <path d="M24 28h10M62 28h10" stroke="#8a6133" stroke-width="1"></path>
+      </svg>
+      <p class="vermeil-super">MAISON DE TABLE</p>
+      <h1 class="vermeil-name">Maison Vermeil</h1>
+      <p class="vermeil-subtitle">Seasonal Gastronomy, Coastal Harvests &amp; Cellar Vintages</p>
+      <nav class="vermeil-chapters" aria-label="Broadsheet sections">
+        <a href="#chronicle">The Chronicle</a>
+        <a href="#tasting">Tasting Menu</a>
+        <a href="#house-info">Service</a>
+        <a href="#correspondence">Reservations</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <noscript>
+      <p class="vermeil-noscript">JavaScript is disabled. The vellum gatefold menu animation and reservation form require scripts; write to <a href="mailto:contact@originzero.art" class="vermeil-inline-link">contact@originzero.art</a> for private salon inquiries.</p>
+    </noscript>
+    <section class="vermeil-plate-section" aria-label="Dining room plate">
+      <figure class="vermeil-plate-frame">
+        <img
+          src="assets/hero.jpg"
+          alt="Candlelit Parisian dining table dressed in raw linen and stoneware ceramics"
+          class="vermeil-panoramic"
+          width="1200"
+          height="675"
+        >
+        <figcaption class="vermeil-caption-bar">
+          <span>PLATE I · THE TWELVE-TABLE SALON</span>
+          <span>SERVICE 19:00 TO 22:30 · WEDNESDAY THROUGH SUNDAY</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="chronicle" class="vermeil-chronicle">
+      <div class="vermeil-measure">
+        <p class="vermeil-chapter-label">I · THE HOUSE</p>
+        <div class="vermeil-lead-columns">
+          <p class="vermeil-dropcap">Every evening ledger is written at daybreak alongside three market gardens in Normandy and one day-boat working the harbor of Saint-Jean-de-Luz. Courses travel calmly to the table on stoneware thrown south of the Seine.</p>
+          <p>Wood fire, coastal salinity, and quiet fermentation govern the winter table. Both the omnivore progression and the botanical progression draw from the identical cellar reserve and ripening calendar.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tasting" class="vermeil-menu-section">
+      <div class="vermeil-measure">
+        <header class="vermeil-section-banner">
+          <p class="vermeil-chapter-label">II · AUTUMN &amp; WINTER COLLECTION</p>
+          <h2 class="vermeil-heading">Six Movements in Two Columns</h2>
+          <p class="vermeil-hint">Unfold the engraved vellum cover to inspect each course and its cellar wine pairing.</p>
+          <div class="vermeil-gate-controls">
+            <button type="button" id="vermeil-gate-btn" class="vermeil-seal-btn" aria-expanded="false" aria-controls="vermeil-gatefold-interior">Open Evening Menu</button>
+            <p id="vermeil-gate-status" class="vermeil-gate-status" aria-live="polite">Vellum gatefold closed. Open cover to reveal the six movements.</p>
+          </div>
+        </header>
+
+        <div class="vermeil-gate-stage" id="vermeil-gate-stage" data-open="false">
+          <div class="vermeil-gate-shell">
+            <div class="vermeil-gate-interior" id="vermeil-gatefold-interior">
+              <div class="vermeil-two-col-menu" id="vermeil-courses">
+                <details class="vermeil-course" name="mv-course" open>
+                  <summary class="vermeil-course-head">
+                    <span class="vermeil-roman">I</span>
+                    <span class="vermeil-dish">
+                      <strong>Warm Oyster &amp; Green Fig</strong>
+                      <em>Shellfish consommé, lemon verbena oil, toasted buckwheat</em>
+                    </span>
+                  </summary>
+                  <div class="vermeil-pairing-note">
+                    <p><strong>Cellar Match:</strong> Champagne Blanc de Blancs 2018, chalky spine and saline lift.</p>
+                    <p><strong>Botanical:</strong> Cold-steeped fig leaf infusion with crisp quince verjuice.</p>
+                  </div>
+                </details>
+
+                <details class="vermeil-course" name="mv-course">
+                  <summary class="vermeil-course-head">
+                    <span class="vermeil-roman">II</span>
+                    <span class="vermeil-dish">
+                      <strong>Charred Leek Heart</strong>
+                      <em>Smoked hazelnut emulsion, aged Comte, black truffle vinegar</em>
+                    </span>
+                  </summary>
+                  <div class="vermeil-pairing-note">
+                    <p><strong>Cellar Match:</strong> Savennieres Chenin Blanc 2021, beeswax, baked pear, mineral finish.</p>
+                    <p><strong>Botanical:</strong> Smoked barley broth brightened with green apple rind.</p>
+                  </div>
+                </details>
+
+                <details class="vermeil-course" name="mv-course">
+                  <summary class="vermeil-course-head">
+                    <span class="vermeil-roman">III</span>
+                    <span class="vermeil-dish">
+                      <strong>Line-Caught Turbot</strong>
+                      <em>Saffron fumet, braised fennel bulb, preserved Meyer lemon</em>
+                    </span>
+                  </summary>
+                  <div class="vermeil-pairing-note">
+                    <p><strong>Cellar Match:</strong> Meursault Premier Cru 2020, toasted almond and measured acidity.</p>
+                    <p><strong>Botanical:</strong> Fennel seed tisane chilled over mineral ice with citrus peel.</p>
+                  </div>
+                </details>
+
+                <details class="vermeil-course" name="mv-course">
+                  <summary class="vermeil-course-head">
+                    <span class="vermeil-roman">IV</span>
+                    <span class="vermeil-dish">
+                      <strong>Roast Challans Duck</strong>
+                      <em>Quince jus, juniper ash, caramelized salsify</em>
+                    </span>
+                  </summary>
+                  <div class="vermeil-pairing-note">
+                    <p><strong>Cellar Match:</strong> Gevrey-Chambertin 2019, dark cherry, cedar smoke, fine tannin.</p>
+                    <p><strong>Botanical:</strong> Fermented Williams pear kvass steeped with roasted chicory.</p>
+                  </div>
+                </details>
+
+                <details class="vermeil-course" name="mv-course">
+                  <summary class="vermeil-course-head">
+                    <span class="vermeil-roman">V</span>
+                    <span class="vermeil-dish">
+                      <strong>Aged Beaufort &amp; Quince</strong>
+                      <em>Walnut levain crisp, wild thyme honey from Provence</em>
+                    </span>
+                  </summary>
+                  <div class="vermeil-pairing-note">
+                    <p><strong>Cellar Match:</strong> Chateau-Chalon Vin Jaune 2016, dry walnut and curry blossom.</p>
+                    <p><strong>Botanical:</strong> Roasted buckwheat tea with crushed green cardamom.</p>
+                  </div>
+                </details>
+
+                <details class="vermeil-course" name="mv-course">
+                  <summary class="vermeil-course-head">
+                    <span class="vermeil-roman">VI</span>
+                    <span class="vermeil-dish">
+                      <strong>Poached Pear &amp; Raw Chestnut</strong>
+                      <em>Browned milk glace, cognac caramel, crisp meringue</em>
+                    </span>
+                  </summary>
+                  <div class="vermeil-pairing-note">
+                    <p><strong>Cellar Match:</strong> Chateau d'Yquem Sauternes 2014, saffron, apricot, velvet length.</p>
+                    <p><strong>Botanical:</strong> Warm chestnut husk distillate with orange blossom mist.</p>
+                  </div>
+                </details>
+              </div>
+
+              <p class="vermeil-tariff-rule">Six-Course Tasting Menu · $210 per guest · Four-Pour Cellar Pairing · $125 per guest</p>
+              <p id="vermeil-course-readout" class="vermeil-course-readout" aria-live="polite">Inspecting Course I pairing ledger.</p>
+            </div>
+
+            <div class="vermeil-wing vermeil-wing-left" id="vermeil-wing-left" aria-hidden="true">
+              <div class="vermeil-wing-face vermeil-wing-front">
+                <div class="vermeil-wing-frame vermeil-wing-frame-left">
+                  <span class="vermeil-wing-mark">NO. 02</span>
+                  <svg class="vermeil-wing-ornament" viewBox="0 0 60 60" width="52" height="52" aria-hidden="true">
+                    <circle cx="30" cy="30" r="24" fill="none" stroke="#8a6133" stroke-width="1"></circle>
+                    <path d="M30 12 L42 30 L30 48 L18 30 Z" fill="none" stroke="#1b1714" stroke-width="1.2"></path>
+                  </svg>
+                  <strong class="vermeil-wing-title">Maison</strong>
+                  <span class="vermeil-wing-sub">RUE SAINT-HONORÉ</span>
+                </div>
+              </div>
+              <div class="vermeil-wing-face vermeil-wing-back">
+                <div class="vermeil-wing-lining">
+                  <span>CELLAR</span>
+                  <p>Four-pour reserve or zero-proof botanical infusion served alongside each movement.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="vermeil-wing vermeil-wing-right" id="vermeil-wing-right" aria-hidden="true">
+              <div class="vermeil-wing-face vermeil-wing-front">
+                <div class="vermeil-wing-frame vermeil-wing-frame-right">
+                  <span class="vermeil-wing-mark">MENU DU SOIR</span>
+                  <svg class="vermeil-wing-ornament" viewBox="0 0 60 60" width="52" height="52" aria-hidden="true">
+                    <circle cx="30" cy="30" r="24" fill="none" stroke="#8a6133" stroke-width="1"></circle>
+                    <circle cx="30" cy="30" r="6" fill="#7c2429"></circle>
+                  </svg>
+                  <strong class="vermeil-wing-title">Vermeil</strong>
+                  <span class="vermeil-wing-sub">AUTUMN &amp; WINTER</span>
+                </div>
+              </div>
+              <div class="vermeil-wing-face vermeil-wing-back">
+                <div class="vermeil-wing-lining">
+                  <span>PROVENANCE</span>
+                  <p>Normandy market gardens and coastal day-boats selected each morning before service.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="house-info" class="vermeil-house-strip">
+      <div class="vermeil-measure vermeil-three-ledger">
+        <div>
+          <p class="vermeil-chapter-label">ADDRESS</p>
+          <h3>14 Rue de l'Atelier</h3>
+          <p>1er Arrondissement, Paris</p>
+        </div>
+        <div>
+          <p class="vermeil-chapter-label">HOURS</p>
+          <h3>Wed - Sun · 19:00-22:30</h3>
+          <p>Private salon accommodates up to 8 guests</p>
+        </div>
+        <div>
+          <p class="vermeil-chapter-label">CONCIERGE</p>
+          <h3><a href="mailto:contact@originzero.art" class="vermeil-inline-link">contact@originzero.art</a></h3>
+          <p>Dietary notes received 48 hours prior</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="correspondence" class="vermeil-salon-section">
+      <div class="vermeil-measure">
+        <div class="vermeil-card-enclosure">
+          <header class="vermeil-section-banner">
+            <p class="vermeil-chapter-label">III · CORRESPONDENCE &amp; PRIVATE SALON</p>
+            <h2 class="vermeil-heading">Reserve a Table or the Salon</h2>
+            <p class="vermeil-hint">Every seating request is read personally by the dining room director.</p>
+          </header>
+
+          <form id="vermeil-inquiry-form" class="vermeil-letter-form" method="post" action="/api/contact" novalidate>
+            <div class="vermeil-offscreen" aria-hidden="true">
+              <label for="mv-website">Leave blank</label>
+              <input id="mv-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="vermeil-form-grid">
+              <label class="vermeil-field" for="mv-name">
+                <span>Guest Name</span>
+                <input id="mv-name" name="name" type="text" required minlength="2" maxlength="120" placeholder="Camille Laurent" autocomplete="name">
+              </label>
+
+              <label class="vermeil-field" for="mv-email">
+                <span>Electronic Mail</span>
+                <input id="mv-email" name="email" type="email" required maxlength="254" placeholder="camille@example.com" autocomplete="email">
+              </label>
+            </div>
+
+            <div class="vermeil-form-grid">
+              <label class="vermeil-field" for="mv-seating">
+                <span>Table Arrangement</span>
+                <select id="mv-seating" name="seating">
+                  <option value="Main Dining Room (2 Guests)">Main Dining Room (2 Guests)</option>
+                  <option value="Main Dining Room (4 Guests)">Main Dining Room (4 Guests)</option>
+                  <option value="Private Salon (6-8 Guests)">Private Salon (6-8 Guests)</option>
+                  <option value="Cellar Table Tasting">Cellar Table Tasting</option>
+                </select>
+              </label>
+
+              <label class="vermeil-field" for="mv-date">
+                <span>Desired Evening</span>
+                <input id="mv-date" name="date" type="date">
+              </label>
+            </div>
+
+            <label class="vermeil-field" for="mv-message">
+              <span>Dietary Notes &amp; Occasion</span>
+              <textarea id="mv-message" name="message" rows="4" required minlength="8" maxlength="4000" placeholder="Preferred arrival hour, cellar requests, or allergies for the kitchen ledger."></textarea>
+            </label>
+
+            <div class="vermeil-submit-bar">
+              <button type="submit" id="mv-submit-btn" class="vermeil-seal-btn">Dispatch Reservation Note</button>
+              <a href="mailto:contact@originzero.art" class="vermeil-inline-link">Write to contact@originzero.art</a>
+            </div>
+            <p id="vermeil-form-status" class="vermeil-status-line" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="vermeil-footer">
+    <div class="vermeil-measure vermeil-footer-flex">
+      <span>Maison Vermeil · Interactive Portfolio Concept by <a href="https://originzero.art/" class="vermeil-inline-link">originZero.Art</a></span>
+      <span>Centered Broadsheet · Exclusive Pairings</span>
+    </div>
+    <span>Art concept model (100% AI-generated dining copy); built to hold verified client menus. Zero liability assumed.</span>
+</footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

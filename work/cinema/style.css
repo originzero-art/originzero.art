@@ -1,0 +1,124 @@
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("/fonts/cormorant-garamond.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --cm-bg: #070607;
+  --cm-stage: #110f11;
+  --cm-line: #2b2527;
+  --cm-ink: #ece6d9;
+  --cm-dim: #aba194;
+  --cm-gold: #dfb678;
+  --cm-serif: "Cormorant Garamond", Georgia, serif;
+  --cm-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scrollbar-color: rgba(223, 182, 120, 0.24) #070607; scrollbar-width: thin; }
+
+.cm-body { margin: 0; background: var(--cm-bg); color: var(--cm-ink); font-family: var(--cm-mono); font-size: 13.5px; line-height: 1.62; overflow-x: clip; }
+
+.cm-header { position: sticky; top: 0; z-index: 30; height: 58px; background: rgba(7, 6, 7, 0.94); border-bottom: 1px solid var(--cm-line); }
+.cm-header-in { max-width: 1180px; height: 100%; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.cm-return { color: var(--cm-gold); text-decoration: none; font-size: 12px; white-space: nowrap; }
+.cm-mark { font-size: 11px; letter-spacing: 0.16em; color: var(--cm-dim); white-space: nowrap; }
+.cm-top-link { color: var(--cm-ink); text-decoration: none; font-size: 12px; border-bottom: 1px solid var(--cm-gold); white-space: nowrap; }
+
+.cm-main { max-width: 1180px; margin: 0 auto; padding: 20px 20px 48px; }
+.cm-art-banner { padding: 12px 16px; border: 1px solid rgba(223, 182, 120, 0.36); background: rgba(223, 182, 120, 0.06); font-size: 12px; text-align: center; margin-bottom: 26px; }
+.cm-art-banner strong { color: var(--cm-gold); }
+
+.cm-title-band { text-align: center; max-width: 780px; margin: 0 auto 24px; }
+.cm-super { margin: 0 0 8px; font-size: 11px; letter-spacing: 0.18em; color: var(--cm-gold); }
+.cm-title-band h1 { margin: 0 0 10px; font-family: var(--cm-serif); font-weight: 500; font-size: clamp(2.3rem, 5vw, 3.85rem); line-height: 1.04; }
+.cm-lead { margin: 0; color: var(--cm-dim); }
+
+.cm-screen-frame {
+  position: relative;
+  margin: 0 auto;
+  width: 100%;
+  background: #000000;
+  border: 1px solid var(--cm-line);
+  overflow: hidden;
+  transition: max-width 280ms ease;
+}
+.cm-screen-frame[data-gate="2.39"] { max-width: 100%; aspect-ratio: 2.39 / 1; }
+.cm-screen-frame[data-gate="1.85"] { max-width: 960px; aspect-ratio: 1.85 / 1; }
+.cm-screen-frame[data-gate="1.33"] { max-width: 720px; aspect-ratio: 4 / 3; }
+
+.cm-film { width: 100%; height: 100%; object-fit: cover; display: block; transition: filter 240ms ease; }
+.cm-screen-frame[data-lut="neutral"] .cm-film { filter: none; }
+.cm-screen-frame[data-lut="dawn"] .cm-film { filter: sepia(0.28) saturate(1.18) brightness(1.04); }
+.cm-screen-frame[data-lut="teal"] .cm-film { filter: hue-rotate(-14deg) saturate(1.12) contrast(1.08); }
+.cm-screen-frame[data-lut="mono"] .cm-film { filter: grayscale(1) contrast(1.22); }
+
+.cm-deck {
+  margin-top: 14px;
+  padding: 12px 14px;
+  background: var(--cm-stage);
+  border: 1px solid var(--cm-line);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.cm-deck-left, .cm-lut-row, .cm-gate-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.cm-btn-gold, .cm-btn-line, .cm-lut, .cm-gate {
+  min-height: 36px;
+  padding: 0 12px;
+  font-family: var(--cm-mono);
+  font-size: 11.5px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.cm-btn-gold { background: var(--cm-gold); color: #0c0907; border: 1px solid var(--cm-gold); font-weight: 700; }
+.cm-btn-line, .cm-lut, .cm-gate { background: transparent; color: var(--cm-ink); border: 1px solid var(--cm-line); }
+.cm-lut.is-on, .cm-gate.is-on { border-color: var(--cm-gold); color: var(--cm-gold); }
+.cm-clock { font-size: 11.5px; color: var(--cm-dim); padding-left: 6px; font-variant-numeric: tabular-nums; }
+.cm-caption { margin: 10px 0 0; font-size: 12px; color: var(--cm-dim); text-align: center; }
+
+.cm-acts { padding: 44px 0; border-top: 1px solid var(--cm-line); margin-top: 28px; }
+.cm-acts h2 { margin: 0 0 18px; font-family: var(--cm-serif); font-size: 2rem; font-weight: 500; text-align: center; }
+.cm-shot-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.cm-shot {
+  padding: 0;
+  border: 1px solid var(--cm-line);
+  background: var(--cm-stage);
+  color: var(--cm-ink);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+.cm-shot.is-now, .cm-shot:hover { border-color: var(--cm-gold); }
+.cm-shot img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+.cm-shot-meta { padding: 14px; }
+.cm-shot-meta span { font-size: 10px; letter-spacing: 0.12em; color: var(--cm-gold); }
+.cm-shot-meta h3 { margin: 4px 0 6px; font-family: var(--cm-serif); font-size: 1.55rem; font-weight: 500; }
+.cm-shot-meta p { margin: 0; font-size: 12px; color: var(--cm-dim); }
+
+.cm-commission { padding: 38px 0 0; border-top: 1px solid var(--cm-line); display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 26px; align-items: start; }
+.cm-comm-copy h2 { margin: 0 0 10px; font-family: var(--cm-serif); font-size: 2.1rem; font-weight: 500; }
+.cm-comm-copy p { margin: 0; color: var(--cm-dim); }
+.cm-mail { color: var(--cm-gold); }
+.cm-form { display: flex; flex-direction: column; gap: 12px; padding: 20px; background: var(--cm-stage); border: 1px solid var(--cm-line); }
+.cm-form label { display: flex; flex-direction: column; gap: 5px; font-size: 11px; color: var(--cm-dim); }
+.cm-form input, .cm-form textarea { background: #070607; color: var(--cm-ink); border: 1px solid var(--cm-line); padding: 10px; font-family: var(--cm-mono); font-size: 13px; }
+.cm-hp { position: absolute; left: -9999px; }
+
+.cm-foot { border-top: 1px solid var(--cm-line); padding: 22px 20px 34px; }
+.cm-foot-in { max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 11.5px; color: var(--cm-dim); }
+.cm-noscript { padding: 12px; text-align: center; background: var(--cm-stage); }
+
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--cm-gold); outline-offset: 2px; }
+
+@media (max-width: 820px) {
+  .cm-mark { display: none; }
+  .cm-shot-grid, .cm-commission { grid-template-columns: minmax(0, 1fr); }
+}

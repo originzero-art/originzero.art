@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diagrams · Verified Visuals | originZero.Art</title>
+  <meta name="description" content="Drafting millimeter vellum studio for declarative D2 and deterministic ELK architecture diagrams, responsive CSS-variable SVG theming, WCAG accessible metadata, sanitization, and CI AST structural invariant testing.">
+  <link rel="canonical" href="https://originzero.art/work/diagrams/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body class="dg-vellum">
+  <a class="dg-skip" href="#dg-studio">Skip to invariant verifier</a>
+
+  <header class="dg-top">
+    <div class="dg-top-in">
+      <a class="dg-origin" href="https://originzero.art/">
+        <span class="dg-crosshair" aria-hidden="true">+</span>
+        <span>originZero.Art</span>
+      </a>
+      <span class="dg-spec-tag">DIAGRAMS · D2 + ELK · CSP-PURE SVG</span>
+      <nav class="dg-nav" aria-label="Sections">
+        <a href="#dg-studio">Verifier Studio</a>
+        <a href="#dg-standards">Standards</a>
+        <a href="#dg-inquire">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <noscript>
+      <p class="dg-wrap">Interactive diagram invariant verifier requires JavaScript. For direct inquiries, email <a href="mailto:contact@originzero.art">contact@originzero.art</a>.</p>
+    </noscript>
+    <section class="dg-intro">
+      <div class="dg-wrap dg-intro-grid">
+        <div>
+          <p class="dg-label">DECLARATIVE VISUAL ENGINEERING · 2026-2027</p>
+          <h1 class="dg-title">Diagrams That Fail CI When Architecture Drifts</h1>
+          <p class="dg-lead">
+            Hand-dragged boxes rot in a sprint. Treat diagrams as typed source artifacts laid out deterministically by ELK, styled strictly with CSS variables, sanitized for zero-script CSP, shipped with WCAG text equivalents, and gated by structural edge invariants.
+          </p>
+        </div>
+        <div class="dg-callout-box">
+          <h2>Pipeline Guarantees</h2>
+          <ul>
+            <li>Deterministic <code>layout-engine: elk</code> diffs</li>
+            <li>Zero inline <code>style</code>, zero <code>foreignObject</code></li>
+            <li>Paired <code>&lt;title&gt;</code>, <code>&lt;desc&gt;</code>, and HTML table</li>
+            <li>AST policy checks block illegal trust jumps</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="dg-wrap">
+        <figure class="dg-cover-plate">
+          <div class="dg-cover-frame">
+            <img
+              class="dg-hero-img"
+              src="assets/hero.jpg"
+              alt="Overhead sunlit millimeter drafting vellum sheet with a solid brass compass and three translucent cyan acrylic geometric solids casting soft shadows"
+              width="1200"
+              height="675"
+              decoding="async"
+              fetchpriority="high"
+            >
+          </div>
+          <figcaption class="dg-cover-caption">
+            <span class="dg-cap-id">SHEET A0 // INSTRUMENTED DRAFTING VELLUM</span>
+            <span class="dg-cap-note">Brass precision &amp; cyan solids echo deterministic ELK layout and CSP-pure vector geometry.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="dg-studio" class="dg-studio-band" aria-labelledby="dg-studio-h">
+      <div class="dg-wrap">
+        <div class="dg-studio-head">
+          <div>
+            <p class="dg-label">LIVE SPLIT-PANE RULE EDITOR</p>
+            <h2 id="dg-studio-h">Declarative Graph &amp; 5-Rule Structural Invariant Verifier</h2>
+          </div>
+          <div class="dg-overall-pill" id="dg-overall-pill" aria-live="polite">
+            <span id="dg-overall-txt">5 / 5 INVARIANTS PASS</span>
+          </div>
+        </div>
+
+        <div class="dg-split">
+          <div class="dg-editor-pane">
+            <div class="dg-pane-title">1 · Toggle Trust-Zone Edges</div>
+            <div class="dg-edge-list" id="dg-edge-controls"></div>
+
+            <div class="dg-pane-title dg-mt">2 · WCAG Accessible Metadata</div>
+            <div class="dg-meta-inputs">
+              <label>
+                <span>SVG &lt;title&gt;</span>
+                <input id="dg-in-title" type="text" value="Reference Zero-Trust Request Topology" maxlength="90">
+              </label>
+              <label>
+                <span>SVG &lt;desc&gt;</span>
+                <textarea id="dg-in-desc" rows="2" maxlength="220">Deterministic layered graph separating public traffic, gateway, app service, policy broker, secret vault, and primary database.</textarea>
+              </label>
+            </div>
+
+            <div class="dg-pane-title dg-mt">3 · Live AST Invariant Checks</div>
+            <ul class="dg-rules" id="dg-rules-list" aria-live="polite"></ul>
+          </div>
+
+          <div class="dg-preview-pane">
+            <div class="dg-preview-head">
+              <span>CSP-PURE SVG PREVIEW · ELK LAYERED</span>
+              <div class="dg-preview-actions">
+                <div class="dg-sheet-toggle" role="group" aria-label="Preview sheet projection">
+                  <button type="button" id="dg-btn-flat" class="dg-mode-btn dg-mode-on" aria-pressed="true">Flat Vellum</button>
+                  <button type="button" id="dg-btn-iso" class="dg-mode-btn" aria-pressed="false">3D Sheet</button>
+                </div>
+                <span class="dg-chip">viewBox="0 0 720 390"</span>
+              </div>
+            </div>
+
+            <div id="dg-canvas-stage" class="dg-canvas-stage">
+              <div class="dg-canvas" tabindex="0">
+                <svg id="dg-graph-svg" class="dg-svg" viewBox="0 0 720 390" role="img" aria-labelledby="dg-svg-t dg-svg-d">
+                  <title id="dg-svg-t">Reference Zero-Trust Request Topology</title>
+                  <desc id="dg-svg-d">Deterministic layered graph separating public traffic, gateway, app service, policy broker, secret vault, and primary database.</desc>
+                </svg>
+              </div>
+            </div>
+
+            <div class="dg-code-wrap">
+              <div class="dg-code-head">Declarative D2 / ELK Snapshot &amp; A11y Preview</div>
+              <pre id="dg-d2-code" class="dg-pre"></pre>
+            </div>
+
+            <details class="dg-a11y-table-wrap">
+              <summary>Semantic HTML table equivalent (screen-reader parity)</summary>
+              <table class="dg-eq-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Edge</th>
+                    <th scope="col">Classification</th>
+                    <th scope="col">State</th>
+                  </tr>
+                </thead>
+                <tbody id="dg-eq-tbody"></tbody>
+              </table>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="dg-standards" class="dg-wrap dg-section" aria-labelledby="dg-std-h">
+      <p class="dg-label">VERIFIED 2026-2027 PRACTICES</p>
+      <h2 id="dg-std-h" class="dg-h2">Four Pillars of Production Diagram Systems</h2>
+
+      <div class="dg-pillars">
+        <article class="dg-pillar">
+          <span class="dg-pnum">A</span>
+          <h3>D2 + Deterministic ELK</h3>
+          <p>Configure <code>layout-engine: elk</code> with explicit <code>elk.nodeNodeBetweenLayers</code> and container sub-graphs. Identical source text yields identical coordinates across machines, keeping Git diffs readable.</p>
+        </article>
+
+        <article class="dg-pillar">
+          <span class="dg-pnum">B</span>
+          <h3>Responsive viewBox &amp; CSS Tokens</h3>
+          <p>Omit hardcoded pixel dimensions in favor of <code>viewBox="0 0 W H"</code> plus CSS <code>width: 100%; height: auto</code>. Bind fills and strokes to CSS classes using custom properties so dark/light themes swap without regenerating assets.</p>
+        </article>
+
+        <article class="dg-pillar">
+          <span class="dg-pnum">C</span>
+          <h3>WCAG Accessible SVG Delivery</h3>
+          <p>Add <code>role="img"</code>, <code>aria-labelledby</code> referencing unique <code>&lt;title&gt;</code> and <code>&lt;desc&gt;</code> nodes, <code>tabindex="0"</code> with visible focus outline, and a collapsible HTML table expressing every edge in text.</p>
+        </article>
+
+        <article class="dg-pillar">
+          <span class="dg-pnum">D</span>
+          <h3>Sanitization &amp; CI Edge Policy</h3>
+          <p>Strip <code>&lt;script&gt;</code>, <code>&lt;foreignObject&gt;</code>, <code>on*</code> attributes, and inline <code>style</code> using DOMPurify SVG profiles. Run AST assertions in CI to fail PRs whenever a forbidden shortcut edge appears.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="dg-inquire" class="dg-contact-band" aria-labelledby="dg-inquire-h">
+      <div class="dg-wrap dg-contact-grid">
+        <div>
+          <p class="dg-label">STUDIO COMMISSION</p>
+          <h2 id="dg-inquire-h" class="dg-h2">Technical Diagramming &amp; Documentation System Inquiry</h2>
+          <p class="dg-lead">Build automated D2/ELK diagram pipelines, CSP-pure inline SVG libraries, and CI architectural invariant checks for your engineering org.</p>
+          <p class="dg-fallback">Direct mail: <a href="mailto:contact@originzero.art">contact@originzero.art</a></p>
+        </div>
+
+        <form id="dg-contact-form" class="dg-form" method="post" action="/api/contact" novalidate>
+          <div class="dg-hp" aria-hidden="true">
+            <label for="dg-website">Leave empty</label>
+            <input id="dg-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <label class="dg-field">
+            <span>Name</span>
+            <input name="name" type="text" required minlength="2" maxlength="120" autocomplete="name" placeholder="Samira Patel">
+          </label>
+
+          <label class="dg-field">
+            <span>Email</span>
+            <input name="email" type="email" required maxlength="180" autocomplete="email" placeholder="samira@example.org">
+          </label>
+
+          <label class="dg-field">
+            <span>Diagramming &amp; docs scope</span>
+            <textarea name="message" rows="4" required minlength="12" maxlength="3000" placeholder="Number of architecture views, CI tooling, accessibility targets, or CSP requirements..."></textarea>
+          </label>
+
+          <button type="submit" class="dg-btn">Request Diagram Spec</button>
+          <p id="dg-form-status" class="dg-status" aria-live="polite" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="dg-footer">
+    <div class="dg-top-in">
+      <span>originZero.Art · Diagrams · Verified Visuals</span>
+      <a href="https://originzero.art/">Return to originZero.Art</a>
+    </div>
+    <span>Art concept studio (100% AI-generated graphs); adapt to verified architecture repos. No liability assumed.</span>
+</footer>
+</body>
+</html>

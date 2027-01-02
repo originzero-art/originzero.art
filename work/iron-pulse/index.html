@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iron Pulse Athletic · Strength &amp; Conditioning Club</title>
+  <meta name="description" content="Dark obsidian athletic club concept with full-bleed hero photography, interactive class schedule filtering, membership estimator, modal trial booking, and direct coaching inquiry.">
+  <link rel="canonical" href="https://originzero.art/work/iron-pulse/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="pulse-topbar">
+    <div class="pulse-topbar-inner">
+      <div class="pulse-left-cluster">
+        <a href="https://originzero.art/" class="pulse-origin-link" aria-label="Return to originZero.Art portfolio">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+            <path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span>originZero.Art</span>
+        </a>
+        <a href="#top" class="pulse-wordmark" aria-label="Iron Pulse Athletic home">
+          <svg viewBox="0 0 28 28" width="24" height="24" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="25" height="25" rx="5" fill="none" stroke="currentColor" stroke-width="2"></rect>
+            <path d="M6 19l4.5-9 3.5 6.5 3-4.5 5 7" fill="none" stroke="#c8ff2e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span>IRON PULSE</span>
+        </a>
+      </div>
+      <nav class="pulse-menu" aria-label="Club sections">
+        <a href="#narrative">Story</a>
+        <a href="#timetable">Schedule</a>
+        <a href="#membership">Membership</a>
+        <a href="#disciplines">Tracks</a>
+        <a href="#coaching">Coaching</a>
+      </nav>
+      <button type="button" id="js-open-trial" class="pulse-cta pulse-cta-volt">Book 3-Day Trial</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="pulse-stage" aria-label="Hero">
+      <img
+        src="assets/hero.jpg"
+        alt="Matte black kettlebells and steel competition squat racks inside an architectural training floor"
+        class="pulse-stage-photo"
+        width="1200"
+        height="675"
+      >
+      <div class="pulse-stage-veil" aria-hidden="true"></div>
+      <div class="pulse-shell pulse-stage-copy">
+        <p class="pulse-tag">ATHLETIC PERFORMANCE FACILITY</p>
+        <h1 class="pulse-headline">Built for Measurable Output.</h1>
+        <p class="pulse-intro">Barbell waves, lactate-guided conditioning, and contrast thermal recovery inside a 1,400 m² acoustic training floor capped at 240 active members.</p>
+        <div class="pulse-stage-buttons">
+          <a href="#timetable" class="pulse-cta pulse-cta-volt">Browse Weekly Blocks</a>
+          <a href="#coaching" class="pulse-cta pulse-cta-wire">Message Coaching Staff</a>
+        </div>
+        <dl class="pulse-specs" aria-label="Facility specifications">
+          <div><dt>Competition Racks</dt><dd>14</dd></div>
+          <div><dt>Active Roster Cap</dt><dd>240</dd></div>
+          <div><dt>Plunge / Cedar Sauna</dt><dd>4C / 92C</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="pulse-ticker">
+      <div class="pulse-ticker-viewport" aria-hidden="true">
+        <div id="js-ticker-lane" class="pulse-ticker-lane">
+          <span>BARBELL LAB · METCON 45 · OLYMPIC TECHNICAL · ZONE 2 ERG · CONTRAST RECOVERY · JOINT ARMOR · </span>
+          <span>BARBELL LAB · METCON 45 · OLYMPIC TECHNICAL · ZONE 2 ERG · CONTRAST RECOVERY · JOINT ARMOR · </span>
+        </div>
+      </div>
+      <button type="button" id="js-ticker-toggle" class="pulse-ticker-btn" aria-pressed="false" aria-controls="js-ticker-lane">Pause</button>
+    </div>
+
+    <noscript>
+      <p class="pulse-noscript">JavaScript is disabled. Schedule filtering, membership estimation, and the trial dialog require scripts; email <a href="mailto:contact@originzero.art" class="pulse-mail-link">contact@originzero.art</a> directly.</p>
+    </noscript>
+
+    <section id="narrative" class="pulse-band pulse-narrative-band" aria-labelledby="pulse-narrative-title">
+      <div class="pulse-shell">
+        <div class="pulse-band-head">
+          <div>
+            <p class="pulse-tag">THREE-ACT TRAINING MODEL</p>
+            <h2 id="pulse-narrative-title" class="pulse-subhead">01. Output to 02. Precision to 03. Recovery</h2>
+          </div>
+          <p class="pulse-readout">Scroll-linked depth cadence engineered for measured progression.</p>
+        </div>
+
+        <div class="pulse-act-strip">
+          <article class="pulse-act-card pulse-act-left">
+            <span class="pulse-act-num">ACT 01 · OUTPUT</span>
+            <h3>Force Foundation</h3>
+            <p>Progressive tempo squats, calibrated competition racks, and force-plate asymmetry scans anchor every twelve-week strength block.</p>
+            <span class="pulse-act-stat">14 RACKS · PEAK POWER</span>
+          </article>
+
+          <article class="pulse-act-card pulse-act-center">
+            <span class="pulse-act-num">ACT 02 · PRECISION</span>
+            <h3>Velocity &amp; Threshold</h3>
+            <p>Linear bar-speed encoders and polarized Zone 2 lactate ceilings turn effort into repeatable aerobic and mechanical output.</p>
+            <span class="pulse-act-stat">ZONE 2 / VBT TRACKED</span>
+          </article>
+
+          <article class="pulse-act-card pulse-act-right">
+            <span class="pulse-act-num">ACT 03 · RECOVERY</span>
+            <h3>Contrast Restoration</h3>
+            <p>Dry 92C cedar sauna rounds alternate with twin 4C plunge pools and guided nasal down-regulation before the next training wave.</p>
+            <span class="pulse-act-stat">92C SAUNA · 4C PLUNGE</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="timetable" class="pulse-band">
+      <div class="pulse-shell">
+        <div class="pulse-band-head">
+          <div>
+            <p class="pulse-tag">LIVE TIMETABLE</p>
+            <h2 class="pulse-subhead">Daily Training Blocks</h2>
+          </div>
+          <div class="pulse-filter-bar" role="group" aria-label="Filter training blocks by discipline">
+            <button type="button" class="pulse-chip is-selected" data-track="all" aria-pressed="true">All</button>
+            <button type="button" class="pulse-chip" data-track="strength" aria-pressed="false">Strength</button>
+            <button type="button" class="pulse-chip" data-track="metcon" aria-pressed="false">Metcon</button>
+            <button type="button" class="pulse-chip" data-track="recovery" aria-pressed="false">Recovery</button>
+            <button type="button" class="pulse-chip" data-track="mobility" aria-pressed="false">Mobility</button>
+          </div>
+        </div>
+
+        <p id="js-filter-readout" class="pulse-readout" role="status" aria-live="polite">Showing 8 sessions across all disciplines.</p>
+
+        <div class="pulse-grid" id="js-block-grid">
+          <article class="pulse-card pulse-vt-a" data-track="strength">
+            <span class="pulse-clock">06:30</span>
+            <h3>Lower Body Force</h3>
+            <p>Tempo back squat waves, trap-bar pulls, and anti-rotation trunk sets.</p>
+            <div class="pulse-card-foot">
+              <span>60 MIN · FLOOR A · 4 OPEN</span>
+              <button type="button" class="pulse-mini-book" data-session="06:30 Lower Body Force">Book</button>
+            </div>
+          </article>
+          <article class="pulse-card pulse-vt-b" data-track="metcon">
+            <span class="pulse-clock">07:45</span>
+            <h3>Engine 45</h3>
+            <p>Repeated threshold intervals across SkiErg, BikeErg, and prowler sled lanes.</p>
+            <div class="pulse-card-foot">
+              <span>45 MIN · TURF · 2 OPEN</span>
+              <button type="button" class="pulse-mini-book" data-session="07:45 Engine 45">Book</button>
+            </div>
+          </article>
+          <article class="pulse-card pulse-vt-c" data-track="mobility">
+            <span class="pulse-clock">09:00</span>
+            <h3>Joint Armor</h3>
+            <p>Controlled articular rotations, hip capsules, and thoracic end-range loading.</p>
+            <div class="pulse-card-foot">
+              <span>45 MIN · STUDIO B · 6 OPEN</span>
+              <button type="button" class="pulse-mini-book" data-session="09:00 Joint Armor">Book</button>
+            </div>
+          </article>
+          <article class="pulse-card pulse-vt-d" data-track="strength">
+            <span class="pulse-clock">12:15</span>
+            <h3>Olympic Technical</h3>
+            <p>Snatch balance, clean pulls, and velocity-tracked bar path review.</p>
+            <div class="pulse-card-foot">
+              <span>60 MIN · PLATFORMS · 3 OPEN</span>
+              <button type="button" class="pulse-mini-book" data-session="12:15 Olympic Technical">Book</button>
+            </div>
+          </article>
+          <article class="pulse-card pulse-vt-e" data-track="metcon">
+            <span class="pulse-clock">17:30</span>
+            <h3>Hybrid Relay</h3>
+            <p>Partner aerobic power circuits paced strictly under heart-rate zone caps.</p>
+            <div class="pulse-card-foot">
+              <span>50 MIN · TURF · 1 OPEN</span>
+              <button type="button" class="pulse-mini-book" data-session="17:30 Hybrid Relay">Book</button>
+            </div>
+          </article>
+          <article class="pulse-card pulse-vt-f" data-track="strength">
+            <span class="pulse-clock">18:45</span>
+            <h3>Upper Push / Pull</h3>
+            <p>Weighted ring dips, pendlay rows, incline presses, and scapular endurance.</p>
+            <div class="pulse-card-foot">
+              <span>60 MIN · FLOOR A · 5 OPEN</span>
+              <button type="button" class="pulse-mini-book" data-session="18:45 Upper Push / Pull">Book</button>
+            </div>
+          </article>
+          <article class="pulse-card pulse-vt-g" data-track="recovery">
+            <span class="pulse-clock">20:00</span>
+            <h3>Contrast &amp; Breath</h3>
+            <p>Guided dry cedar sauna rounds paired with controlled 4C immersion tanks.</p>
+            <div class="pulse-card-foot">
+              <span>45 MIN · SPA LAB · 3 OPEN</span>
+              <button type="button" class="pulse-mini-book" data-session="20:00 Contrast &amp; Breath">Book</button>
+            </div>
+          </article>
+          <article class="pulse-card pulse-vt-h" data-track="mobility">
+            <span class="pulse-clock">20:30</span>
+            <h3>Evening Decompression</h3>
+            <p>PNF posterior chain release paired with slow nasal down-regulation.</p>
+            <div class="pulse-card-foot">
+              <span>40 MIN · STUDIO B · 7 OPEN</span>
+              <button type="button" class="pulse-mini-book" data-session="20:30 Evening Decompression">Book</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="membership" class="pulse-band pulse-band-slate">
+      <div class="pulse-shell pulse-est-wrap">
+        <div>
+          <p class="pulse-tag">TRANSPARENT MEMBERSHIP</p>
+          <h2 class="pulse-subhead">Estimate Your Plan</h2>
+          <p class="pulse-copy">Adjust billing cadence and optional 1-on-1 barbell coaching blocks. Zero initiation penalties or annual locker surcharges.</p>
+
+          <div class="pulse-ctrl">
+            <span class="pulse-ctrl-lbl">Billing Cadence</span>
+            <div class="pulse-seg-group" role="group" aria-label="Billing cadence">
+              <button type="button" class="pulse-cadence is-selected" data-cycle="monthly" aria-pressed="true">Monthly</button>
+              <button type="button" class="pulse-cadence" data-cycle="annual" aria-pressed="false">Annual (-15%)</button>
+            </div>
+          </div>
+
+          <div class="pulse-ctrl">
+            <label for="js-pt-slider" class="pulse-ctrl-lbl">Private Coaching Sessions / Month: <strong id="js-pt-val">2</strong></label>
+            <input id="js-pt-slider" class="pulse-slider" type="range" min="0" max="12" step="1" value="2">
+          </div>
+
+          <label class="pulse-toggle">
+            <input id="js-sauna-check" type="checkbox" checked>
+            <span>Unlimited Contrast Recovery Suite (+$35/mo)</span>
+          </label>
+        </div>
+
+        <aside class="pulse-ledger-box" aria-live="polite">
+          <p class="pulse-tag">MONTHLY ESTIMATE</p>
+          <div class="pulse-total-row">
+            <span id="js-est-total" class="pulse-total-num">$289</span>
+            <span class="pulse-total-unit">/month</span>
+          </div>
+          <p id="js-est-note" class="pulse-savings-note">Switch to Annual to save $43/mo on this configuration.</p>
+          <ul class="pulse-line-items">
+            <li><span>Floor Access Base</span><span id="js-cost-base">$119</span></li>
+            <li><span>Private Coaching</span><span id="js-cost-pt">$135</span></li>
+            <li><span>Recovery Suite</span><span id="js-cost-rec">$35</span></li>
+          </ul>
+          <button type="button" id="js-open-trial-est" class="pulse-cta pulse-cta-volt pulse-full">Reserve Free 3-Day Pass</button>
+        </aside>
+      </div>
+    </section>
+
+    <section id="disciplines" class="pulse-band">
+      <div class="pulse-shell">
+        <p class="pulse-tag">CORE TRACKS</p>
+        <h2 class="pulse-subhead">Three Training Pillars</h2>
+        <div class="pulse-trio">
+          <article class="pulse-pillar">
+            <span class="pulse-clock">01</span>
+            <h3>Foundations Strength</h3>
+            <p>12-week progressive overload blocks measured by bar speed encoders and RPE calibration.</p>
+          </article>
+          <article class="pulse-pillar">
+            <span class="pulse-clock">02</span>
+            <h3>Engine Conditioning</h3>
+            <p>Polarized Zone 2 base work and anaerobic sprints built around verified lactate thresholds.</p>
+          </article>
+          <article class="pulse-pillar">
+            <span class="pulse-clock">03</span>
+            <h3>Contrast Recovery</h3>
+            <p>Dry cedar sauna, twin 4C plunge baths, pneumatic boots, and respiratory down-training.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="coaching" class="pulse-band pulse-band-slate">
+      <div class="pulse-shell pulse-contact-grid">
+        <div class="pulse-contact-info">
+          <p class="pulse-tag">DIRECT COACHING DESK</p>
+          <h2 class="pulse-subhead">Speak With a Performance Coach</h2>
+          <p class="pulse-copy">Share your current training split, injury considerations, or competition timeline. Responses are reviewed directly by our strength staff.</p>
+          <dl class="pulse-desk-meta">
+            <div><dt>Club Floor</dt><dd>Mon-Sun · 05:30-22:30</dd></div>
+            <div><dt>Assessments</dt><dd>Force-plate &amp; bar-speed baseline</dd></div>
+            <div><dt>Direct Fallback</dt><dd><a href="mailto:contact@originzero.art" class="pulse-mail-link">contact@originzero.art</a></dd></div>
+          </dl>
+        </div>
+
+        <form id="js-coaching-form" class="pulse-form-panel" method="post" action="/api/contact" novalidate>
+          <div class="pulse-hp" aria-hidden="true">
+            <label for="coach-website">Website</label>
+            <input id="coach-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="pulse-form-pair">
+            <div class="pulse-input-wrap">
+              <label for="coach-name">Full Name</label>
+              <input id="coach-name" name="name" type="text" required minlength="2" maxlength="120" placeholder="Jordan Reid" autocomplete="name">
+            </div>
+            <div class="pulse-input-wrap">
+              <label for="coach-email">Email Address</label>
+              <input id="coach-email" name="email" type="email" required maxlength="254" placeholder="jordan@example.com" autocomplete="email">
+            </div>
+          </div>
+
+          <div class="pulse-input-wrap">
+            <label for="coach-goal">Primary Focus</label>
+            <select id="coach-goal" name="goal">
+              <option value="Barbell Strength Block">Barbell Strength Block</option>
+              <option value="Metabolic Conditioning">Metabolic Conditioning</option>
+              <option value="Return-to-Sport Mobility">Return-to-Sport Mobility</option>
+              <option value="Full Membership Tour">Full Membership Tour</option>
+            </select>
+          </div>
+
+          <div class="pulse-input-wrap">
+            <label for="coach-message">Training Background &amp; Message</label>
+            <textarea id="coach-message" name="message" rows="4" required minlength="10" maxlength="4000" placeholder="Tell us your weekly frequency, goals, or questions about private coaching."></textarea>
+          </div>
+
+          <div class="pulse-form-actions">
+            <button type="submit" id="js-coach-submit" class="pulse-cta pulse-cta-volt">Send Coaching Inquiry</button>
+            <a href="mailto:contact@originzero.art" class="pulse-mail-link">Email directly instead</a>
+          </div>
+          <p id="js-coach-status" class="pulse-form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pulse-footer">
+    <div class="pulse-shell pulse-footer-row">
+      <span>IRON PULSE ATHLETIC · Interactive Portfolio Concept by <a href="https://originzero.art/" class="pulse-foot-link">originZero.Art</a></span>
+      <span><a href="mailto:contact@originzero.art" class="pulse-foot-link">contact@originzero.art</a></span>
+    </div>
+    <span>Art concept only (100% AI-generated sample info); adaptable to deterministic club data. No liability assumed.</span>
+</footer>
+
+  <dialog id="js-trial-modal" class="pulse-modal" aria-labelledby="trial-heading">
+    <form id="js-trial-form" class="pulse-modal-form" method="post" action="/api/contact" novalidate>
+      <div class="pulse-modal-top">
+        <h2 id="trial-heading">Reserve 3-Day Trial Pass</h2>
+        <button type="button" id="js-close-trial" class="pulse-dismiss" aria-label="Close trial booking dialog">Close</button>
+      </div>
+      <p class="pulse-modal-desc">Send your trial request directly to our floor desk. We will confirm your orientation slot by email.</p>
+
+      <div class="pulse-hp" aria-hidden="true">
+        <label for="trial-website">Website</label>
+        <input id="trial-website" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+
+      <div class="pulse-input-wrap">
+        <label for="trial-name">Full Name</label>
+        <input id="trial-name" name="name" type="text" required minlength="2" maxlength="120" placeholder="Alex Mercer" autocomplete="name">
+      </div>
+      <div class="pulse-input-wrap">
+        <label for="trial-email">Email Address</label>
+        <input id="trial-email" name="email" type="email" required maxlength="254" placeholder="alex@example.com" autocomplete="email">
+      </div>
+      <div class="pulse-input-wrap">
+        <label for="trial-message">Preferred Block or Notes</label>
+        <textarea id="trial-message" name="message" rows="3" required minlength="6" maxlength="2000" placeholder="Example: 3-day trial starting Monday, morning strength block."></textarea>
+      </div>
+
+      <p id="js-trial-status" class="pulse-form-status" role="status" aria-live="polite"></p>
+      <button type="submit" id="js-trial-submit" class="pulse-cta pulse-cta-volt pulse-full">Submit Trial Request</button>
+      <p class="pulse-modal-fallback">Or email <a href="mailto:contact@originzero.art" class="pulse-mail-link">contact@originzero.art</a></p>
+    </form>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

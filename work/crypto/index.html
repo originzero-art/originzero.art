@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crypto · Post-Quantum | originZero.Art</title>
+  <meta name="description" content="L6 post-quantum cryptography monograph covering NIST FIPS 203 ML-KEM, FIPS 204 ML-DSA, FIPS 205 SLH-DSA, X25519MLKEM768 (0x11EC), QUIC 1,200 B amplification budgets, AEAD nonce limits, HKDF, Argon2id, and FROST.">
+  <link rel="canonical" href="https://originzero.art/work/crypto/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preload" href="/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body class="ov-body">
+  <a class="ov-skip" href="#ov-vault">Skip to vault monograph</a>
+
+  <header class="ov-header">
+    <a class="ov-crest" href="https://originzero.art/">
+      <span class="ov-crest-glyph" aria-hidden="true"></span>
+      <span>originZero.Art</span>
+    </a>
+    <nav class="ov-nav" aria-label="Monograph chapters">
+      <a href="#ch-fips">I · FIPS Budgets</a>
+      <a href="#ch-aead">II · AEAD &amp; KDF</a>
+      <a href="#ch-inspector">III · Wire Inspector</a>
+      <a href="#ch-custody">IV · Brief</a>
+    </nav>
+    <span class="ov-cipher-tag">GROUP 0x11EC · L6</span>
+  </header>
+
+  <main id="ov-vault" class="ov-main">
+    <section class="ov-ceremony">
+      <p class="ov-kicker">Obsidian Vault Monograph · Layer 06 Applied Cryptography</p>
+      <h1 class="ov-title">Post-Quantum Precision.<br>Measured in Exact Bytes.</h1>
+      <p class="ov-intro">
+        Lattice key encapsulation and stateless hash signatures break classical UDP packet
+        assumptions. Transition safely by budgeting every FIPS 203, 204, and 205 wire offset,
+        guarding AEAD nonce boundaries, and eliminating single-key custody points.
+      </p>
+      <figure class="ov-hero-plate">
+        <img class="ov-hero-img" src="assets/hero.jpg" alt="Faceted obsidian crystal icosahedron suspended in concentric brushed champagne-gold precision gimbal rings against matte black" width="1200" height="675" decoding="async" fetchpriority="high">
+        <figcaption class="ov-hero-cap">
+          <span>PLATE I · OBSIDIAN LATTICE &amp; PRECISION GIMBAL</span>
+          <span>FIPS 203 / 204 / 205 · GROUP 0x11EC</span>
+        </figcaption>
+      </figure>
+      <div class="ov-ceremony-stats">
+        <div>
+          <span>1,216 B</span>
+          <small>X25519MLKEM768 Client Share</small>
+        </div>
+        <div>
+          <span>3,309 B</span>
+          <small>ML-DSA-65 Signature</small>
+        </div>
+        <div>
+          <span>1,200 B</span>
+          <small>QUIC Initial Floor</small>
+        </div>
+        <div>
+          <span>2^32</span>
+          <small>GCM Random Nonce Limit</small>
+        </div>
+      </div>
+    </section>
+
+    <section id="ch-fips" class="ov-chapter">
+      <div class="ov-ch-head">
+        <span class="ov-roman">CHAPTER I</span>
+        <h2>FIPS 203, 204 &amp; 205 Byte-Offset Ruler</h2>
+      </div>
+      <p class="ov-prose">
+        Classical X25519 fits inside 32 bytes. Post-quantum schemes expand keys, ciphertexts, and
+        signatures by orders of magnitude. Below are the exact standardized NIST byte lengths used
+        for TLS 1.3 hybrid handshakes, certificate chains, and software-signing roots.
+      </p>
+
+      <div class="ov-ruler" role="region" aria-label="Byte offset comparison grid">
+        <div class="ov-ruler-ticks" aria-hidden="true">
+          <span>0 B</span>
+          <span>1,000 B</span>
+          <span>2,000 B</span>
+          <span>3,000 B</span>
+          <span>4,000 B</span>
+          <span>5,000 B</span>
+        </div>
+
+        <div class="ov-ruler-row">
+          <div class="ov-r-label">
+            <strong>ML-KEM-768 (FIPS 203)</strong>
+            <span>pk 1,184 B · ct 1,088 B · ss 32 B</span>
+          </div>
+          <svg class="ov-r-svg" viewBox="0 0 500 24" width="500" height="24" aria-hidden="true">
+            <rect x="0" y="3" width="118.4" height="8" fill="#d4af37"></rect>
+            <rect x="0" y="13" width="108.8" height="8" fill="#d4d8e0" fill-opacity="0.72"></rect>
+          </svg>
+        </div>
+
+        <div class="ov-ruler-row">
+          <div class="ov-r-label">
+            <strong>X25519MLKEM768 (0x11EC)</strong>
+            <span>client share 1,216 B · server share 1,120 B</span>
+          </div>
+          <svg class="ov-r-svg" viewBox="0 0 500 24" width="500" height="24" aria-hidden="true">
+            <rect x="0" y="3" width="121.6" height="8" fill="#d4af37"></rect>
+            <rect x="0" y="13" width="112.0" height="8" fill="#d4d8e0" fill-opacity="0.72"></rect>
+          </svg>
+        </div>
+
+        <div class="ov-ruler-row">
+          <div class="ov-r-label">
+            <strong>ML-DSA-65 (FIPS 204)</strong>
+            <span>pk 1,952 B · sig 3,309 B</span>
+          </div>
+          <svg class="ov-r-svg" viewBox="0 0 500 24" width="500" height="24" aria-hidden="true">
+            <rect x="0" y="3" width="195.2" height="8" fill="#d4af37"></rect>
+            <rect x="0" y="13" width="330.9" height="8" fill="#d4d8e0" fill-opacity="0.72"></rect>
+          </svg>
+        </div>
+
+        <div class="ov-ruler-row">
+          <div class="ov-r-label">
+            <strong>ML-DSA-87 (FIPS 204)</strong>
+            <span>pk 2,592 B · sig 4,627 B</span>
+          </div>
+          <svg class="ov-r-svg" viewBox="0 0 500 24" width="500" height="24" aria-hidden="true">
+            <rect x="0" y="3" width="259.2" height="8" fill="#d4af37"></rect>
+            <rect x="0" y="13" width="462.7" height="8" fill="#d4d8e0" fill-opacity="0.72"></rect>
+          </svg>
+        </div>
+
+        <div class="ov-ruler-legend">
+          <span><i class="ov-swatch ov-sw-gold"></i> Public Key / Client Key Share</span>
+          <span><i class="ov-swatch ov-sw-silver"></i> Ciphertext / Signature</span>
+        </div>
+      </div>
+
+      <div class="ov-table-frame">
+        <table class="ov-table">
+          <thead>
+            <tr>
+              <th>Primitive</th>
+              <th>Standard</th>
+              <th>Public Key</th>
+              <th>Secret Key</th>
+              <th>Ciphertext / Sig</th>
+              <th>Primary Role</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>ML-KEM-768</td>
+              <td>FIPS 203</td>
+              <td>1,184 B</td>
+              <td>2,400 B</td>
+              <td>1,088 B ct</td>
+              <td>TLS 1.3 hybrid KEM (ss: 32 B)</td>
+            </tr>
+            <tr>
+              <td>ML-KEM-1024</td>
+              <td>FIPS 203</td>
+              <td>1,568 B</td>
+              <td>3,168 B</td>
+              <td>1,568 B ct</td>
+              <td>CNSA 2.0 / Cat-5 encapsulation</td>
+            </tr>
+            <tr>
+              <td>ML-DSA-65</td>
+              <td>FIPS 204</td>
+              <td>1,952 B</td>
+              <td>4,032 B</td>
+              <td>3,309 B sig</td>
+              <td>X.509 leaf &amp; TLS CertVerify</td>
+            </tr>
+            <tr>
+              <td>ML-DSA-87</td>
+              <td>FIPS 204</td>
+              <td>2,592 B</td>
+              <td>4,896 B</td>
+              <td>4,627 B sig</td>
+              <td>High-assurance root CA signing</td>
+            </tr>
+            <tr>
+              <td>SLH-DSA-SHA2-128s</td>
+              <td>FIPS 205</td>
+              <td>32 B</td>
+              <td>64 B</td>
+              <td>7,856 B sig</td>
+              <td>Stateless hash-based firmware root</td>
+            </tr>
+            <tr>
+              <td>SLH-DSA-SHA2-256s</td>
+              <td>FIPS 205</td>
+              <td>64 B</td>
+              <td>128 B</td>
+              <td>29,792 B sig</td>
+              <td>Long-horizon offline archive anchor</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="ch-aead" class="ov-chapter">
+      <div class="ov-ch-head">
+        <span class="ov-roman">CHAPTER II</span>
+        <h2>AEAD Nonce Physics, HKDF, Argon2id &amp; FROST Custody</h2>
+      </div>
+      <div class="ov-monograph-grid">
+        <article class="ov-plate">
+          <h3>AES-256-GCM vs Extended Nonces &amp; AAD</h3>
+          <p>
+            With a 96-bit (12 B) random nonce, AES-256-GCM approaches NIST SP 800-38D collision
+            guidance at <code>2^32</code> messages (~4.29B) under one key. A single nonce reuse
+            exposes GHASH authentication state and plaintext XOR. Always bind protocol version,
+            sequence ID, and tenant/route context in <strong>AAD</strong> to prevent ciphertext
+            transplantation. Switch to monotonic counters (<code>2^32 - 2</code> blocks per
+            invocation), <code>XChaCha20-Poly1305</code> (192-bit nonce), or misuse-resistant
+            <code>AES-GCM-SIV</code> (RFC 8452, <code>POLYVAL</code> authenticator).
+          </p>
+        </article>
+        <article class="ov-plate">
+          <h3>HKDF (RFC 5869) &amp; Key-Rotation FSM</h3>
+          <p>
+            Never feed raw ECDH or ML-KEM bytes straight into a cipher. Run
+            <code>PRK = HMAC(salt, IKM)</code> then domain-separated
+            <code>OKM = HKDF-Expand(PRK, info, L)</code> binding transcript hash, protocol version,
+            and role labels. Govern every signing or KEK key via a strict FSM:
+            <code>ACTIVE -&gt; DECRYPT_ONLY -&gt; RETIRED -&gt; DESTROYED</code>.
+          </p>
+        </article>
+        <article class="ov-plate">
+          <h3>Argon2id (RFC 9106)</h3>
+          <p>
+            RFC 9106 pairs two profiles: <code>(m=2 GiB, t=1, p=4)</code> first recommended option
+            for high-assurance offline master-key wrapping, and <code>(m=64 MiB, t=3, p=4)</code>
+            second recommended option for memory-constrained interactive password vaults where
+            GPU/ASIC amortization must fail economically.
+          </p>
+        </article>
+        <article class="ov-plate">
+          <h3>Shamir, FROST (RFC 9591) &amp; Canonical CBOR</h3>
+          <p>
+            Classical Shamir Secret Sharing reconstructs the full private key on one machine during
+            ceremony signing. FROST two-round threshold Schnorr lets a <code>t-of-n</code> quorum
+            sign without assembling the secret exponent in RAM. Serialize signed envelopes using
+            <strong>RFC 8949 canonical CBOR</strong> deterministic encoding so digest verification
+            never drifts across parsers.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="ch-inspector" class="ov-chapter ov-inspector-box">
+      <div class="ov-ch-head">
+        <span class="ov-roman">CHAPTER III</span>
+        <h2>Interactive Wire-Budget &amp; QUIC 1,200 B Amplification Inspector</h2>
+      </div>
+      <p class="ov-prose">
+        Toggle key exchange, signature algorithm, certificate chain depth, and AEAD nonce volume
+        to inspect exact TLS 1.3 handshake bytes against the RFC 9000 QUIC <code>1,200 B</code>
+        Initial floor and <code>3x</code> anti-amplification ceiling (<code>3,600 B</code> assuming
+        a padded <code>1,200 B</code> Client Initial). Drag the 4D-to-3D lattice tesseract to orbit
+        its projection.
+      </p>
+
+      <div class="ov-lattice-stage" aria-label="Interactive 4D post-quantum lattice tesseract projection">
+        <div class="ov-lattice-bar">
+          <div class="ov-mode-pills" role="group" aria-label="Lattice projection mode">
+            <button type="button" class="ov-mode-pill" data-lattice="hybrid" aria-pressed="false">X25519MLKEM768</button>
+            <button type="button" class="ov-mode-pill" data-lattice="mlkem768" aria-pressed="false">ML-KEM-768</button>
+            <button type="button" class="ov-mode-pill ov-mode-active" data-lattice="mldsa65" aria-pressed="true">ML-DSA-65</button>
+            <button type="button" class="ov-mode-pill" data-lattice="mldsa87" aria-pressed="false">ML-DSA-87</button>
+            <button type="button" class="ov-mode-pill" data-lattice="slh128s" aria-pressed="false">SLH-DSA</button>
+          </div>
+          <button type="button" id="ov-btn-motion" class="ov-motion-btn" aria-pressed="false">Pause 3D</button>
+        </div>
+        <div class="ov-canvas-frame">
+          <canvas id="ov-tesseract-canvas" width="900" height="420" role="img" aria-label="Rotating 4D hypercube projected into 3D space representing the active post-quantum lattice harmonic mode. Drag to orbit."></canvas>
+        </div>
+        <div class="ov-lattice-meta" aria-live="polite">
+          <span id="ov-lattice-label">MODE: ML-DSA-65 (FIPS 204)</span>
+          <span id="ov-lattice-stats">16 vertices · 48 harmonic edges · drag to orbit</span>
+        </div>
+      </div>
+
+      <div class="ov-controls">
+        <label class="ov-ctrl">
+          <span>Key Exchange Group</span>
+          <select id="ov-sel-kex">
+            <option value="x25519">X25519 (classical 32 B)</option>
+            <option value="mlkem768">ML-KEM-768 (FIPS 203)</option>
+            <option value="hybrid" selected>X25519MLKEM768 (0x11EC)</option>
+            <option value="mlkem1024">ML-KEM-1024 (Cat-5)</option>
+          </select>
+        </label>
+        <label class="ov-ctrl">
+          <span>Signature Algorithm</span>
+          <select id="ov-sel-sig">
+            <option value="ed25519">Ed25519 (32 B pk / 64 B sig)</option>
+            <option value="ecdsa256">ECDSA P-256 (65 B pk / 72 B sig)</option>
+            <option value="mldsa65" selected>ML-DSA-65 (FIPS 204)</option>
+            <option value="mldsa87">ML-DSA-87 (FIPS 204)</option>
+            <option value="slh128s">SLH-DSA-SHA2-128s (FIPS 205)</option>
+          </select>
+        </label>
+        <label class="ov-ctrl">
+          <span>Cert Chain Depth</span>
+          <select id="ov-sel-chain">
+            <option value="1">1 cert (leaf only)</option>
+            <option value="2" selected>2 certs (leaf + intermediate)</option>
+            <option value="3">3 certs (leaf + 2 intermediates)</option>
+          </select>
+        </label>
+        <label class="ov-ctrl">
+          <span>AEAD Construction</span>
+          <select id="ov-sel-aead">
+            <option value="gcm-rand" selected>AES-256-GCM (random 96-bit)</option>
+            <option value="gcm-ctr">AES-256-GCM (deterministic ctr)</option>
+            <option value="xchacha">XChaCha20-Poly1305 (192-bit)</option>
+            <option value="gcmsiv">AES-GCM-SIV (RFC 8452)</option>
+          </select>
+        </label>
+        <label class="ov-ctrl ov-ctrl-wide">
+          <span>Messages Under Single Key <strong id="ov-out-msgs">2^30 (~1.1B)</strong></span>
+          <input id="ov-in-pow" type="range" min="20" max="50" step="1" value="30">
+        </label>
+      </div>
+
+      <div class="ov-meter-grid" aria-live="polite">
+        <div class="ov-meter-card">
+          <div class="ov-m-top">
+            <span>ClientHello Flight (vs 1,200 B QUIC Initial)</span>
+            <strong id="ov-res-ch">-- B</strong>
+          </div>
+          <svg class="ov-bar-svg" viewBox="0 0 600 22" width="600" height="22" aria-hidden="true">
+            <rect x="0" y="2" width="600" height="18" fill="#0d0e12" stroke="#2c2e38" stroke-width="1"></rect>
+            <rect id="ov-bar-ch" x="1" y="3" width="100" height="16" fill="#d4af37"></rect>
+            <line x1="240" y1="0" x2="240" y2="22" stroke="#d4d8e0" stroke-width="1.5" stroke-dasharray="3 2"></line>
+          </svg>
+          <p class="ov-m-sub" id="ov-res-ch-note">--</p>
+        </div>
+
+        <div class="ov-meter-card">
+          <div class="ov-m-top">
+            <span>Server Flight (vs 3,600 B 3x Anti-Amp Cap)</span>
+            <strong id="ov-res-sh">-- B</strong>
+          </div>
+          <svg class="ov-bar-svg" viewBox="0 0 600 22" width="600" height="22" aria-hidden="true">
+            <rect x="0" y="2" width="600" height="18" fill="#0d0e12" stroke="#2c2e38" stroke-width="1"></rect>
+            <rect id="ov-bar-sh" x="1" y="3" width="220" height="16" fill="#d4d8e0"></rect>
+            <line x1="180" y1="0" x2="180" y2="22" stroke="#d4af37" stroke-width="1.5" stroke-dasharray="3 2"></line>
+          </svg>
+          <p class="ov-m-sub" id="ov-res-sh-note">--</p>
+        </div>
+
+        <div class="ov-verdict-row">
+          <div class="ov-verdict-cell">
+            <span class="ov-vc-lbl">Total Handshake Bytes</span>
+            <strong id="ov-res-total">-- B</strong>
+          </div>
+          <div class="ov-verdict-cell">
+            <span class="ov-vc-lbl">UDP Datagrams Est.</span>
+            <strong id="ov-res-pkts">--</strong>
+          </div>
+          <div class="ov-verdict-cell">
+            <span class="ov-vc-lbl">AEAD Nonce Verdict</span>
+            <strong id="ov-res-aead">--</strong>
+          </div>
+        </div>
+        <p class="ov-m-sub" id="ov-res-aead-note">--</p>
+      </div>
+    </section>
+
+    <section id="ch-custody" class="ov-chapter">
+      <div class="ov-ch-head">
+        <span class="ov-roman">CHAPTER IV</span>
+        <h2>Applied Cryptography &amp; Key-Custody Brief</h2>
+      </div>
+      <div class="ov-brief-grid">
+        <div class="ov-brief-side">
+          <p class="ov-prose">
+            Engage for post-quantum migration roadmaps, TLS 1.3 hybrid rollout testing, HSM/FROST
+            ceremony design, or protocol-level AEAD and canonical serialization audits under Mutual
+            NDA.
+          </p>
+          <p class="ov-subtle">
+            Never transmit live private keys, seed phrases, or unredacted production secrets in
+            this brief. Direct fallback:
+            <a href="mailto:contact@originzero.art?subject=Crypto%20Post-Quantum%20Brief">contact@originzero.art</a>
+          </p>
+        </div>
+
+        <form id="ov-contact-form" class="ov-form" method="post" action="/api/contact" novalidate>
+          <input type="hidden" name="concept" value="Crypto · Post-Quantum">
+          <div class="ov-decoy" aria-hidden="true">
+            <label for="ov-website">Website</label>
+            <input id="ov-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <label class="ov-label" for="ov-name">
+            <span>Name</span>
+            <input id="ov-name" name="name" type="text" required minlength="2" maxlength="100" autocomplete="name" placeholder="Morgan Vance">
+            <span class="ov-err">Enter at least 2 characters.</span>
+          </label>
+          <label class="ov-label" for="ov-email">
+            <span>Email</span>
+            <input id="ov-email" name="email" type="email" required maxlength="160" autocomplete="email" placeholder="morgan@example.invalid">
+            <span class="ov-err">Enter a valid email address.</span>
+          </label>
+          <label class="ov-label" for="ov-message">
+            <span>Protocol Scope &amp; Threat Model</span>
+            <textarea id="ov-message" name="message" rows="5" required minlength="15" maxlength="3000" placeholder="Key-exchange target, certificate lifetime, signing quorum size, HSM constraints, or compliance horizon..."></textarea>
+            <span class="ov-err">Include at least 15 characters of context.</span>
+          </label>
+          <div class="ov-form-row">
+            <button type="submit" class="ov-btn">Seal &amp; Send Brief</button>
+            <a class="ov-mail-fallback" href="mailto:contact@originzero.art?subject=Post-Quantum%20Cryptography%20Brief">mailto fallback</a>
+          </div>
+          <p id="ov-status" class="ov-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ov-footer">
+    <a class="ov-back" href="https://originzero.art/">&lt;- Return to originZero.Art</a>
+    <span>L6 Applied Cryptography · Obsidian Vault Monograph</span>
+    <span>Art concept vault (100% AI-generated prose); audit crypto specs with specialists. No liability assumed.</span>
+</footer>
+  <noscript>
+    <p class="ov-noscript">JavaScript is disabled. The interactive wire inspector requires scripting; FIPS reference tables remain available and inquiries route to contact@originzero.art.</p>
+  </noscript>
+</body>
+</html>

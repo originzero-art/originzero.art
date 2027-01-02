@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Software · Systems &amp; Runtime | originZero.Art</title>
+  <meta name="description" content="L7 systems software reference covering Python 3.14t free-threaded execution, WASI Preview 2 sandboxing, EU CRA CycloneDX SBOM compliance, RFC 9457, gRPC framing, GCRA, and Saga FSMs.">
+  <link rel="canonical" href="https://originzero.art/work/software/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body class="bm-body">
+  <a class="bm-skip" href="#bm-main">Skip to specification</a>
+
+  <header class="bm-topbar">
+    <div class="bm-topbar-inner">
+      <a class="bm-return" href="https://originzero.art/">
+        <span class="bm-return-mark" aria-hidden="true"></span>
+        <span>originZero.Art</span>
+      </a>
+      <div class="bm-doc-id">DOC / L7-SW-2027 · REV 4.2</div>
+      <nav class="bm-nav" aria-label="Specification sections">
+        <a href="#sec-story">00 Story</a>
+        <a href="#sec-runtime">01 Runtime</a>
+        <a href="#sec-sandbox">02 WASI &amp; CRA</a>
+        <a href="#sec-wire">03 Wire &amp; API</a>
+        <a href="#sec-sim">04 Simulator</a>
+        <a href="#sec-inquiry">05 Inquiry</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="bm-layout">
+    <aside class="bm-rail" aria-label="Document index">
+      <div class="bm-rail-block">
+        <div class="bm-rail-tag">LAYER 07</div>
+        <p class="bm-rail-copy">Application runtime, ABI contracts, retry topology, and regulatory provenance.</p>
+      </div>
+      <ol class="bm-rail-index">
+        <li><a href="#sec-story"><span class="bm-num">00</span> 3-Act Story</a></li>
+        <li><a href="#sec-runtime"><span class="bm-num">01</span> Python 3.14t</a></li>
+        <li><a href="#sec-sandbox"><span class="bm-num">02</span> WASI &amp; CRA</a></li>
+        <li><a href="#sec-wire"><span class="bm-num">03</span> RFC 9457 / gRPC</a></li>
+        <li><a href="#sec-fsm"><span class="bm-num">04</span> GCRA &amp; Saga</a></li>
+        <li><a href="#sec-sim"><span class="bm-num">05</span> Live Sim</a></li>
+        <li><a href="#sec-inquiry"><span class="bm-num">06</span> Engagement</a></li>
+      </ol>
+      <div class="bm-rail-geo" aria-hidden="true">
+        <svg viewBox="0 0 120 120" width="120" height="120">
+          <rect x="4" y="4" width="112" height="112" fill="none" stroke="#141414" stroke-width="2"></rect>
+          <rect x="4" y="4" width="56" height="56" fill="#1e3a8a"></rect>
+          <circle cx="88" cy="32" r="24" fill="#dc2626"></circle>
+          <line x1="4" y1="60" x2="116" y2="60" stroke="#141414" stroke-width="2"></line>
+          <line x1="60" y1="4" x2="60" y2="116" stroke="#141414" stroke-width="2"></line>
+          <rect x="68" y="68" width="40" height="40" fill="none" stroke="#141414" stroke-width="2"></rect>
+          <circle cx="32" cy="88" r="14" fill="none" stroke="#141414" stroke-width="2"></circle>
+        </svg>
+      </div>
+    </aside>
+
+    <main id="bm-main" class="bm-sheet">
+      <section class="bm-hero bm-grid">
+        <div class="bm-col-main">
+          <p class="bm-kicker">Bauhaus Technical Manual · L7 Systems Software</p>
+          <h1 class="bm-title">Deterministic Runtimes.<br>Zero Implicit Authority.</h1>
+          <p class="bm-lead">
+            Production software systems built for 2026 and 2027 drop the global interpreter lock,
+            confine untrusted modules behind capability interfaces, ship machine-readable CycloneDX
+            bills of materials, and replace naive retry loops with mathematically bounded backpressure.
+          </p>
+          <div class="bm-hero-metrics">
+            <div class="bm-metric">
+              <span class="bm-metric-val">1-8%</span>
+              <span class="bm-metric-lbl">PEP 779 3.14t single-thread overhead</span>
+            </div>
+            <div class="bm-metric">
+              <span class="bm-metric-val">5 B</span>
+              <span class="bm-metric-lbl">gRPC length-prefixed frame header</span>
+            </div>
+            <div class="bm-metric">
+              <span class="bm-metric-val">24h / 72h</span>
+              <span class="bm-metric-lbl">EU CRA exploit notice windows</span>
+            </div>
+          </div>
+          <figure class="bm-cover-frame">
+            <img class="bm-cover-img" src="assets/hero.jpg" alt="Bauhaus cobalt glass cubes, matte ceramic cylinders, and anodized vermilion rings cast in crisp directional studio light on drafting paper" width="1200" height="675" decoding="async" fetchpriority="high">
+            <figcaption class="bm-cover-cap">
+              <span>PLATE 0.1 · COBALT / VERMILION STUDY</span>
+              <span>CONCURRENCY · ISOLATION · BACKPRESSURE</span>
+            </figcaption>
+          </figure>
+        </div>
+        <aside class="bm-col-note bm-note-hero">
+          <p class="bm-note-head">FIG 0.1 · SPECIFICATION SCOPE</p>
+          <p class="bm-note-text">
+            Reference standards: PEP 779, WASI Preview 2 (Component Model), EU Regulation 2024/2847
+            (CRA), RFC 9457, HTTP/2 gRPC wire specification, and GCRA leaky-bucket arithmetic.
+          </p>
+          <a class="bm-cta-link" href="#sec-story">Read the 3-act architecture -&gt;</a>
+          <a class="bm-cta-link bm-cta-sub" href="#sec-sim">Jump to live simulator -&gt;</a>
+        </aside>
+      </section>
+
+      <section id="sec-story" class="bm-section bm-story-section">
+        <div class="bm-story-head">
+          <span class="bm-sec-tag bm-tag-vermilion">00</span>
+          <h2>Architecture in Three Acts</h2>
+          <p class="bm-story-sub">
+            Reliable L7 systems follow a strict causal sequence: remove lock contention without
+            data races, strip ambient host privileges at the module boundary, and bound every
+            failure wave with mathematical backpressure.
+          </p>
+        </div>
+        <ol class="bm-story-grid" aria-label="Three-act software architecture narrative">
+          <li class="bm-act bm-act-i" tabindex="0">
+            <div class="bm-act-bar">
+              <span>ACT I</span>
+              <span>PEP 779</span>
+            </div>
+            <h3>Thread Safety</h3>
+            <p class="bm-act-copy">
+              Drop the process-wide GIL using biased reference counting and per-thread
+              <code>mimalloc</code> arenas. Keep shared mutable state behind narrow critical
+              sections so multi-core throughput scales predictably past the serial fraction.
+            </p>
+            <div class="bm-act-foot">
+              <span class="bm-act-metric">python3.14t · -X gil=0</span>
+              <span class="bm-act-arrow" aria-hidden="true">-&gt;</span>
+            </div>
+          </li>
+          <li class="bm-act bm-act-ii" tabindex="0">
+            <div class="bm-act-bar">
+              <span>ACT II</span>
+              <span>WASI 0.2</span>
+            </div>
+            <h3>Capability Sandboxing</h3>
+            <p class="bm-act-copy">
+              Wrap untrusted plugins and polyglot parsers in typed WIT contracts. Every component
+              boots with zero ambient filesystem or socket rights and terminates deterministically
+              when its execution fuel budget reaches zero.
+            </p>
+            <div class="bm-act-foot">
+              <span class="bm-act-metric">Zero ambient authority</span>
+              <span class="bm-act-arrow" aria-hidden="true">-&gt;</span>
+            </div>
+          </li>
+          <li class="bm-act bm-act-iii" tabindex="0">
+            <div class="bm-act-bar">
+              <span>ACT III</span>
+              <span>GCRA / SAGA</span>
+            </div>
+            <h3>Bounded Retries</h3>
+            <p class="bm-act-copy">
+              When downstream latency spikes, synchronized retries amplify outages into herds.
+              Combine RFC 9457 error semantics, single-scalar GCRA admission control, and full
+              jitter backoff to flatten peak load across idempotent Saga transitions.
+            </p>
+            <div class="bm-act-foot">
+              <span class="bm-act-metric">rand(0, min(cap, base * 2^a))</span>
+              <span class="bm-act-end" aria-hidden="true">END</span>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section id="sec-runtime" class="bm-section bm-grid">
+        <div class="bm-col-main">
+          <div class="bm-sec-head">
+            <span class="bm-sec-tag">01</span>
+            <h2>Python 3.14 Free-Threaded Execution (PEP 779)</h2>
+          </div>
+          <p>
+            Python 3.14 elevates the free-threaded build (<code>python3.14t</code> or
+            <code>-X gil=0</code>) from experimental status to an officially supported runtime
+            under PEP 779. Replacing the single process-wide Global Interpreter Lock with biased
+            reference counting, per-thread <code>mimalloc</code> heaps, and fine-grained critical
+            sections unlocks true multi-core execution for CPU-bound Python workers inside one
+            address space.
+          </p>
+          <div class="bm-table-wrap">
+            <table class="bm-table">
+              <thead>
+                <tr>
+                  <th>Runtime Mode</th>
+                  <th>Invocation</th>
+                  <th>1-Thread Delta</th>
+                  <th>Memory Trade-off</th>
+                  <th>C-Ext Gate</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Standard GIL</td>
+                  <td><code>python3.14</code></td>
+                  <td>Baseline (0%)</td>
+                  <td>1.0x shared heap</td>
+                  <td>Implicitly serialized</td>
+                </tr>
+                <tr>
+                  <td>Free-Threaded</td>
+                  <td><code>python3.14t</code></td>
+                  <td>+1% to +8%</td>
+                  <td>~1.15x-1.20x RSS</td>
+                  <td><code>Py_MOD_GIL_NOT_USED</code></td>
+                </tr>
+                <tr>
+                  <td>Mixed C-Ext</td>
+                  <td><code>python3.14t</code></td>
+                  <td>Re-enables GIL</td>
+                  <td>Biased RC overhead</td>
+                  <td>Override via <code>-X gil=0</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <pre class="bm-code"><code># Check GIL runtime status in production telemetry
+$ python3.14t -X gil=0 -c "import sys; print(sys._is_gil_enabled())"
+False
+
+# Bound worker pool to cgroup v2 CPU quota, not host logical count
+workers = min(8, len(os.sched_getaffinity(0)))</code></pre>
+        </div>
+        <aside class="bm-col-note">
+          <p class="bm-note-head">NOTE 1.1 · AMDAHL CEILING</p>
+          <p class="bm-note-text">
+            Removing the GIL does not erase lock contention inside shared dicts, logging handlers,
+            or unported C extensions. Measure the serial fraction <code>s</code> before scaling
+            past four worker threads.
+          </p>
+          <p class="bm-note-head">NOTE 1.2 · TAIL LATENCY</p>
+          <p class="bm-note-text">
+            One multi-process GIL fleet avoids stop-the-world GC pauses on unrelated cores, whereas
+            <code>3.14t</code> cuts IPC serialization cost for large in-memory NumPy or AST graphs.
+          </p>
+        </aside>
+      </section>
+
+      <section id="sec-sandbox" class="bm-section bm-grid">
+        <div class="bm-col-main">
+          <div class="bm-sec-head">
+            <span class="bm-sec-tag">02</span>
+            <h2>WASI Preview 2 &amp; EU Cyber Resilience Act</h2>
+          </div>
+          <p>
+            Multi-tenant plugin hosts replace ad-hoc subprocess jails with the WebAssembly Component
+            Model and WASI Preview 2 (<code>wasi:http</code>, <code>wasi:filesystem</code>,
+            <code>wasi:sockets</code>, <code>wasi:clocks</code>). Typed WIT interfaces enforce
+            capability-based security: a component starts with zero ambient authority and reads only
+            the descriptors explicitly linked at instantiation time.
+          </p>
+          <div class="bm-split-cards">
+            <article class="bm-card bm-card-cobalt">
+              <div class="bm-card-top">WASI PREVIEW 2</div>
+              <h3>WIT Capability Contract</h3>
+              <ul class="bm-list">
+                <li>Explicitly grant read-only preopened directory handles.</li>
+                <li>Isolate linear memory bounds per invocation with fuel metering.</li>
+                <li>Replace fragile POSIX libc syscalls with typed resource handles.</li>
+                <li>Cold-start module instantiation in low single-digit milliseconds.</li>
+              </ul>
+            </article>
+            <article class="bm-card bm-card-vermilion">
+              <div class="bm-card-top">EU CRA · CYCLONEDX</div>
+              <h3>Supply-Chain Evidence</h3>
+              <ul class="bm-list">
+                <li>September 11, 2026: 24h early warning and 72h CSIRT exploit notices.</li>
+                <li>December 11, 2027: full CE-marking and lifecycle security obligations.</li>
+                <li>Generate CycloneDX 1.6 JSON SBOMs deterministically per build digest.</li>
+                <li>Bind every artifact and SBOM with Sigstore / SLSA provenance envelopes.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+        <aside class="bm-col-note">
+          <p class="bm-note-head">NOTE 2.1 · ZERO AMBIENT FS</p>
+          <p class="bm-note-text">
+            Unlike traditional Unix chroots where a process inherits open FDs or env secrets,
+            a WASI component cannot open <code>/etc/passwd</code> unless the host binds it in WIT.
+          </p>
+          <p class="bm-note-head">NOTE 2.2 · SBOM FRESHNESS</p>
+          <p class="bm-note-text">
+            An SBOM generated from a mutable lockfile ages within hours. Emit one CycloneDX
+            document from the exact container layer or wheel archive promoted to production.
+          </p>
+        </aside>
+      </section>
+
+      <section id="sec-wire" class="bm-section bm-grid">
+        <div class="bm-col-main">
+          <div class="bm-sec-head">
+            <span class="bm-sec-tag">03</span>
+            <h2>RFC 9457 Problem Details &amp; gRPC 5-Byte Framing</h2>
+          </div>
+          <p>
+            Public REST errors adopt RFC 9457 (<code>application/problem+json</code>), superseding
+            RFC 7807 with deterministic machine-parseable fields (<code>type</code>,
+            <code>title</code>, <code>status</code>, <code>detail</code>, <code>instance</code>).
+            Internal RPC paths use Protobuf over gRPC HTTP/2 DATA frames wrapped in a strict 5-byte
+            length-prefixed envelope.
+          </p>
+          <div class="bm-byte-strip" role="img" aria-label="gRPC 5-byte frame header diagram showing byte 0 compressed flag, bytes 1 to 4 big-endian uint32 message length, and N payload bytes">
+            <div class="bm-byte bm-byte-flag">
+              <span class="bm-byte-idx">BYTE 0</span>
+              <strong>0x00 / 0x01</strong>
+              <span class="bm-byte-desc">Compressed flag</span>
+            </div>
+            <div class="bm-byte bm-byte-len">
+              <span class="bm-byte-idx">BYTES 1..4</span>
+              <strong>uint32 BE Length (N)</strong>
+              <span class="bm-byte-desc">Message-Length (4 bytes, max 4 MiB default)</span>
+            </div>
+            <div class="bm-byte bm-byte-pay">
+              <span class="bm-byte-idx">BYTES 5..5+N-1</span>
+              <strong>Protobuf Payload</strong>
+              <span class="bm-byte-desc">Tag-length-value wire fields; trailers carry grpc-status</span>
+            </div>
+          </div>
+          <pre class="bm-code"><code>HTTP/2 429 Too Many Requests
+Content-Type: application/problem+json
+Retry-After: 4
+
+{
+  "type": "https://errors.example.invalid/rate-limit/gcra",
+  "title": "GCRA burst allowance exhausted",
+  "status": 429,
+  "detail": "TAT exceeds delay variation tolerance by 3.4 seconds.",
+  "instance": "/v2/orders/9f3c2a1b"
+}</code></pre>
+        </div>
+        <aside class="bm-col-note">
+          <p class="bm-note-head">NOTE 3.1 · WIRE COMPAT</p>
+          <p class="bm-note-text">
+            Never reuse or renumber a Protobuf field tag. Removing a field requires both
+            <code>reserved &lt;tag&gt;</code> and <code>reserved "&lt;name&gt;"</code> to stop
+            silent deserialization corruption. For signed integers with negative values, use
+            <code>sint32</code>/<code>sint64</code> zigzag encoding
+            (<code>(n &lt;&lt; 1) ^ (n &gt;&gt; 31)</code>) so small negative numbers avoid
+            10-byte varints.
+          </p>
+          <p class="bm-note-head">NOTE 3.2 · CRP FRAME BUDGET</p>
+          <p class="bm-note-text">
+            Client UI rendering stays smooth only when critical rendering path (CRP) work finishes
+            inside <code>16.6 ms</code> at 60 Hz or <code>8.3 ms</code> at 120 Hz. URI examples use
+            RFC 2606 <code>.invalid</code> and RFC 5737 <code>198.51.100.0/24</code> ranges only.
+          </p>
+        </aside>
+      </section>
+
+      <section id="sec-fsm" class="bm-section bm-grid">
+        <div class="bm-col-main">
+          <div class="bm-sec-head">
+            <span class="bm-sec-tag">04</span>
+            <h2>GCRA Rate Limiting &amp; Saga Compensation FSM</h2>
+          </div>
+          <p>
+            Fixed-window counters permit a 2x burst right across minute boundaries. The Generic Cell
+            Rate Algorithm (GCRA) tracks a single Theoretical Arrival Time (<code>tat</code>) scalar
+            per key: <code>new_tat = max(tat, now) + T/R</code>, permitting traffic when
+            <code>new_tat - now &lt;= tau + T/R</code> where burst tolerance is
+            <code>tau = (B - 1) * T/R</code>. Distributed mutations pair idempotency keys (bounded
+            by an explicit retention TTL longer than max client retry horizon) with an explicit
+            Saga finite-state machine whose compensations are safe to replay.
+          </p>
+          <div class="bm-table-wrap">
+            <table class="bm-table">
+              <thead>
+                <tr>
+                  <th>State</th>
+                  <th>Forward Action</th>
+                  <th>Failure Trigger</th>
+                  <th>Compensation Transition</th>
+                  <th>Idempotency Key</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>PENDING</code></td>
+                  <td>Validate &amp; persist intent</td>
+                  <td>Schema / quota fault</td>
+                  <td><code>ABORTED</code> (no side effect)</td>
+                  <td><code>order_id + v1</code></td>
+                </tr>
+                <tr>
+                  <td><code>RESERVED</code></td>
+                  <td>Hold stock row lease</td>
+                  <td>Payment declined</td>
+                  <td><code>RELEASE_INVENTORY -> ABORTED</code></td>
+                  <td><code>res_lease_id</code></td>
+                </tr>
+                <tr>
+                  <td><code>CHARGED</code></td>
+                  <td>Capture PSP auth</td>
+                  <td>Carrier API timeout</td>
+                  <td><code>REFUND_AUTH -> RELEASE_INVENTORY</code></td>
+                  <td><code>psp_tx_id</code></td>
+                </tr>
+                <tr>
+                  <td><code>SHIPPED</code></td>
+                  <td>Emit outbox label event</td>
+                  <td>Max retries exceeded</td>
+                  <td><code>DLQ_MANUAL_REVIEW</code> (alert)</td>
+                  <td><code>outbox_seq</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <aside class="bm-col-note">
+          <p class="bm-note-head">NOTE 4.1 · BACKWARD RECOVERY</p>
+          <p class="bm-note-text">
+            Compensations are semantic undos, not database rollbacks. Always persist the ledger
+            intent before emitting an external payment or shipping call, and reconcile via outbox.
+            Pair downstream calls with a Circuit Breaker whose <code>HALF_OPEN</code> state admits
+            bounded probe requests before closing again.
+          </p>
+        </aside>
+      </section>
+
+      <section id="sec-sim" class="bm-section bm-grid">
+        <div class="bm-col-main">
+          <div class="bm-sec-head">
+            <span class="bm-sec-tag">05</span>
+            <h2>Interactive Simulator: 3.14t Scaling &amp; Backoff Storms</h2>
+          </div>
+          <p>
+            Adjust worker threads and serial lock contention to model Amdahl scaling of GIL vs
+            free-threaded Python 3.14t. Simultaneously stress-test a herd of retrying clients under
+            synchronized exponential backoff versus jittered strategies.
+          </p>
+
+          <div class="bm-controls" role="group" aria-label="Simulator parameters">
+            <label class="bm-ctrl">
+              <span>Worker Threads <strong id="bm-val-threads">8</strong></span>
+              <input id="bm-in-threads" type="range" min="1" max="16" step="1" value="8">
+            </label>
+            <label class="bm-ctrl">
+              <span>Serial / Lock Fraction <strong id="bm-val-serial">10%</strong></span>
+              <input id="bm-in-serial" type="range" min="0" max="40" step="2" value="10">
+            </label>
+            <label class="bm-ctrl">
+              <span>3.14t 1-Thread Overhead <strong id="bm-val-overhead">5%</strong></span>
+              <input id="bm-in-overhead" type="range" min="1" max="8" step="1" value="5">
+            </label>
+            <label class="bm-ctrl">
+              <span>Retry Herd Clients <strong id="bm-val-clients">100</strong></span>
+              <input id="bm-in-clients" type="range" min="20" max="200" step="10" value="100">
+            </label>
+            <label class="bm-ctrl">
+              <span>Base Delay (ms) <strong id="bm-val-base">100</strong></span>
+              <input id="bm-in-base" type="range" min="50" max="400" step="50" value="100">
+            </label>
+            <label class="bm-ctrl">
+              <span>Backoff Strategy</span>
+              <select id="bm-in-strategy">
+                <option value="full" selected>Full Jitter: rand(0, min(cap, base * 2^a))</option>
+                <option value="equal">Equal Jitter: cap/2 + rand(0, cap/2)</option>
+                <option value="decorrelated">Decorrelated: rand(base, prev * 3)</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="bm-sim-actions">
+            <button id="bm-btn-reseed" type="button" class="bm-btn-secondary">Re-seed retry storm</button>
+            <span class="bm-sim-badge" id="bm-sim-verdict">Speedup: --</span>
+          </div>
+
+          <div class="bm-canvas-grid">
+            <figure class="bm-canvas-card">
+              <figcaption class="bm-figcap">FIG 5.1 · CPU-Bound Thread Scaling (GIL vs 3.14t)</figcaption>
+              <canvas id="bm-canvas-scaling" width="600" height="280"></canvas>
+              <p class="bm-readout" id="bm-readout-scaling"></p>
+            </figure>
+            <figure class="bm-canvas-card">
+              <figcaption class="bm-figcap">FIG 5.2 · Retry Storm Arrival Rate (Sync vs Jitter)</figcaption>
+              <canvas id="bm-canvas-backoff" width="600" height="280"></canvas>
+              <p class="bm-readout" id="bm-readout-backoff"></p>
+            </figure>
+          </div>
+        </div>
+        <aside class="bm-col-note">
+          <p class="bm-note-head">FIG 5.0 · EQUATIONS</p>
+          <p class="bm-note-text">
+            Amdahl speedup: <code>1 / (s + (1 - s) / n)</code> divided by single-thread overhead
+            <code>(1 + o)</code>. Full jitter reduces peak retry wave height by spreading failed
+            clients uniformly inside <code>[0, min(cap, base * 2^attempt)]</code>.
+          </p>
+        </aside>
+      </section>
+
+      <section id="sec-inquiry" class="bm-section bm-grid">
+        <div class="bm-col-main">
+          <div class="bm-sec-head">
+            <span class="bm-sec-tag">06</span>
+            <h2>Systems Architecture &amp; Runtime Tuning Inquiry</h2>
+          </div>
+          <p>
+            Commission a fixed-scope review covering Python 3.14t migrations, WASI plugin isolation,
+            CycloneDX CRA readiness, or gRPC / Saga resilience audits under Mutual NDA.
+          </p>
+          <form id="bm-contact-form" class="bm-form" method="post" action="/api/contact" novalidate>
+            <input type="hidden" name="concept" value="Software · Systems &amp; Runtime">
+            <div class="bm-hp" aria-hidden="true">
+              <label for="bm-website">Website</label>
+              <input id="bm-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <div class="bm-form-row">
+              <label class="bm-field" for="bm-name">
+                <span>Name</span>
+                <input id="bm-name" name="name" type="text" required minlength="2" maxlength="100" autocomplete="name" placeholder="Alex Mercer">
+                <span class="bm-err">Enter at least 2 characters.</span>
+              </label>
+              <label class="bm-field" for="bm-email">
+                <span>Work Email</span>
+                <input id="bm-email" name="email" type="email" required maxlength="160" autocomplete="email" placeholder="alex@example.invalid">
+                <span class="bm-err">Enter a valid email address.</span>
+              </label>
+            </div>
+            <label class="bm-field" for="bm-message">
+              <span>System Context &amp; Bottleneck</span>
+              <textarea id="bm-message" name="message" rows="5" required minlength="15" maxlength="3000" placeholder="Runtime version, p99 latency symptom, C-extension constraints, or target CRA compliance date..."></textarea>
+              <span class="bm-err">Describe your system in at least 15 characters.</span>
+            </label>
+            <div class="bm-form-foot">
+              <button class="bm-btn-primary" type="submit">Transmit Inquiry</button>
+              <a class="bm-fallback-link" href="mailto:contact@originzero.art?subject=Software%20Systems%20%26%20Runtime%20Inquiry">Direct mailto fallback</a>
+            </div>
+            <p id="bm-form-status" class="bm-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+        <aside class="bm-col-note">
+          <p class="bm-note-head">NOTE 6.1 · ENGAGEMENT</p>
+          <p class="bm-note-text">
+            Direct responses go to the supplied address only. No tracking pixels, no third-party
+            analytics, and zero client-side storage. Prefer PGP or direct email at
+            <code>contact@originzero.art</code>.
+          </p>
+        </aside>
+      </section>
+
+      <footer class="bm-footer">
+        <a href="https://originzero.art/" class="bm-footer-back">&lt;- Return to originZero.Art</a>
+        <span>L7 Systems Software · Concept Monograph · Pure Static CSP</span>
+        <span>Art concept manual (100% AI-generated notes); confirm against upstream release docs. No liability assumed.</span>
+</footer>
+    </main>
+  </div>
+  <noscript>
+    <p class="bm-noscript">JavaScript is disabled. The interactive simulator requires scripting; technical documentation remains available and inquiries route to contact@originzero.art.</p>
+  </noscript>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hardware · Silicon &amp; Optics | originZero.Art</title>
+  <meta name="description" content="Photolithography wafer sheet covering 64-byte MESI cache lines, NUMA cross-socket latency, HBM3e bandwidth, PCIe Gen6 PAM4 / CXL 3.0 coherent pooling, 800G PAM4 optical loss budgets with RS(544,514) KP4 FEC, SDC, and PTPv2 asymmetry.">
+  <link rel="canonical" href="https://originzero.art/work/hardware/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preload" href="/fonts/playfair-display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body class="hw-wafer">
+  <a class="hw-skip" href="#hw-bench">Skip to optical budget bench</a>
+
+  <header class="hw-ribbon">
+    <div class="hw-ribbon-in">
+      <a class="hw-back" href="https://originzero.art/">
+        <span class="hw-sigil" aria-hidden="true">2&#x2070;</span>
+        <span>originZero.Art</span>
+      </a>
+      <span class="hw-mask-id">MASK L1 · DIE-TO-OPTICS · 800G PAM4</span>
+      <nav class="hw-nav" aria-label="Sheet navigation">
+        <a href="#hw-xsec">Cross-Section</a>
+        <a href="#hw-bench">Optical Budget</a>
+        <a href="#hw-stair">Latency Staircase</a>
+        <a href="#hw-brief">Brief</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <noscript>
+      <p class="hw-container">Interactive optical budget solver and latency staircase require JavaScript. For direct inquiries, email <a href="mailto:contact@originzero.art">contact@originzero.art</a>.</p>
+    </noscript>
+    <section class="hw-hero">
+      <div class="hw-container hw-hero-split">
+        <div>
+          <p class="hw-kicker">L1 SILICON PHYSICS · PHOTONICS · COHERENT MEMORY</p>
+          <h1 class="hw-display">Every Nanosecond Costs Copper and Light</h1>
+          <p class="hw-lede">
+            Software architecture eventually collides with physics: 64-byte cache-line ping-pong, cross-socket NUMA hops, CXL 3.0 switching cliffs, silent data corruption, and decibel margins across 800G PAM4 single-mode fiber.
+          </p>
+        </div>
+        <div class="hw-wafer-plate" aria-label="Lithography reference values">
+          <div class="hw-plate-row"><span>Cache Line</span><strong>64 B (MESI)</strong></div>
+          <div class="hw-plate-row"><span>PAM4 Lane Rate</span><strong>106.25 Gbps</strong></div>
+          <div class="hw-plate-row"><span>KP4 FEC Codeword</span><strong>RS(544,514)</strong></div>
+          <div class="hw-plate-row"><span>Fiber Delay Rate</span><strong>~4.90 ns / m (n=1.468)</strong></div>
+          <div class="hw-plate-row"><span>CXL 3.0 Link</span><strong>64 GT/s PAM4</strong></div>
+        </div>
+      </div>
+
+      <div class="hw-container">
+        <figure class="hw-hero-plate">
+          <div class="hw-plate-bay">
+            <img
+              class="hw-hero-img"
+              src="assets/hero.jpg"
+              alt="Copper-gold photolithography silicon wafer beside a crystal optical prism casting spectral caustics on dark slate"
+              width="1200"
+              height="675"
+              decoding="async"
+              fetchpriority="high"
+            >
+            <span class="hw-reticle hw-ret-tl" aria-hidden="true"></span>
+            <span class="hw-reticle hw-ret-tr" aria-hidden="true"></span>
+            <span class="hw-reticle hw-ret-bl" aria-hidden="true"></span>
+            <span class="hw-reticle hw-ret-br" aria-hidden="true"></span>
+          </div>
+          <figcaption class="hw-plate-cap">
+            <span class="hw-cap-tag">RETICLE L1 // DIE-TO-OPTICS PHOTONICS</span>
+            <span class="hw-cap-desc">Copper-gold CMOS interconnect meets 1310 nm optical dispersion across OS2 single-mode fiber.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="hw-xsec" class="hw-band-xsec" aria-labelledby="hw-xsec-h">
+      <div class="hw-container">
+        <p class="hw-kicker">HORIZONTAL DIE-TO-OPTICS CROSS-SECTION</p>
+        <h2 id="hw-xsec-h" class="hw-h2">Five Physical Domains from Register File to SMF</h2>
+
+        <div class="hw-strip">
+          <article class="hw-die">
+            <div class="hw-die-top">
+              <span class="hw-die-num">ZONE 01 · ON-DIE</span>
+              <button type="button" class="hw-die-btn" aria-pressed="false" aria-label="Toggle 3D tilt inspection for Zone 01">Tilt</button>
+            </div>
+            <h3>64 B Cache Lines &amp; MESI</h3>
+            <p>When two cores write unrelated counters inside one 64-byte line, cache coherence forces Modified-to-Invalid invalidation cycles across interconnects. Pad hot per-thread fields with <code>alignas(64)</code>.</p>
+          </article>
+
+          <article class="hw-die">
+            <div class="hw-die-top">
+              <span class="hw-die-num">ZONE 02 · PACKAGE</span>
+              <button type="button" class="hw-die-btn" aria-pressed="false" aria-label="Toggle 3D tilt inspection for Zone 02">Tilt</button>
+            </div>
+            <h3>HBM3e &amp; Inter-Socket NUMA</h3>
+            <p>GPU HBM3e stacks deliver 1.2 TB/s per stack (up to 8 TB/s aggregate per accelerator) over wide 1024-bit interposers. On dual-socket CPUs, remote NUMA DRAM hits 1.7x-2.0x local DDR5 latency.</p>
+          </article>
+
+          <article class="hw-die">
+            <div class="hw-die-top">
+              <span class="hw-die-num">ZONE 03 · RACK BUS</span>
+              <button type="button" class="hw-die-btn" aria-pressed="false" aria-label="Toggle 3D tilt inspection for Zone 03">Tilt</button>
+            </div>
+            <h3>PCIe Gen6 &amp; CXL 3.0</h3>
+            <p>CXL 3.0 over PCIe Gen6 PAM4 FLITs pools coherent memory across blades. Convenience carries a cliff: 170-260 ns per load through a CXL switch, ~3x local DRAM latency.</p>
+          </article>
+
+          <article class="hw-die">
+            <div class="hw-die-top">
+              <span class="hw-die-num">ZONE 04 · TRANSCEIVER</span>
+              <button type="button" class="hw-die-btn" aria-pressed="false" aria-label="Toggle 3D tilt inspection for Zone 04">Tilt</button>
+            </div>
+            <h3>800G PAM4 &amp; RS(544,514)</h3>
+            <p>Eight 106.25 Gbps PAM4 lanes (53.125 GBaud) encode two bits per symbol at reduced SNR. KP4 RS(544,514) corrects up to 15 10-bit symbol errors per codeword, driving pre-FEC 2.4e-4 below 1e-12.</p>
+          </article>
+
+          <article class="hw-die">
+            <div class="hw-die-top">
+              <span class="hw-die-num">ZONE 05 · INTEGRITY</span>
+              <button type="button" class="hw-die-btn" aria-pressed="false" aria-label="Toggle 3D tilt inspection for Zone 05">Tilt</button>
+            </div>
+            <h3>SDC &amp; PTPv2 Asymmetry</h3>
+            <p>ECC corrects routine bit flips, yet aging silicon still leaks Silent Data Corruption (SDC): guard storage pipelines with end-to-end CRC32C. For PTPv2, a 200 m Tx/Rx fiber mismatch introduces ~490 ns error.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="hw-bench" class="hw-container hw-section" aria-labelledby="hw-bench-h">
+      <div class="hw-bench-grid">
+        <div class="hw-card-dark">
+          <p class="hw-kicker">INTERACTIVE PHOTONICS SOLVER</p>
+          <h2 id="hw-bench-h" class="hw-h2">800G PAM4 Optical Link Loss Budget</h2>
+          <p class="hw-copy">Adjust OS2 single-mode fiber distance, fusion splices, mated LC/MPO connector pairs, and transceiver class to compute dB insertion loss against IEEE 802.3df channel margin.</p>
+
+          <div class="hw-controls">
+            <label class="hw-ctrl">
+              <span>Transceiver Class (OS2 Single-Mode)</span>
+              <select id="hw-optic-class">
+                <option value="dr8">800G-DR8 (500 m · 3.0 dB max)</option>
+                <option value="fr4" selected>800G-2xFR4 / DR8+ (2 km · 4.0 dB max)</option>
+                <option value="lr4">800G-2xLR4 (10 km · 6.3 dB max)</option>
+                <option value="zr">800G-ZR Coherent DWDM (80 km · 22.0 dB span)</option>
+              </select>
+            </label>
+
+            <label class="hw-ctrl">
+              <span class="hw-ctrl-row">Fiber length (km) <output id="hw-val-km" for="hw-in-km">2.0 km</output></span>
+              <input id="hw-in-km" type="range" min="0.1" max="80" step="0.1" value="2.0">
+            </label>
+
+            <label class="hw-ctrl">
+              <span class="hw-ctrl-row">Fusion splices (0.10 dB each) <output id="hw-val-sp" for="hw-in-sp">4</output></span>
+              <input id="hw-in-sp" type="range" min="0" max="24" step="1" value="4">
+            </label>
+
+            <label class="hw-ctrl">
+              <span class="hw-ctrl-row">Mated connector pairs (0.50 dB each) <output id="hw-val-cn" for="hw-in-cn">4</output></span>
+              <input id="hw-in-cn" type="range" min="0" max="12" step="1" value="4">
+            </label>
+
+            <label class="hw-toggle-row">
+              <input id="hw-in-wc" type="checkbox" checked>
+              <span id="hw-wc-label">Use worst-case 1310 nm O-band attenuation (0.40 dB/km vs 0.35 dB/km typical)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="hw-card-readout" aria-live="polite">
+          <div class="hw-verdict-banner" id="hw-budget-banner">
+            <span class="hw-b-label">LINK STATUS</span>
+            <strong id="hw-budget-status">PASS</strong>
+          </div>
+
+          <dl class="hw-loss-grid">
+            <div><dt>Fiber Loss</dt><dd id="hw-loss-fiber">0.80 dB</dd></div>
+            <div><dt>Splice Loss</dt><dd id="hw-loss-splice">0.40 dB</dd></div>
+            <div><dt>Connector Loss</dt><dd id="hw-loss-conn">2.00 dB</dd></div>
+            <div><dt>Total Insertion Loss</dt><dd id="hw-loss-total">3.20 dB</dd></div>
+            <div><dt>Spec Max Budget</dt><dd id="hw-loss-spec">4.00 dB</dd></div>
+            <div><dt>Remaining Margin</dt><dd id="hw-loss-margin">+0.80 dB</dd></div>
+          </dl>
+
+          <svg id="hw-loss-svg" class="hw-svg" viewBox="0 0 540 88" role="img" aria-labelledby="hw-lsvg-t hw-lsvg-d">
+            <title id="hw-lsvg-t">800G Optical Link Insertion Loss Gauge</title>
+            <desc id="hw-lsvg-d">Stacked horizontal bar comparing fiber, splice, and connector loss in dB against transceiver spec budget.</desc>
+          </svg>
+
+          <p id="hw-budget-note" class="hw-note">Marginal headroom: under 1.0 dB aging reserve. Reduce patch-panel hops or step up to 800G-2xLR4.</p>
+          <p class="hw-mini-meta">Passive IL only: full link budgets also track launch/Rx power (dBm), connector aging, and TDECQ penalty. KP4 FEC RS(544,514) absorbs transient noise up to pre-FEC BER 2.4e-4, yet cannot recover a depleted optical launch margin.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="hw-stair" class="hw-band-stair" aria-labelledby="hw-stair-h">
+      <div class="hw-container">
+        <div class="hw-stair-head">
+          <div>
+            <p class="hw-kicker">LOGARITHMIC ACCESS STAIRCASE</p>
+            <h2 id="hw-stair-h" class="hw-h2">Memory Hierarchy: Latency vs Practical Bandwidth</h2>
+            <p class="hw-copy">Select a tier to inspect physical transport, typical access time, and sustainable throughput.</p>
+          </div>
+          <div class="hw-tier-tabs" role="group" aria-label="Scale mode">
+            <button type="button" id="hw-btn-lat" class="hw-tab hw-tab-on" aria-pressed="true">Latency (ns, log)</button>
+            <button type="button" id="hw-btn-bw" class="hw-tab" aria-pressed="false">Bandwidth (GB/s)</button>
+          </div>
+        </div>
+
+        <div id="hw-bars" class="hw-bars" aria-live="polite"></div>
+
+        <div id="hw-tier-detail" class="hw-detail-strip" aria-live="polite">
+          <strong id="hw-td-name">L1d Cache</strong>
+          <span id="hw-td-meta">~1.0 ns (4 cycles @ 4 GHz) · ~256 GB/s per core · 64 B MESI coherent line</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="hw-brief" class="hw-container hw-section" aria-labelledby="hw-brief-h">
+      <div class="hw-contact-split">
+        <div>
+          <p class="hw-kicker">CAPACITY &amp; SILICON BRIEF</p>
+          <h2 id="hw-brief-h" class="hw-h2">Hardware, Optical Fabric &amp; Capacity Modeling</h2>
+          <p class="hw-copy">Engage for CXL 3.0 tiering benchmarks, 800G optical plant validation, NUMA/cache-line profiling, or fleet SDC checksum audits.</p>
+          <p class="hw-direct">Fallback: <a href="mailto:contact@originzero.art">contact@originzero.art</a></p>
+        </div>
+
+        <form id="hw-contact-form" class="hw-form" method="post" action="/api/contact" novalidate>
+          <div class="hw-honeypot" aria-hidden="true">
+            <label for="hw-website">Leave empty</label>
+            <input id="hw-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="hw-fgroup">
+            <label for="hw-name">Full name</label>
+            <input id="hw-name" name="name" type="text" required minlength="2" maxlength="120" autocomplete="name" placeholder="Morgan Hayes">
+          </div>
+
+          <div class="hw-fgroup">
+            <label for="hw-email">Work email</label>
+            <input id="hw-email" name="email" type="email" required maxlength="180" autocomplete="email" placeholder="morgan@example.org">
+          </div>
+
+          <div class="hw-fgroup">
+            <label for="hw-msg">Hardware &amp; optics scope</label>
+            <textarea id="hw-msg" name="message" rows="4" required minlength="12" maxlength="3000" placeholder="Transceiver class, fiber plant distance, NUMA/CXL memory footprint, or PTPv2 timing budget..."></textarea>
+          </div>
+
+          <button type="submit" class="hw-submit">Submit Hardware Brief</button>
+          <p id="hw-form-status" class="hw-status" aria-live="polite" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="hw-footer">
+    <div class="hw-ribbon-in">
+      <span>originZero.Art · Hardware · Silicon &amp; Optics</span>
+      <a href="https://originzero.art/">Return to originZero.Art</a>
+    </div>
+    <span>Art concept sheet (100% AI-generated summaries); confirm vendor optical datasheets. No liability assumed.</span>
+</footer>
+</body>
+</html>

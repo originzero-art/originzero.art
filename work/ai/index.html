@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agentic AI &amp; Context Engineering Lab | originZero.Art</title>
+  <meta name="description" content="Phosphor Neural Lab workbench exploring AAIF governance, stateless FastMCP with OAuth 2.1, MCP Apps iframe sandboxing, A2A Agent Cards, KV-cache prefix caching, and OTel GenAI telemetry.">
+  <link rel="canonical" href="https://originzero.art/work/ai/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="nl-body">
+  <div class="nl-bench-shell">
+    <aside class="nl-rail-toc" aria-label="Workbench navigation">
+      <div class="nl-rail-top">
+        <a class="nl-origin-pill" href="https://originzero.art/">&lt;- originZero.Art</a>
+        <div class="nl-node-sig">
+          <span class="nl-sig-dot" aria-hidden="true"></span>
+          <span>L8 · NEURAL LAB</span>
+        </div>
+      </div>
+
+      <div class="nl-rail-brand">
+        <p class="nl-rail-kicker">AGENTIC RUNTIME SPEC · 2026-2027</p>
+        <h1 class="nl-rail-title">Context &amp; KV-Cache Workbench</h1>
+        <p class="nl-rail-sub">Deterministic protocols, prefix-aligned memory budgets, and verifiable multi-agent handoffs.</p>
+      </div>
+
+      <nav class="nl-rail-links" aria-label="Lab modules">
+        <a href="#nl-budgeter"><span>01</span> KV-Cache Budgeter</a>
+        <a href="#nl-protocols"><span>02</span> AAIF, MCP &amp; A2A</a>
+        <a href="#nl-levers"><span>03</span> 4 Context Levers</a>
+        <a href="#nl-roofline"><span>04</span> Attention &amp; OTel</a>
+        <a href="#nl-uplink"><span>05</span> Lab Inquiry</a>
+      </nav>
+
+      <div class="nl-rail-telemetry">
+        <div class="nl-tel-pair">
+          <span class="nl-tel-key">PREFIX FLOOR</span>
+          <span class="nl-tel-val">&gt;= 4,096 tok</span>
+        </div>
+        <div class="nl-tel-pair">
+          <span class="nl-tel-key">AUTH PROFILE</span>
+          <span class="nl-tel-val">OAuth 2.1 + PKCE</span>
+        </div>
+        <div class="nl-tel-pair">
+          <span class="nl-tel-key">UI SANDBOX</span>
+          <span class="nl-tel-val">ui:// iframe</span>
+        </div>
+        <div class="nl-tel-pair">
+          <span class="nl-tel-key">LAB PREFIX</span>
+          <span class="nl-tel-val">198.51.100.0/24</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="nl-canvas-deck">
+      <header class="nl-hud-strip">
+        <div class="nl-hud-item">
+          <span class="nl-hud-label">ARCHIVE</span>
+          <a class="nl-hud-home" href="https://originzero.art/">&larr; originZero.Art</a>
+        </div>
+        <div class="nl-hud-item">
+          <span class="nl-hud-label">FOUNDATION</span>
+          <strong>Linux Foundation AAIF</strong>
+        </div>
+        <div class="nl-hud-item">
+          <span class="nl-hud-label">TRANSPORT</span>
+          <strong>Stateless FastMCP + A2A</strong>
+        </div>
+        <div class="nl-hud-item">
+          <span class="nl-hud-label">TELEMETRY</span>
+          <strong>OTel GenAI SemConv</strong>
+        </div>
+        <div class="nl-hud-item">
+          <span class="nl-hud-label">BUDGET RULE</span>
+          <strong>Static-Before-Dynamic</strong>
+        </div>
+      </header>
+
+      <section class="nl-overview-grid" aria-label="Lab overview and 3D attention constellation">
+        <figure class="nl-prism-figure">
+          <div class="nl-prism-frame">
+            <img class="nl-prism-img" src="assets/hero.jpg" alt="Faceted crystal prism suspended in obsidian space containing a glowing neural lattice with mint-teal and subtle gold refraction rays." width="1200" height="675" loading="eager" fetchpriority="high" decoding="async">
+          </div>
+          <figcaption class="nl-prism-caption">
+            <span class="nl-prism-tag">FIG 00 · NEURAL PRISM</span>
+            <span>Static KV prefix lattice locked inside crystalline geometry; dynamic turns refract outward without invalidating cached blocks.</span>
+          </figcaption>
+        </figure>
+
+        <div class="nl-constellation-card">
+          <div class="nl-const-bar">
+            <div>
+              <span class="nl-const-kicker">LIVE 3D TOPOLOGY · TOKEN ATTENTION</span>
+              <span id="nl-const-stats" class="nl-const-stats">Prefix 8,192 · Suffix 25,200</span>
+            </div>
+            <button id="nl-const-toggle" type="button" class="nl-const-btn" aria-pressed="false">Pause 3D</button>
+          </div>
+          <div class="nl-const-stage">
+            <canvas id="nl-constellation-canvas" width="560" height="315" tabindex="0" role="img" aria-label="Interactive 3D rotating token-attention constellation. Mint-teal core represents static cached prefix tokens connected to gold dynamic suffix tokens. Drag or use arrow keys to orbit."></canvas>
+          </div>
+          <div class="nl-const-foot">
+            <span class="nl-const-key"><i class="nl-dot nl-dot-prefix"></i>Static Prefix</span>
+            <span class="nl-const-key"><i class="nl-dot nl-dot-suffix"></i>Dynamic Suffix</span>
+            <span class="nl-const-key"><i class="nl-dot nl-dot-rag"></i>RAG Links</span>
+            <span class="nl-const-hint">Drag or arrows to orbit</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="nl-budgeter" class="nl-panel nl-kv-stage">
+        <div class="nl-panel-head">
+          <span class="nl-idx">MODULE 01</span>
+          <h2>Context Window &amp; KV-Cache Prefix-Hit Budgeter</h2>
+          <p>Model how prompt layout, compaction, and prefix reuse shift Time-To-First-Token (TTFT) latency and prefill cost across a 128,000-token context window.</p>
+        </div>
+
+        <div class="nl-split-sim">
+          <div class="nl-ctrl-stack">
+            <div class="nl-slider-box">
+              <div class="nl-slider-top">
+                <label for="nl-static">Static Prefix Tokens (system + tools + schema)</label>
+                <output id="nl-static-val" for="nl-static">8,192</output>
+              </div>
+              <input id="nl-static" type="range" min="1024" max="32768" step="512" value="8192">
+              <p id="nl-floor-badge" class="nl-floor-badge" data-state="ok">Threshold met: &gt;= 4,096 tokens eligible for KV prefix cache.</p>
+            </div>
+
+            <div class="nl-slider-box">
+              <div class="nl-slider-top">
+                <label for="nl-history">Dynamic Turn History (raw uncompacted)</label>
+                <output id="nl-history-val" for="nl-history">24,000</output>
+              </div>
+              <input id="nl-history" type="range" min="2000" max="80000" step="1000" value="24000">
+            </div>
+
+            <div class="nl-slider-box">
+              <div class="nl-slider-top">
+                <label for="nl-rag">Retrieved RAG &amp; Tool Outputs</label>
+                <output id="nl-rag-val" for="nl-rag">12,000</output>
+              </div>
+              <input id="nl-rag" type="range" min="0" max="40000" step="1000" value="12000">
+            </div>
+
+            <div class="nl-slider-box">
+              <div class="nl-slider-top">
+                <label for="nl-compact">History Compaction Ratio (% retained)</label>
+                <output id="nl-compact-val" for="nl-compact">55%</output>
+              </div>
+              <input id="nl-compact" type="range" min="15" max="100" step="5" value="55">
+            </div>
+
+            <div class="nl-slider-box">
+              <div class="nl-slider-top">
+                <label for="nl-hitrate">KV-Cache Prefix Hit Rate</label>
+                <output id="nl-hitrate-val" for="nl-hitrate">85%</output>
+              </div>
+              <input id="nl-hitrate" type="range" min="0" max="98" step="2" value="85">
+            </div>
+          </div>
+
+          <div class="nl-canvas-card">
+            <div class="nl-canvas-top">
+              <span class="nl-canvas-label">LIVE TOKEN ALLOCATION BAR (128K WINDOW)</span>
+              <span id="nl-window-pct" class="nl-window-pct">26.1%</span>
+            </div>
+            <div class="nl-canvas-frame">
+              <canvas id="nl-kv-canvas" width="640" height="170" role="img" aria-label="Stacked horizontal bar showing static prefix, compacted history, tool outputs, and free context headroom"></canvas>
+            </div>
+            <div class="nl-legend" aria-label="128K allocation bar legend">
+              <span class="nl-legend-chip"><i class="nl-sw nl-sw-prefix"></i>Static Prefix</span>
+              <span class="nl-legend-chip"><i class="nl-sw nl-sw-hist"></i>Compacted History</span>
+              <span class="nl-legend-chip"><i class="nl-sw nl-sw-rag"></i>RAG / Tool</span>
+            </div>
+
+            <dl class="nl-est-grid" aria-live="polite" aria-atomic="true">
+              <div class="nl-est-cell">
+                <dt>Effective Input</dt>
+                <dd id="nl-out-tokens">33,392 tok</dd>
+              </div>
+              <div class="nl-est-cell">
+                <dt>Est. TTFT</dt>
+                <dd id="nl-out-ttft">419 ms</dd>
+              </div>
+              <div class="nl-est-cell">
+                <dt>Cost / 1K Calls</dt>
+                <dd id="nl-out-cost">$54.60</dd>
+              </div>
+              <div class="nl-est-cell">
+                <dt>Cache Savings</dt>
+                <dd id="nl-out-saved">-$12.19</dd>
+              </div>
+            </dl>
+            <p id="nl-out-note" class="nl-est-note">Static prefix stays byte-stable ahead of dynamic turns to maximize RadixAttention tree hits.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="nl-protocols" class="nl-panel">
+        <div class="nl-panel-head">
+          <span class="nl-idx">MODULE 02</span>
+          <h2>AAIF Open Protocol Suite: FastMCP, OAuth 2.1, MCP Apps &amp; A2A</h2>
+          <p>Neutral multi-vendor protocol boundaries eliminate brittle glue code between models, deterministic tools, UI surfaces, and peer agents.</p>
+        </div>
+
+        <div class="nl-proto-grid">
+          <article class="nl-proto-card">
+            <span class="nl-tag">GOVERNANCE</span>
+            <h3>Agentic AI Foundation (AAIF)</h3>
+            <p>Hosted under the Linux Foundation to maintain open, vendor-neutral specifications across MCP, <code>AGENTS.md</code> project contracts, and portable agent runtimes without single-vendor lock-in.</p>
+          </article>
+
+          <article class="nl-proto-card">
+            <span class="nl-tag">TOOLS &amp; AUTH</span>
+            <h3>Stateless FastMCP + OAuth 2.1</h3>
+            <p>High-throughput tool servers avoid sticky session state. Every non-human agent call authenticates via OAuth 2.1 with mandatory PKCE, scoped audiences, and short-lived bearer tokens rather than static API keys.</p>
+          </article>
+
+          <article class="nl-proto-card">
+            <span class="nl-tag">UI ISOLATION</span>
+            <h3>MCP Apps Sandboxed Iframes</h3>
+            <p>Servers emit interactive <code>ui://</code> resources rendered inside isolated sandboxed iframes. Parent DOM, cookies, and storage stay sealed off; host communication traverses a strict JSON-RPC <code>postMessage</code> bridge.</p>
+          </article>
+
+          <article class="nl-proto-card">
+            <span class="nl-tag">PEER DELEGATION</span>
+            <h3>A2A Agent Cards &amp; HITL Gates</h3>
+            <p>While MCP connects an agent to tools, Agent-to-Agent (A2A) delegates tasks between opaque peers via signed Agent Cards. Policy-as-code intercepts destructive capabilities and pauses execution for human-in-the-loop sign-off.</p>
+          </article>
+        </div>
+        <div class="nl-invariant-strip">
+          <p><strong>MCP/A2A Threat Mitigations:</strong> Pin server digests, verify signed Agent Cards, reject confused-deputy token passthrough via strict OAuth 2.1 audiences, and isolate untrusted tool output before prompt assembly.</p>
+          <p><strong>Eval Split Invariants:</strong> Freeze golden holdout tasks outside training and prompt-tuning loops, deduplicate near-identical prompts across train/eval splits, and gate releases on deterministic rubric assertions.</p>
+        </div>
+      </section>
+
+      <section id="nl-levers" class="nl-panel">
+        <div class="nl-panel-head">
+          <span class="nl-idx">MODULE 03</span>
+          <h2>The Four Levers of Context Engineering</h2>
+          <p>Context windows degrade through distraction and attention dilution long before hitting raw token ceilings. Apply four deliberate memory operations.</p>
+        </div>
+
+        <div class="nl-lever-matrix">
+          <article class="nl-lever">
+            <span class="nl-lever-num">L1</span>
+            <h3>Write</h3>
+            <p>Persist plans, tool transcripts, and invariants outside the prompt window into scratchpads or structured state stores so intermediate reasoning never crowds live instructions.</p>
+          </article>
+          <article class="nl-lever">
+            <span class="nl-lever-num">L2</span>
+            <h3>Select</h3>
+            <p>Retrieve strictly relevant AST slices, runbook sections, or typed records using hybrid lexical and vector filters instead of dumping entire repositories into prefill.</p>
+          </article>
+          <article class="nl-lever">
+            <span class="nl-lever-num">L3</span>
+            <h3>Compress</h3>
+            <p>Compact completed turns into evidence-preserving summaries while keeping citations, identifiers, and error traces verbatim. Measure recall drop after every compaction rule.</p>
+          </article>
+          <article class="nl-lever">
+            <span class="nl-lever-num">L4</span>
+            <h3>Isolate</h3>
+            <p>Partition noisy exploration, web reading, or untrusted parsing into subagent sandboxes that return strictly validated JSON summaries back to the orchestrator context.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="nl-roofline" class="nl-panel">
+        <div class="nl-panel-head">
+          <span class="nl-idx">MODULE 04</span>
+          <h2>Roofline Economics, PagedAttention, RadixAttention &amp; OTel GenAI</h2>
+        </div>
+
+        <div class="nl-arch-split">
+          <div class="nl-arch-copy">
+            <p><strong>Prefill vs. Decode Roofline:</strong> Prefill saturates GPU tensor compute (compute-bound FLOPs), whereas single-token decode repeatedly streams KV-cache weights from HBM (memory-bandwidth bound). Keeping static system prompts and tool definitions ahead of dynamic turns skips prefix recompute once above the <code>&gt;= 4,096</code> token serving threshold, though uncached suffix prefill remains <code>O(S^2 + P*S)</code> in attention compute.</p>
+            <p><strong>KV-Cache VRAM Sizing:</strong> <code>2 * n_layers * n_kv_heads * head_dim * seq_len * batch * bytes_per_elem</code>. For a 70B GQA model (<code>80</code> layers, <code>8</code> KV heads, <code>128</code> head dim, <code>131,072</code> tokens, batch <code>1</code>, FP16 <code>2 B</code>), the KV cache consumes <strong>42.95 GB</strong> (<code>40.00 GiB</code>) before activations.</p>
+            <p><strong>PagedAttention &amp; RadixAttention:</strong> PagedAttention eliminates contiguous VRAM fragmentation by slicing KV tensors into fixed-size logical blocks. RadixAttention indexes shared prompt prefixes in an LRU radix tree so multi-turn conversations, few-shot rubrics, and parallel subagents reuse identical KV blocks safely.</p>
+            <p><strong>Zero-Surprise Observability:</strong> Instrument every span with OpenTelemetry GenAI semantic conventions so latency, cache hits, and token budgets reconcile cleanly across providers.</p>
+          </div>
+          <pre class="nl-code-box"><code>{
+  "span.name": "chat frontier-model",
+  "gen_ai.operation.name": "chat",
+  "gen_ai.provider.name": "gateway-internal",
+  "gen_ai.usage.input_tokens": 33392,
+  "gen_ai.usage.cache_read_tokens": 6963,
+  "gen_ai.usage.output_tokens": 412,
+  "network.peer.address": "198.51.100.14",
+  "oz.context.compaction_ratio": 0.55
+}</code></pre>
+        </div>
+      </section>
+
+      <section id="nl-uplink" class="nl-panel nl-uplink-panel">
+        <div class="nl-panel-head">
+          <span class="nl-idx">MODULE 05</span>
+          <h2>Agentic Architecture &amp; Evals Inquiry</h2>
+          <p>Request a technical review of your MCP server authentication, KV-cache prefix strategy, subagent isolation boundaries, or OpenTelemetry evaluation pipeline.</p>
+        </div>
+
+        <form id="nl-contact-form" class="nl-uplink-form" method="post" action="/api/contact" novalidate>
+          <input type="hidden" name="concept" value="AI · Agentic Systems">
+          <div class="nl-hp" aria-hidden="true">
+            <label for="nl-website">Do not complete</label>
+            <input id="nl-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="nl-form-pair">
+            <div class="nl-input-grp">
+              <label for="nl-name">Engineer / Lead Name</label>
+              <input id="nl-name" name="name" type="text" required minlength="2" maxlength="120" autocomplete="name" placeholder="Alex Rivera">
+              <span class="nl-field-msg">Minimum 2 characters required.</span>
+            </div>
+            <div class="nl-input-grp">
+              <label for="nl-email">Work Email</label>
+              <input id="nl-email" name="email" type="email" required maxlength="180" autocomplete="email" placeholder="alex@lab.example">
+              <span class="nl-field-msg">Enter a valid email address.</span>
+            </div>
+          </div>
+
+          <div class="nl-input-grp">
+            <label for="nl-message">System Topology &amp; Objectives</label>
+            <textarea id="nl-message" name="message" rows="4" required minlength="12" maxlength="2000" placeholder="Share current token volumes, MCP/A2A integration goals, target TTFT latency, or eval bottlenecks."></textarea>
+            <span class="nl-field-msg">Provide at least 12 characters of technical context.</span>
+          </div>
+
+          <div class="nl-uplink-actions">
+            <button id="nl-send-btn" class="nl-send-btn" type="submit">Transmit Lab Request</button>
+            <a class="nl-fallback-mail" href="mailto:contact@originzero.art?subject=Agentic%20AI%20Architecture%20Inquiry">mailto:contact@originzero.art</a>
+          </div>
+          <p id="nl-form-status" class="nl-form-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <footer class="nl-footer">
+        <span>originZero.Art · L8 Phosphor Neural Lab</span>
+        <a href="https://originzero.art/">Return to originZero.Art</a>
+        <span>Art concept lab (100% AI-generated formulas/copy); replace with verified runtime data. No liability assumed.</span>
+</footer>
+    </main>
+  </div>
+
+  <noscript>
+    <p class="nl-noscript">JavaScript is disabled. The interactive Canvas 2D budgeter requires scripting; technical notes remain available and inquiries route to contact@originzero.art.</p>
+  </noscript>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

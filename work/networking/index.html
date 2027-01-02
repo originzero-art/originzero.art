@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Networking · Protocols | originZero.Art</title>
+  <meta name="description" content="Marine drafting blueprint covering QUIC/HTTP3, Encrypted Client Hello (ECH), DNSSEC and RFC 8020 ENT, BGP RPKI ROV and ASPA, BBRv3/L4S DualQ, and WireGuard Noise_IKpsk2 MTU engineering.">
+  <link rel="canonical" href="https://originzero.art/work/networking/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preload" href="/fonts/syne.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body class="nw-body">
+  <a class="nw-skip" href="#nw-main">Skip to protocol blueprint</a>
+
+  <header class="nw-masthead">
+    <div class="nw-masthead-inner">
+      <a class="nw-return" href="https://originzero.art/">
+        <span class="nw-return-arrow" aria-hidden="true">&larr;</span>
+        <span>originZero.Art</span>
+      </a>
+      <div class="nw-sheet-ref" aria-label="Blueprint sheet reference">
+        <span class="nw-tag">SHEET L4-L3</span>
+        <span class="nw-tag nw-tag-alt">REV 2027.01</span>
+      </div>
+      <nav class="nw-nav" aria-label="Blueprint sections">
+        <a href="#nw-lanes">Swimlanes</a>
+        <a href="#nw-lab">MTU &amp; RPKI Lab</a>
+        <a href="#nw-tuning">Kernel Buffers</a>
+        <a href="#nw-brief">Inquiry</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="nw-main">
+    <noscript>
+      <p class="nw-section">Interactive MTU and BGP RPKI/ASPA simulators require JavaScript. For direct inquiries, email <a href="mailto:contact@originzero.art">contact@originzero.art</a>.</p>
+    </noscript>
+    <section class="nw-hero" aria-labelledby="nw-title">
+      <div class="nw-hero-grid">
+        <div class="nw-hero-copy">
+          <p class="nw-kicker">L4 TRANSPORT · L3 ROUTING · CRYPTOGRAPHIC TUNNELS</p>
+          <h1 id="nw-title" class="nw-title">Packets at the Perimeter</h1>
+          <p class="nw-lede">
+            An operational drafting sheet for internet protocols that survive hostile paths: QUIC/HTTP3 migration and 0-RTT safety, ECH via RFC 9460 HTTPS records, RPKI ROV with ASPA leak prevention, BBRv3/L4S coexistence, and exact WireGuard MTU geometry.
+          </p>
+          <div class="nw-hero-actions">
+            <a class="nw-btn nw-btn-primary" href="#nw-lab">Open MTU &amp; RPKI Lab</a>
+            <a class="nw-btn nw-btn-outline" href="#nw-lanes">Inspect OSI Swimlanes</a>
+          </div>
+        </div>
+        <aside class="nw-compass" aria-label="Key protocol invariants">
+          <div class="nw-compass-head">
+            <span>CHART INVARIANTS</span>
+            <span class="nw-dot-live" aria-hidden="true"></span>
+          </div>
+          <dl class="nw-stat-list">
+            <div>
+              <dt>QUIC Initial Floor</dt>
+              <dd>1,200 B</dd>
+            </div>
+            <div>
+              <dt>GTSM eBGP Hop Limit</dt>
+              <dd>TTL = 255</dd>
+            </div>
+            <div>
+              <dt>X25519MLKEM768 ID</dt>
+              <dd>0x11EC</dd>
+            </div>
+            <div>
+              <dt>WireGuard Dual-Stack MTU</dt>
+              <dd>1,420 B</dd>
+            </div>
+          </dl>
+          <p class="nw-compass-foot">Prefixes restricted to RFC 5737 &amp; RFC 3849 documentation space.</p>
+        </aside>
+      </div>
+
+      <figure class="nw-hero-plate">
+        <div class="nw-plate-frame">
+          <img
+            class="nw-hero-img"
+            src="assets/hero.jpg"
+            alt="Two curved cyan optical glass waveguides mounted inside anodized marine-navy brackets over white drafting paper casting cyan caustic reflections"
+            width="1200"
+            height="675"
+            decoding="async"
+            fetchpriority="high"
+          >
+          <span class="nw-corner nw-corner-tl" aria-hidden="true"></span>
+          <span class="nw-corner nw-corner-tr" aria-hidden="true"></span>
+          <span class="nw-corner nw-corner-bl" aria-hidden="true"></span>
+          <span class="nw-corner nw-corner-br" aria-hidden="true"></span>
+        </div>
+        <figcaption class="nw-plate-caption">
+          <span class="nw-plate-id">PLATE L4-L3 // OPTICAL WAVEGUIDE STUDY</span>
+          <span class="nw-plate-meta">Dual crossing paths represent encrypted QUIC/TLS 1.3 ingress and authenticated WireGuard transport across hostile transit.</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="nw-lanes" class="nw-section" aria-labelledby="nw-lanes-title">
+      <div class="nw-section-head">
+        <p class="nw-kicker">HORIZONTAL OSI SWIMLANES</p>
+        <h2 id="nw-lanes-title">Four Protocol Strata, Verified for 2026-2027</h2>
+        <p class="nw-sub">Read left to right along each lane to trace wire format, threat model, and production control knobs.</p>
+      </div>
+
+      <div class="nw-swimlane-stack">
+        <article class="nw-lane">
+          <header class="nw-lane-label">
+            <span class="nw-lane-code">L7 / DNS</span>
+            <h3>ECH, RFC 9460 &amp; DNSSEC</h3>
+          </header>
+          <div class="nw-lane-cards">
+            <div class="nw-card">
+              <h4>Encrypted Client Hello (ECH)</h4>
+              <p>Splits the TLS 1.3 ClientHello into a public <code>ClientHelloOuter</code> and an HPKE-encrypted <code>ClientHelloInner</code> carrying the true SNI and ALPN.</p>
+              <p class="nw-spec">HPKE: DHKEM(X25519) + HKDF-SHA256 + AES-128-GCM. Rotate keys cleanly using <code>retry_configs</code>.</p>
+            </div>
+            <div class="nw-card">
+              <h4>RFC 9460 HTTPS Resource Record</h4>
+              <p>Type 65 record publishes <code>alpn="h3,h2"</code>, address hints, and SvcParamKey 5 (<code>ech</code>) in a single authoritative lookup.</p>
+              <p class="nw-spec">Pair with DoH, DoT, or DoQ so resolver queries do not leak the hostname that ECH hides.</p>
+            </div>
+            <div class="nw-card">
+              <h4>DNSSEC &amp; RFC 8020 ENT</h4>
+              <p>Empty Non-Terminals (ENTs) sit between root and active leaf names. Returning <code>NXDOMAIN</code> prunes valid descendants inside validating resolvers.</p>
+              <p class="nw-spec">Authoritative zones must answer ENTs with <code>NOERROR</code> and zero records (<code>NODATA</code>), signed by NSEC or NSEC3.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="nw-lane">
+          <header class="nw-lane-label">
+            <span class="nw-lane-code">L4 / QUIC</span>
+            <h3>HTTP/3, Migration &amp; Congestion</h3>
+          </header>
+          <div class="nw-lane-cards">
+            <div class="nw-card">
+              <h4>0-RTT Replay Hazards</h4>
+              <p>TLS 1.3 early data is replayable by any active on-path observer. Restrict 0-RTT strictly to idempotent reads without state mutations.</p>
+              <p class="nw-spec">Per RFC 8446 Section 8, single-PoP strike registers cannot prevent cross-PoP replay across Anycast edges without synchronized state or short ticket lifetimes.</p>
+            </div>
+            <div class="nw-card">
+              <h4>Connection Migration &amp; PQ Size</h4>
+              <p>64-bit Connection IDs plus <code>PATH_CHALLENGE</code> / <code>PATH_RESPONSE</code> survive NAT rebinding and cellular handoffs without TLS teardown.</p>
+              <p class="nw-spec"><code>X25519MLKEM768</code> (~1,216 B key share) pushes ClientHello across two Initial packets; keep path MTU &ge; 1,280 B and 3x amplification guard intact.</p>
+            </div>
+            <div class="nw-card">
+              <h4>BBRv3 &amp; L4S DualQ Coexistence</h4>
+              <p>BBRv3 caps inflight headroom and reacts to explicit loss rates to avoid starving CUBIC. Stock mainline Linux <code>bbr</code> is BBRv1; BBRv3 requires a patched kernel.</p>
+              <p class="nw-spec">L4S DualQ separates <code>ECT(1)</code> scalable flows via <code>sch_dualpi2</code> (not <code>fq</code>), targeting sub-5 ms p99 queuing delay while protecting classic traffic.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="nw-lane">
+          <header class="nw-lane-label">
+            <span class="nw-lane-code">L3 / BGP</span>
+            <h3>RPKI ROV, ASPA &amp; GTSM</h3>
+          </header>
+          <div class="nw-lane-cards">
+            <div class="nw-card">
+              <h4>RPKI Route Origin Validation</h4>
+              <p>RFC 6811 checks announced prefix, prefix length against <code>maxLength</code>, and origin ASN against signed Route Origin Authorizations (ROAs).</p>
+              <p class="nw-spec">Policy: reject <code>Invalid</code> at every eBGP edge; accept <code>Valid</code> and <code>Unknown</code> pending full global adoption.</p>
+            </div>
+            <div class="nw-card">
+              <h4>ASPA Route-Leak Detection</h4>
+              <p>Autonomous System Provider Authorization verifies valley-free customer-to-provider AS_PATH symmetry, catching multi-hop leaks that ROV misses.</p>
+              <p class="nw-spec">Verdicts: <code>Valid</code> (valley-free), <code>Invalid</code> (forged or leaked hop), <code>Unknown</code> (missing ASPA object on boundary).</p>
+            </div>
+            <div class="nw-card">
+              <h4>GTSM TTL = 255 (RFC 5082)</h4>
+              <p>Single-hop eBGP peers emit packets with TTL or Hop Limit 255 and discard any BGP frame arriving with TTL below 254.</p>
+              <p class="nw-spec">Neutralizes off-path spoofed RST injection in hardware silicon before control-plane CPU parsing.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="nw-lane">
+          <header class="nw-lane-label">
+            <span class="nw-lane-code">L3 / TUN</span>
+            <h3>WireGuard Noise_IKpsk2</h3>
+          </header>
+          <div class="nw-lane-cards">
+            <div class="nw-card">
+              <h4>Fixed Wire Framing</h4>
+              <p>Every transport packet carries 8 B UDP, 16 B WireGuard header (type, receiver index, nonce), and 16 B Poly1305 tag: 40 B fixed tunnel overhead.</p>
+              <p class="nw-spec">Add 20 B outer IPv4 (60 B total) or 40 B outer IPv6 (80 B total) to size inner MTU without fragmentation.</p>
+            </div>
+            <div class="nw-card">
+              <h4>Dual-Stack 1,420 B Convention</h4>
+              <p>Standard tooling sets MTU 1,420 B on 1,500 B Ethernet links so encrypted packets survive outer IPv6 endpoints and roaming NATs cleanly.</p>
+              <p class="nw-spec">RFC 8200 forbids inner IPv6 MTUs below 1,280 B; double-encapsulation over PPPoE + VLAN requires explicit MSS clamping.</p>
+            </div>
+            <div class="nw-card">
+              <h4>Silent Endpoint &amp; PSK Hardening</h4>
+              <p><code>Noise_IKpsk2</code> drops unauthenticated handshakes silently with zero reply bytes, hiding listener topology from internet-wide scanners.</p>
+              <p class="nw-spec">Configure a 256-bit pre-shared key per peer pair for post-quantum confidentiality against harvest-now-decrypt-later attacks.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="nw-lab" class="nw-section nw-lab-band" aria-labelledby="nw-lab-title">
+      <div class="nw-section-head">
+        <p class="nw-kicker">INTERACTIVE CALCULATION BENCH</p>
+        <h2 id="nw-lab-title">WireGuard MTU/MSS &amp; BGP RPKI/ASPA Simulator</h2>
+        <p class="nw-sub">Compute exact encapsulation byte budgets and test valley-free AS_PATH verification against RFC 5737 / RFC 3849 prefixes.</p>
+      </div>
+
+      <div class="nw-lab-grid">
+        <div class="nw-panel" aria-labelledby="nw-wg-heading">
+          <div class="nw-panel-head">
+            <h3 id="nw-wg-heading">01 · WireGuard MTU &amp; TCP MSS Calculator</h3>
+            <span class="nw-badge">Noise_IKpsk2</span>
+          </div>
+
+          <fieldset class="nw-fieldset">
+            <legend>Underlay transport &amp; link headers</legend>
+            <div class="nw-control-row">
+              <label for="nw-link-mtu">Link MTU (bytes)</label>
+              <select id="nw-link-mtu" name="linkMtu">
+                <option value="1500" selected>1500 B · Standard Ethernet</option>
+                <option value="1492">1492 B · Pre-clamped PPPoE</option>
+                <option value="9000">9000 B · Datacenter Jumbo</option>
+                <option value="1380">1380 B · Cellular / CGNAT</option>
+              </select>
+            </div>
+
+            <div class="nw-radio-group" role="radiogroup" aria-label="Outer IP family">
+              <label class="nw-pill">
+                <input type="radio" name="nwOuterIp" value="ipv6" checked>
+                <span>Outer IPv6 (40 B)</span>
+              </label>
+              <label class="nw-pill">
+                <input type="radio" name="nwOuterIp" value="ipv4">
+                <span>Outer IPv4 (20 B)</span>
+              </label>
+            </div>
+
+            <div class="nw-checks">
+              <label class="nw-check">
+                <input type="checkbox" id="nw-opt-pppoe">
+                <span>PPPoE encapsulation (+8 B)</span>
+              </label>
+              <label class="nw-check">
+                <input type="checkbox" id="nw-opt-vlan">
+                <span>802.1Q VLAN tag (+4 B)</span>
+              </label>
+              <label class="nw-check">
+                <input type="checkbox" id="nw-opt-qinq">
+                <span>802.1ad QinQ (+4 B second tag)</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="nw-readout" aria-live="polite">
+            <div class="nw-metric-grid">
+              <div class="nw-metric">
+                <span class="nw-metric-label">Total Overhead</span>
+                <strong id="nw-out-overhead">80 B</strong>
+              </div>
+              <div class="nw-metric nw-metric-accent">
+                <span class="nw-metric-label">WireGuard MTU</span>
+                <strong id="nw-out-mtu">1420 B</strong>
+              </div>
+              <div class="nw-metric">
+                <span class="nw-metric-label">IPv4 TCP MSS</span>
+                <strong id="nw-out-mss4">1380 B</strong>
+              </div>
+              <div class="nw-metric">
+                <span class="nw-metric-label">IPv6 TCP MSS</span>
+                <strong id="nw-out-mss6">1360 B</strong>
+              </div>
+            </div>
+
+            <div class="nw-bar-wrap" aria-label="Packet header budget visualization">
+              <svg id="nw-mtu-svg" class="nw-svg" viewBox="0 0 600 72" role="img" aria-labelledby="nw-mtu-svg-t nw-mtu-svg-d">
+                <title id="nw-mtu-svg-t">WireGuard Packet Envelope Breakdown</title>
+                <desc id="nw-mtu-svg-d">Horizontal byte allocation comparing outer link headers, UDP/WireGuard framing, Poly1305 tag, and inner payload MTU.</desc>
+              </svg>
+            </div>
+
+            <p id="nw-out-note" class="nw-note">Optimal dual-stack envelope: 1,420 B inner MTU satisfies RFC 8200 IPv6 floor (1,280 B) and survives outer IPv6 transit.</p>
+          </div>
+        </div>
+
+        <div class="nw-panel" aria-labelledby="nw-bgp-heading">
+          <div class="nw-panel-head">
+            <h3 id="nw-bgp-heading">02 · BGP RPKI ROV + ASPA Validator</h3>
+            <span class="nw-badge">RFC 6811 · ASPA</span>
+          </div>
+
+          <div class="nw-control-row">
+            <label for="nw-bgp-case">Select route scenario</label>
+            <select id="nw-bgp-case" name="bgpCase">
+              <option value="valid-v4">Valid ROA + Valley-Free (198.51.100.0/24)</option>
+              <option value="invalid-maxlen">Invalid maxLength Exceeded (198.51.100.128/25)</option>
+              <option value="invalid-origin">Invalid Origin Hijack (203.0.113.0/24)</option>
+              <option value="leak-aspa">ROV Valid · ASPA Route Leak (2001:db8:10::/48)</option>
+              <option value="unknown-roa">Unknown ROA · Unknown ASPA (192.0.2.0/24)</option>
+              <option value="valid-v6">Valid Dual-Homed IPv6 (2001:db8:42::/48)</option>
+            </select>
+          </div>
+
+          <div class="nw-bgp-card" aria-live="polite">
+            <dl class="nw-bgp-meta">
+              <div>
+                <dt>Prefix</dt>
+                <dd id="nw-bgp-prefix">198.51.100.0/24</dd>
+              </div>
+              <div>
+                <dt>ROA Entry</dt>
+                <dd id="nw-bgp-roa">AS64512 · maxLen /24</dd>
+              </div>
+              <div>
+                <dt>Received From</dt>
+                <dd id="nw-bgp-peer">Customer (AS64520)</dd>
+              </div>
+              <div>
+                <dt>GTSM TTL Check</dt>
+                <dd id="nw-bgp-ttl">255 -&gt; PASS</dd>
+              </div>
+            </dl>
+
+            <div class="nw-path-visual" id="nw-bgp-path" aria-label="AS_PATH hops"></div>
+
+            <div class="nw-verdict-row">
+              <div class="nw-verdict-box">
+                <span class="nw-metric-label">ROV Verdict</span>
+                <strong id="nw-bgp-rov" class="nw-verdict nw-v-valid">VALID</strong>
+              </div>
+              <div class="nw-verdict-box">
+                <span class="nw-metric-label">ASPA Verdict</span>
+                <strong id="nw-bgp-aspa" class="nw-verdict nw-v-valid">VALID</strong>
+              </div>
+              <div class="nw-verdict-box">
+                <span class="nw-metric-label">Edge Action</span>
+                <strong id="nw-bgp-action" class="nw-action">ACCEPT</strong>
+              </div>
+            </div>
+
+            <p id="nw-bgp-reason" class="nw-note">Prefix matches signed ROA for origin AS64512 with prefix length &le; 24, and every hop follows customer-to-provider ASPA authorization.</p>
+          </div>
+
+          <p class="nw-table-note">ASPA snapshot (customer -&gt; authorized providers): AS64512 -&gt; {AS64520}, AS64520 -&gt; {AS64530}, AS64530 -&gt; {AS0 (none)}, AS64588 -&gt; {AS64540}, AS64599 -&gt; {AS64531}. AS64550 and AS64551 publish no ASPA record.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="nw-tuning" class="nw-section" aria-labelledby="nw-tuning-title">
+      <div class="nw-section-head">
+        <p class="nw-kicker">EDGE HOST BASELINE</p>
+        <h2 id="nw-tuning-title">Linux UDP Buffer &amp; Socket Parameters for QUIC/HTTP3</h2>
+      </div>
+      <div class="nw-table-scroll">
+        <table class="nw-table">
+          <caption>Production sysctl profile (verify with <code>ss -uamp</code> and <code>nstat -az UdpInErrors</code>)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Parameter</th>
+              <th scope="col">Recommended</th>
+              <th scope="col">Rationale</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>net.core.rmem_max</code></td>
+              <td><code>7500000</code></td>
+              <td>Absorbs bursty QUIC receive packets on high-BDP links without kernel drop counter spikes.</td>
+            </tr>
+            <tr>
+              <td><code>net.core.wmem_max</code></td>
+              <td><code>7500000</code></td>
+              <td>Prevents UDP pacing stalls during parallel HTTP/3 stream flushes and GSO batches.</td>
+            </tr>
+            <tr>
+              <td><code>net.core.rmem_default</code></td>
+              <td><code>1048576</code></td>
+              <td>Provides a 1 MB floor for user-space QUIC stacks that omit explicit <code>SO_RCVBUF</code> calls.</td>
+            </tr>
+            <tr>
+              <td><code>net.ipv4.tcp_congestion_control</code></td>
+              <td><code>bbr</code></td>
+              <td>Stock mainline Linux <code>bbr</code> is BBRv1; BBRv3 requires a patched kernel for loss-aware rate/inflight probing on dual-stack TCP/TLS fallbacks.</td>
+            </tr>
+            <tr>
+              <td><code>net.core.default_qdisc</code></td>
+              <td><code>fq</code></td>
+              <td>Required for BBR pacing and fair micro-flow scheduling. L4S DualQ (<code>ECT(1)</code>) requires <code>sch_dualpi2</code>, not <code>fq</code>.</td>
+            </tr>
+            <tr>
+              <td><code>net.ipv4.conf.all.rp_filter</code></td>
+              <td><code>2</code> (or <code>0</code> on DSR)</td>
+              <td>Strict mode (<code>1</code>) breaks asymmetric Anycast return routes and multi-homed eBGP peering.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="nw-brief" class="nw-section nw-contact-band" aria-labelledby="nw-contact-title">
+      <div class="nw-contact-grid">
+        <div class="nw-contact-copy">
+          <p class="nw-kicker">ARCHITECTURE ENGAGEMENT</p>
+          <h2 id="nw-contact-title">Network Architecture &amp; BGP/Edge Inquiry</h2>
+          <p>Request a focused review covering QUIC/HTTP3 migration, ECH deployment, RPKI/ASPA peering policy, or dual-stack WireGuard backbone engineering under Mutual NDA.</p>
+          <p class="nw-fallback">Direct fallback: <a href="mailto:contact@originzero.art">contact@originzero.art</a></p>
+        </div>
+
+        <form id="nw-contact-form" class="nw-form" method="post" action="/api/contact" novalidate>
+          <div class="nw-hp" aria-hidden="true">
+            <label for="nw-website">Leave blank</label>
+            <input id="nw-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="nw-field">
+            <label for="nw-name">Full name</label>
+            <input id="nw-name" name="name" type="text" required minlength="2" maxlength="120" autocomplete="name" placeholder="Alex Mercer">
+          </div>
+
+          <div class="nw-field">
+            <label for="nw-email">Work email</label>
+            <input id="nw-email" name="email" type="email" required maxlength="180" autocomplete="email" placeholder="alex@example.org">
+          </div>
+
+          <div class="nw-field">
+            <label for="nw-message">Protocol scope &amp; constraints</label>
+            <textarea id="nw-message" name="message" rows="4" required minlength="12" maxlength="3000" placeholder="Autonomous system count, peering IXPs, QUIC/ECH edge targets, or WireGuard MTU constraints..."></textarea>
+          </div>
+
+          <button type="submit" class="nw-btn nw-btn-primary nw-submit">Transmit Network Brief</button>
+          <p id="nw-form-status" class="nw-status" aria-live="polite" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="nw-footer">
+    <div class="nw-footer-inner">
+      <span>originZero.Art · Networking · Protocols (L4-L3 Blueprint)</span>
+      <a href="https://originzero.art/">Return to originZero.Art</a>
+    </div>
+    <span>Art concept blueprint (100% AI-generated examples); validate against live routing tables. Zero liability assumed.</span>
+</footer>
+</body>
+</html>

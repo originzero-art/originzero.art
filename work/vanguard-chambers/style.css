@@ -1,0 +1,667 @@
+/* Vanguard Chambers: Sticky Left-Index Legal Dossier */
+
+@font-face {
+  font-family: "Playfair Display";
+  src: url("/fonts/playfair-display.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter.woff2") format("woff2");
+  font-weight: 300 600;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --folio-bg: #faf8f2;
+  --folio-tint: #f0ece0;
+  --folio-white: #fffefb;
+  --rule: #d5cebe;
+  --navy: #12203b;
+  --oxblood: #6e1e2e;
+  --slate-ink: #414957;
+  --head-serif: "Playfair Display", Georgia, serif;
+  --body-sans: "Inter", system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--folio-bg);
+  color: var(--navy);
+  font-family: var(--body-sans);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--folio-bg);
+  line-height: 1.62;
+  overflow-x: clip;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+.chambers-wrap {
+  width: min(1160px, 100%);
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+/* Institutional Masthead */
+.chambers-mast {
+  border-bottom: 2px solid var(--navy);
+  background: var(--folio-bg);
+}
+
+.chambers-ledger-strip {
+  border-bottom: 1px solid var(--rule);
+  padding-block: 10px;
+}
+
+.chambers-strip-flex {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.7rem;
+  letter-spacing: 0.13em;
+  color: var(--slate-ink);
+}
+
+.chambers-return {
+  color: var(--navy);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid var(--oxblood);
+  padding-bottom: 1px;
+}
+
+.chambers-return:hover {
+  color: var(--oxblood);
+}
+
+.chambers-banner {
+  padding-block: 26px;
+  text-align: center;
+}
+
+.chambers-title-mark {
+  font-family: var(--head-serif);
+  font-size: clamp(2.1rem, 4.6vw, 3.5rem);
+  font-weight: 600;
+  color: var(--navy);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+
+.chambers-deck {
+  margin-top: 4px;
+  font-size: 0.84rem;
+  letter-spacing: 0.06em;
+  color: var(--oxblood);
+}
+
+.chambers-mast-plate {
+  width: min(980px, 100%);
+  margin: 22px auto 0;
+  padding: 10px;
+  border: 1px solid var(--navy);
+  outline: 1px solid var(--rule);
+  outline-offset: 4px;
+  background: var(--folio-white);
+}
+
+.chambers-mast-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center;
+}
+
+.chambers-mast-cap {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  color: var(--slate-ink);
+  text-align: left;
+}
+
+/* Sticky Left-Index Layout */
+.chambers-grid {
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr);
+  gap: 44px;
+  padding-block: 40px 56px;
+  align-items: start;
+}
+
+.chambers-index {
+  position: sticky;
+  top: 24px;
+  padding-right: 22px;
+  border-right: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.chambers-index-head {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: var(--oxblood);
+}
+
+.chambers-toc {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.chambers-toc-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border-left: 2px solid transparent;
+  font-size: 0.88rem;
+  color: var(--navy);
+  text-decoration: none;
+}
+
+.chambers-toc-link span {
+  font-size: 0.72rem;
+  color: var(--oxblood);
+  font-weight: 600;
+}
+
+.chambers-toc-link:hover,
+.chambers-toc-link.is-current {
+  border-left-color: var(--oxblood);
+  background: var(--folio-tint);
+}
+
+.chambers-desk-card {
+  margin-top: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  font-size: 0.8rem;
+  color: var(--slate-ink);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.chambers-desk-link {
+  color: var(--oxblood);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Folio Main Sections */
+.chambers-section {
+  padding-bottom: 44px;
+  margin-bottom: 44px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.chambers-last {
+  padding-bottom: 0;
+  margin-bottom: 0;
+  border-bottom: 0;
+}
+
+.chambers-kicker {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: var(--oxblood);
+  margin-bottom: 10px;
+}
+
+.chambers-h1 {
+  font-family: var(--head-serif);
+  font-size: clamp(2.1rem, 4vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.08;
+  margin-bottom: 14px;
+}
+
+.chambers-h2 {
+  font-family: var(--head-serif);
+  font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.chambers-lead {
+  font-size: 1.02rem;
+  color: var(--slate-ink);
+  max-width: 62ch;
+}
+
+.chambers-figures {
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.chambers-figures strong {
+  display: block;
+  font-family: var(--head-serif);
+  font-size: 2.2rem;
+  line-height: 1.1;
+}
+
+.chambers-figures span {
+  font-size: 0.8rem;
+  color: var(--slate-ink);
+}
+
+/* 3-Chapter Institutional Narrative with Restrained Scroll-Driven 3D Elevation */
+.chambers-chapters {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  perspective: 1400px;
+}
+
+.chambers-chapter-card {
+  padding: 20px;
+  border: 1px solid var(--rule);
+  border-top: 2px solid var(--navy);
+  background: var(--folio-white);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chambers-chapter-num {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--oxblood);
+}
+
+.chambers-noscript {
+  margin-bottom: 24px;
+  padding: 12px 16px;
+  border: 1px solid var(--rule);
+  background: var(--folio-tint);
+  font-size: 0.84rem;
+  color: var(--navy);
+}
+
+.chambers-chapter-card h3,
+.chambers-chapter-card .chambers-chapter-h {
+  font-family: var(--head-serif);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.chambers-chapter-card p {
+  font-size: 0.84rem;
+  color: var(--slate-ink);
+  line-height: 1.54;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .chambers-chapter-card {
+      animation: chambers-folio-lift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 42%;
+    }
+
+    @keyframes chambers-folio-lift {
+      from {
+        opacity: 0.48;
+        transform: perspective(1400px) rotateX(9deg) translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: perspective(1400px) rotateX(0deg) translateY(0);
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .chambers-chapter-card {
+    transition: transform 0.28s ease, border-color 0.24s ease;
+  }
+
+  .chambers-chapter-card:hover {
+    transform: translateY(-4px);
+    border-top-color: var(--oxblood);
+  }
+}
+
+/* Precedent Briefs */
+.chambers-dockets {
+  border-top: 1.5px solid var(--navy);
+}
+
+.chambers-brief {
+  border-bottom: 1px solid var(--rule);
+}
+
+.chambers-brief-head {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 164px minmax(0, 1fr);
+  gap: 14px;
+  align-items: baseline;
+  padding: 16px 6px;
+  cursor: pointer;
+}
+
+.chambers-brief-head::-webkit-details-marker {
+  display: none;
+}
+
+.chambers-cite {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--oxblood);
+}
+
+.chambers-brief-head strong {
+  font-family: var(--head-serif);
+  font-size: 1.24rem;
+  font-weight: 500;
+}
+
+.chambers-brief-body {
+  padding: 0 6px 18px 184px;
+  font-size: 0.9rem;
+  color: var(--slate-ink);
+}
+
+.chambers-outcome {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.chambers-brief::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.chambers-brief:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chambers-brief::details-content {
+    transition: block-size 0.24s ease, content-visibility 0.24s allow-discrete, display 0.24s allow-discrete;
+  }
+}
+
+/* Directory & Jurisdiction Filter */
+.chambers-dir-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+.chambers-jur-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chambers-jur {
+  appearance: none;
+  min-height: 34px;
+  padding-inline: 12px;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--navy);
+  font-size: 0.76rem;
+  cursor: pointer;
+}
+
+.chambers-jur.is-active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--folio-bg);
+}
+
+.chambers-count {
+  margin-block: 10px 16px;
+  font-size: 0.78rem;
+  color: var(--slate-ink);
+}
+
+.chambers-partner-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.chambers-card {
+  padding: 18px 20px;
+  border: 1px solid var(--rule);
+  background: var(--folio-tint);
+}
+
+.chambers-card[hidden] {
+  display: none;
+}
+
+.chambers-card h3 {
+  font-family: var(--head-serif);
+  font-size: 1.24rem;
+}
+
+.chambers-role {
+  margin-top: 2px;
+  font-size: 0.84rem;
+  color: var(--oxblood);
+}
+
+.chambers-lang {
+  margin-top: 6px;
+  font-size: 0.76rem;
+  color: var(--slate-ink);
+}
+
+/* Confidential Matter Intake Form */
+.chambers-intake-box {
+  border: 1.5px solid var(--navy);
+  background: var(--folio-white);
+  padding: 26px;
+}
+
+.chambers-intake-band {
+  margin: -26px -26px 20px;
+  padding: 10px 26px;
+  background: var(--navy);
+  color: var(--folio-bg);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+}
+
+.chambers-intake-note {
+  font-size: 0.86rem;
+  color: var(--slate-ink);
+  margin-bottom: 18px;
+}
+
+.chambers-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.chambers-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.chambers-lbl {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.chambers-lbl span {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--slate-ink);
+}
+
+.chambers-lbl input,
+.chambers-lbl select,
+.chambers-lbl textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--rule);
+  background: var(--folio-bg);
+  color: var(--navy);
+  font-family: var(--body-sans);
+  font-size: 0.92rem;
+}
+
+.chambers-lbl textarea {
+  resize: vertical;
+}
+
+.chambers-lbl input:focus-visible,
+.chambers-lbl select:focus-visible,
+.chambers-lbl textarea:focus-visible {
+  outline: 2px solid var(--oxblood);
+  outline-offset: 1px;
+}
+
+.chambers-lbl input:user-invalid,
+.chambers-lbl textarea:user-invalid {
+  border-color: var(--oxblood);
+}
+
+.chambers-blind-field {
+  visibility: hidden;
+  position: fixed;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.chambers-submit-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.chambers-submit-btn {
+  appearance: none;
+  padding: 11px 24px;
+  border: 1px solid var(--navy);
+  background: var(--navy);
+  color: var(--folio-bg);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.chambers-submit-btn:hover {
+  background: var(--oxblood);
+  border-color: var(--oxblood);
+}
+
+.chambers-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.chambers-receipt {
+  min-height: 20px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--navy);
+}
+
+.chambers-receipt.is-rejected {
+  color: var(--oxblood);
+}
+
+.chambers-footer {
+  border-top: 2px solid var(--navy);
+  padding-block: 18px;
+}
+
+@media (max-width: 840px) {
+  .chambers-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .chambers-index {
+    position: static;
+    border-right: 0;
+    border-bottom: 1px solid var(--rule);
+    padding: 0 0 18px;
+  }
+
+  .chambers-brief-head {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .chambers-brief-body {
+    padding-left: 6px;
+  }
+
+  .chambers-figures,
+  .chambers-chapters,
+  .chambers-partner-grid,
+  .chambers-two-col {
+    grid-template-columns: 1fr;
+  }
+
+  .chambers-capitals {
+    display: none;
+  }
+}

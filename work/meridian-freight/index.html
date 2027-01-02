@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meridian Logistics · Maritime Command-Deck &amp; Freight Dispatch</title>
+  <meta name="description" content="Industrial maritime command deck featuring an interactive SVG corridor tracker, live TEU and CO2 lane estimator, sortable sailing schedule, and charter dispatch inquiry.">
+  <link rel="canonical" href="https://originzero.art/work/meridian-freight/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="ops-rail">
+    <div class="deck-bounds ops-rail-row">
+      <a href="https://originzero.art/" class="ops-home-chip">HOME // originZero.Art</a>
+      <a href="#command-top" class="ops-brand">MERIDIAN <span class="ops-amber">LOGISTICS</span></a>
+      <nav class="ops-links" aria-label="Command deck sections">
+        <a href="#corridors">Corridors</a>
+        <a href="#estimator">TEU / CO2</a>
+        <a href="#sailings">Sailings</a>
+        <a href="#dispatch">Dispatch</a>
+      </nav>
+      <div class="ops-right">
+        <span id="utc-clock" class="ops-clock" aria-label="UTC reference clock">UTC 00:00</span>
+        <button type="button" class="ops-pop-trigger" popovertarget="sla-popover">SLA Notice</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="sla-popover" class="ops-popover" popover="auto">
+    <h3>Port-to-Port SLA &amp; Customs</h3>
+    <p>Every confirmed lane booking includes electronic bill of lading issuance, EU ICS2 pre-arrival filing, verified VGM reporting, and automated berth milestone webhooks.</p>
+    <button type="button" class="ops-btn-amber" popovertarget="sla-popover" popovertargetaction="hide">Acknowledge</button>
+  </div>
+
+  <main id="command-top">
+    <noscript>
+      <p class="ops-noscript">JavaScript is disabled. The 3D globe, TEU estimator, sortable departures, and dispatch form require scripts; email <a href="mailto:contact@originzero.art" class="ops-link">contact@originzero.art</a> directly.</p>
+    </noscript>
+    <section id="corridors" class="deck-hero" aria-labelledby="deck-heading">
+      <div class="deck-bounds">
+        <div class="deck-head-strip">
+          <div>
+            <p class="deck-kicker">MARITIME COMMAND-DECK</p>
+            <h1 id="deck-heading" class="deck-title">Live Ocean Corridor Telemetry &amp; Charter Rates.</h1>
+          </div>
+          <div class="lane-tabs" role="group" aria-label="Select maritime corridor">
+            <button type="button" class="lane-tab is-active" data-lane-key="rtm-nyc" aria-pressed="true">RTM -&gt; NYC</button>
+            <button type="button" class="lane-tab" data-lane-key="ham-sin" aria-pressed="false">HAM -&gt; SIN</button>
+            <button type="button" class="lane-tab" data-lane-key="cnd-dxb" aria-pressed="false">CND -&gt; DXB</button>
+          </div>
+        </div>
+
+        <div class="hero-deck-grid">
+          <figure class="vessel-plate">
+            <img
+              src="assets/hero.jpg"
+              alt="Aerial twilight photograph of a container vessel sailing across calm deep-blue ocean waters with amber bridge lights"
+              width="1200"
+              height="675"
+              class="vessel-hero-img"
+              decoding="async"
+              fetchpriority="high"
+            >
+            <figcaption class="vessel-plate-cap">
+              <span>MV NORDSTAR // NORTH ATLANTIC TRANSIT</span>
+              <span>AIS LOCKED · 18.4 KN</span>
+            </figcaption>
+          </figure>
+
+          <div class="globe-bay">
+            <div class="globe-head">
+              <span class="globe-kicker">3D GREAT-CIRCLE GLOBE</span>
+              <button type="button" id="globe-motion-btn" class="ops-pop-trigger" aria-pressed="false">Pause Globe</button>
+            </div>
+            <canvas id="earth-globe" class="globe-canvas" width="480" height="320" tabindex="0" role="img" aria-label="Interactive 3D rotating Earth wireframe globe displaying great-circle maritime shipping arcs between Rotterdam, New York, Hamburg, Singapore, Constanta, and Dubai. Drag or use arrow keys to orbit."></canvas>
+            <p class="globe-hint">Drag or arrow keys to orbit · Click corridor tabs to slew camera</p>
+          </div>
+        </div>
+
+        <div class="tracker-shell">
+          <svg viewBox="0 0 960 270" width="960" height="270" class="corridor-svg" role="img" aria-labelledby="corridor-map-title corridor-map-desc">
+            <title id="corridor-map-title">Global Maritime Corridor Map</title>
+            <desc id="corridor-map-desc">Shipping lanes connecting New York, Rotterdam, Hamburg, Constanta, Dubai, and Singapore.</desc>
+            <rect class="map-plate" x="0" y="0" width="960" height="270"></rect>
+            <line class="map-lat" x1="0" y1="68" x2="960" y2="68"></line>
+            <line class="map-lat" x1="0" y1="136" x2="960" y2="136"></line>
+            <line class="map-lat" x1="0" y1="204" x2="960" y2="204"></line>
+            <line class="map-lon" x1="240" y1="0" x2="240" y2="270"></line>
+            <line class="map-lon" x1="480" y1="0" x2="480" y2="270"></line>
+            <line class="map-lon" x1="720" y1="0" x2="720" y2="270"></line>
+
+            <path class="lane-arc is-selected" data-arc="rtm-nyc" d="M 380 86 Q 245 48 112 118"></path>
+            <path class="lane-arc" data-arc="ham-sin" d="M 412 72 Q 618 148 848 188"></path>
+            <path class="lane-arc" data-arc="cnd-dxb" d="M 526 112 Q 616 156 692 154"></path>
+
+            <circle class="port-halo" cx="112" cy="118" r="10"></circle>
+            <circle class="port-dot port-amber" cx="112" cy="118" r="4.5"></circle>
+            <text class="port-lbl" x="112" y="144">NEW YORK (USNYC)</text>
+
+            <circle class="port-halo" cx="380" cy="86" r="10"></circle>
+            <circle class="port-dot port-amber" cx="380" cy="86" r="4.5"></circle>
+            <text class="port-lbl" x="352" y="68">ROTTERDAM (NLRTM)</text>
+
+            <circle class="port-dot port-jade" cx="412" cy="72" r="4.5"></circle>
+            <text class="port-lbl" x="454" y="56">HAMBURG (DEHAM)</text>
+
+            <circle class="port-dot port-jade" cx="526" cy="112" r="4.5"></circle>
+            <text class="port-lbl" x="526" y="96">CONSTANTA (ROCND)</text>
+
+            <circle class="port-dot port-jade" cx="692" cy="154" r="4.5"></circle>
+            <text class="port-lbl" x="692" y="138">DUBAI (AEDXB)</text>
+
+            <circle class="port-dot port-jade" cx="848" cy="188" r="4.5"></circle>
+            <text class="port-lbl" x="832" y="214">SINGAPORE (SGSIN)</text>
+          </svg>
+
+          <dl class="telemetry-strip" aria-live="polite">
+            <div><dt>Active Vessel</dt><dd id="tel-vessel">MV Nordstar</dd></div>
+            <div><dt>Distance</dt><dd id="tel-nm">3,380 nm</dd></div>
+            <div><dt>Cruising Speed</dt><dd id="tel-knots">18.4 kn</dd></div>
+            <div><dt>Berth Congestion</dt><dd id="tel-cong">Low (0.4 d)</dd></div>
+            <div><dt>Next Gate Cutoff</dt><dd id="tel-cutoff">Thu 18:00 UTC</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section id="estimator" class="deck-band" aria-labelledby="est-heading">
+      <div class="deck-bounds">
+        <p class="deck-kicker">LANE COST &amp; EMISSIONS MODEL</p>
+        <h2 id="est-heading" class="deck-h2">Live TEU &amp; CO2 Lane Estimator</h2>
+
+        <div class="calc-console">
+          <div class="calc-controls">
+            <label for="est-lane">Corridor
+              <select id="est-lane">
+                <option value="rtm-nyc">Rotterdam -&gt; New York</option>
+                <option value="ham-sin">Hamburg -&gt; Singapore</option>
+                <option value="cnd-dxb">Constanta -&gt; Dubai</option>
+              </select>
+            </label>
+
+            <label for="est-teu">TEU Volume (<span id="teu-label">2 TEU</span>)
+              <input id="est-teu" type="range" min="1" max="24" value="2" step="1">
+            </label>
+
+            <label for="est-equip">Equipment
+              <select id="est-equip">
+                <option value="dry">Standard Dry</option>
+                <option value="hc">High Cube (+12%)</option>
+                <option value="reefer">Reefer Active (+46%)</option>
+              </select>
+            </label>
+
+            <label for="est-term">Incoterm
+              <select id="est-term">
+                <option value="FOB">FOB Origin</option>
+                <option value="CIF">CIF (+Insurance)</option>
+                <option value="DDP">DDP (+Customs)</option>
+              </select>
+            </label>
+
+            <label for="est-fuel">Propulsion Fuel
+              <select id="est-fuel">
+                <option value="vlsfo">VLSFO Baseline</option>
+                <option value="lng">LNG Dual-Fuel (-22% CO2)</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="calc-readouts" aria-live="polite">
+            <div class="ro-card"><span class="ro-k">Total All-In Freight</span><strong id="ro-total">$4,800</strong></div>
+            <div class="ro-card"><span class="ro-k">Rate Per TEU</span><strong id="ro-per-teu">$2,400</strong></div>
+            <div class="ro-card"><span class="ro-k">Transit Window</span><strong id="ro-days">12 days</strong></div>
+            <div class="ro-card ro-jade"><span class="ro-k">Well-to-Wake CO2</span><strong id="ro-co2">2.8 t</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sailings" class="deck-band" aria-labelledby="sail-heading">
+      <div class="deck-bounds">
+        <p class="deck-kicker">LIVE SCHEDULE MATRIX</p>
+        <h2 id="sail-heading" class="deck-h2">Upcoming Departures</h2>
+        <p class="deck-sub">Click any column header to sort vessels, TEU allocation, transit days, or benchmark rate.</p>
+
+        <div class="berth-wrap">
+          <table class="berth-table" id="berth-table">
+            <thead>
+              <tr>
+                <th aria-sort="none"><button type="button" class="sort-head" data-col="0">Vessel</button></th>
+                <th aria-sort="none"><button type="button" class="sort-head" data-col="1">Corridor</button></th>
+                <th aria-sort="none"><button type="button" class="sort-head" data-col="2" data-kind="num">Free TEU</button></th>
+                <th aria-sort="ascending"><button type="button" class="sort-head" data-col="3" data-kind="num">Days</button></th>
+                <th aria-sort="none"><button type="button" class="sort-head" data-col="4" data-kind="num">Rate / TEU</button></th>
+                <th aria-sort="none"><button type="button" class="sort-head" data-col="5">Status</button></th>
+              </tr>
+            </thead>
+            <tbody id="berth-tbody">
+              <tr><td>MV Nordstar</td><td>Rotterdam -&gt; New York</td><td data-num="42">42</td><td data-num="12">12</td><td data-num="2400">$2,400</td><td><span class="state-pill is-ok">ON TIME</span></td></tr>
+              <tr><td>MV Blacksea Arc</td><td>Constanta -&gt; Dubai</td><td data-num="68">68</td><td data-num="15">15</td><td data-num="1850">$1,850</td><td><span class="state-pill is-ok">ON TIME</span></td></tr>
+              <tr><td>MV Atlantic Span</td><td>Rotterdam -&gt; New York</td><td data-num="19">19</td><td data-num="14">14</td><td data-num="2290">$2,290</td><td><span class="state-pill is-ok">BOARDING</span></td></tr>
+              <tr><td>MV Baltic Line</td><td>Hamburg -&gt; Singapore</td><td data-num="54">54</td><td data-num="27">27</td><td data-num="2950">$2,950</td><td><span class="state-pill is-warn">DELAY +1D</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="dispatch" class="deck-band deck-band-last" aria-labelledby="disp-heading">
+      <div class="deck-bounds dispatch-grid">
+        <div>
+          <p class="deck-kicker">CHARTER &amp; SPOT BOOKING</p>
+          <h2 id="disp-heading" class="deck-h2">Freight Dispatch Desk</h2>
+          <p class="deck-sub">Submit TEU allocation requests, project cargo dimensions, or contract lane RFQs directly to the operations desk.</p>
+          <ul class="disp-list">
+            <li>24/7 AIS tracking feed &amp; berth notification webhooks</li>
+            <li>Direct customs brokerage across EU, US, and Gulf ports</li>
+            <li>Manual routing email: <a href="mailto:contact@originzero.art" class="ops-link">contact@originzero.art</a></li>
+          </ul>
+        </div>
+
+        <form id="charter-form" class="charter-panel" method="post" action="/api/contact" novalidate>
+          <div class="ops-trap" aria-hidden="true">
+            <label for="ops-website">Website</label>
+            <input id="ops-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <label class="ops-field" for="ch-name">Dispatcher / Company Contact
+            <input id="ch-name" name="name" type="text" required minlength="2" maxlength="120" autocomplete="name" placeholder="Daniel Horvath">
+          </label>
+
+          <label class="ops-field" for="ch-email">Operations Email
+            <input id="ch-email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="ops@cargo-line.example">
+          </label>
+
+          <label class="ops-field" for="ch-msg">Corridor, TEU &amp; Cargo Window
+            <textarea id="ch-msg" name="message" rows="4" required minlength="10" maxlength="4000" placeholder="Specify lane, TEU count, container type, HS code notes, and target ETD."></textarea>
+          </label>
+
+          <button type="submit" id="ch-submit" class="ops-btn-amber ops-submit">Dispatch Charter Request</button>
+          <p id="ch-status" class="ops-status" role="status" aria-live="polite"></p>
+          <p class="ops-fallback">Fallback channel: <a href="mailto:contact@originzero.art" class="ops-link">contact@originzero.art</a></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ops-footer">
+    <div class="deck-bounds ops-footer-row">
+      <span>MERIDIAN LOGISTICS · Industrial Concept by originZero.Art</span>
+      <a href="https://originzero.art/" class="ops-link">&larr; originZero.Art Home</a>
+    </div>
+    <span>Art concept deck (100% AI-generated route figures); adaptable to live client logistics. Zero liability assumed.</span>
+</footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

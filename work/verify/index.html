@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VERIFY // 5-Layer Deterministic Code Verification &amp; Zero-Slop CI Gate</title>
+  <meta name="description" content="Monochrome audit terminal showcasing a 5-stage deterministic CI verification stack: Ruff, Semgrep taint AST, targeted mutation testing, formal invariants, SLSA Level 3 provenance, and a live browser-side CSP/XSS/slop gate analyzer.">
+  <link rel="canonical" href="https://originzero.art/work/verify/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="vr-shell">
+  <a href="#vr-content" class="vr-skip">Skip to audit terminal</a>
+
+  <aside class="vr-rail" aria-label="Terminal navigation">
+    <div class="vr-rail-top">
+      <a href="https://originzero.art/" class="vr-return" aria-label="Back to originZero.Art">
+        <span class="vr-return-chevron" aria-hidden="true">&lt;-</span>
+        <span>originZero.Art</span>
+      </a>
+      <div class="vr-sys-badge">
+        <span class="vr-led" aria-hidden="true"></span>
+        <span>GATE: ENFORCED</span>
+      </div>
+    </div>
+
+    <nav class="vr-rail-nav" aria-label="Pipeline sections">
+      <a href="#vr-intro"><span class="vr-idx">00</span> OVERVIEW</a>
+      <a href="#vr-pipeline"><span class="vr-idx">01</span> 5-STAGE PIPELINE</a>
+      <a href="#vr-analyzer"><span class="vr-idx">02</span> LIVE ANALYZER</a>
+      <a href="#vr-runners"><span class="vr-idx">03</span> OIDC &amp; HARD-FAIL</a>
+      <a href="#vr-dispatch"><span class="vr-idx">04</span> CI INQUIRY</a>
+    </nav>
+
+    <div class="vr-rail-foot">
+      <p>POLICY: FAIL-CLOSED</p>
+      <p>MODE: OFFLINE AST</p>
+      <p>CSP: STRICT SELF</p>
+    </div>
+  </aside>
+
+  <main id="vr-content" class="vr-main">
+    <noscript>
+      <p class="vr-copy">Interactive code and CSP gate analyzer requires JavaScript. For direct inquiries, email <a href="mailto:contact@originzero.art">contact@originzero.art</a>.</p>
+    </noscript>
+    <header id="vr-intro" class="vr-hero">
+      <div class="vr-hero-top-link">
+        <a href="https://originzero.art/" class="vr-home-inline">&larr; originZero.Art</a>
+      </div>
+      <div class="vr-prompt-line">
+        <span class="vr-lime">$</span> ci-gate --profile=strict --mode=hard-fail --provenance=slsa3
+      </div>
+      <h1 class="vr-h1">
+        Deterministic<br>
+        Verification.<br>
+        <span class="vr-lime">Zero Slop</span> on Main.
+      </h1>
+      <p class="vr-sub">
+        Probabilistic code generation requires deterministic merge gates. Five sequential verification layers turn every pull request into reproducible proof across formatting, taint reachability, mutant kill rate, formal invariants, and supply-chain provenance.
+      </p>
+
+      <div class="vr-hero-bar">
+        <a href="#vr-analyzer" class="vr-btn-lime">Run Live Gate Analyzer</a>
+        <a href="#vr-pipeline" class="vr-btn-wire">Inspect 5-Stage Stack</a>
+      </div>
+
+      <dl class="vr-telemetry">
+        <div>
+          <dt>STAGE COUNT</dt>
+          <dd>05 Gates</dd>
+        </div>
+        <div>
+          <dt>RUNNER AUTH</dt>
+          <dd>Ephemeral OIDC</dd>
+        </div>
+        <div>
+          <dt>SBOM FORMAT</dt>
+          <dd>CycloneDX 1.6</dd>
+        </div>
+        <div>
+          <dt>PROVENANCE</dt>
+          <dd>SLSA Level 3</dd>
+        </div>
+      </dl>
+
+      <figure class="vr-hero-plate">
+        <div class="vr-plate-bar">
+          <span>PLATE: VERIFY-CALIPER.JPG</span>
+          <span>OPTICAL GRID · 1200x675</span>
+        </div>
+        <img src="assets/hero.jpg" alt="Matte-black Swiss precision vernier caliper resting over a glowing lime optical crosshair grid" width="1200" height="675" class="vr-hero-img" decoding="async" fetchpriority="high">
+        <figcaption class="vr-plate-cap">Deterministic verification measures tolerances prior to merge: syntax, taint reachability, mutation kill rate, invariants, and provenance.</figcaption>
+      </figure>
+    </header>
+
+    <section id="vr-pipeline" class="vr-band">
+      <div class="vr-band-head">
+        <p class="vr-kicker">// SECTION 01 · REQUIRED LANES</p>
+        <h2 class="vr-h2">Five-Layer Vertical CI Pipeline</h2>
+        <p class="vr-copy">Each layer fails fast and emits machine-readable SARIF or JSON evidence before the next stage consumes compute. No soft warnings on merge-blocking branches.</p>
+      </div>
+
+      <ol class="vr-spine">
+        <li class="vr-stage">
+          <div class="vr-stage-node" aria-hidden="true">01</div>
+          <div class="vr-stage-card">
+            <div class="vr-stage-meta">
+              <span class="vr-badge-pass">REQUIRED · &lt;100ms</span>
+              <span class="vr-stage-tool">RUFF</span>
+            </div>
+            <h3>Syntax, Lint &amp; Canonical Formatting</h3>
+            <p>Rust-based linting and formatting normalize imports, dead code, mutable defaults, and bugbear traps before reviewers read a single diff line.</p>
+            <details class="vr-spec">
+              <summary>Inspect CI invocation &amp; exit contract</summary>
+              <pre class="vr-cmd">ruff check --output-format=sarif --select=E,F,I,B,S,UP src/
+ruff format --check --diff src/</pre>
+              <p class="vr-spec-note">Exit code non-zero blocks downstream stages immediately, reserving expensive taint and formal runners for syntactically canonical commits.</p>
+            </details>
+          </div>
+        </li>
+
+        <li class="vr-stage">
+          <div class="vr-stage-node" aria-hidden="true">02</div>
+          <div class="vr-stage-card">
+            <div class="vr-stage-meta">
+              <span class="vr-badge-pass">REQUIRED · ~15s</span>
+              <span class="vr-stage-tool">SEMGREP</span>
+            </div>
+            <h3>Taint-Aware AST &amp; Reachability Analysis</h3>
+            <p>Traces untrusted sources across functions to sensitive sinks (SQL, shell, SSRF, DOM XSS) and flags reachable CVEs instead of noisy transitive advisories.</p>
+            <details class="vr-spec">
+              <summary>Inspect rule scope &amp; taint model</summary>
+              <pre class="vr-cmd">semgrep scan --config p/owasp-top-ten --config .semgrep/local.yml \
+  --error --severity ERROR --sarif-output=reports/taint.sarif</pre>
+              <p class="vr-spec-note">Custom local rules catch framework-specific authorization bypasses, missing CSRF guards, and banned unsafe DOM APIs.</p>
+            </details>
+          </div>
+        </li>
+
+        <li class="vr-stage">
+          <div class="vr-stage-node" aria-hidden="true">03</div>
+          <div class="vr-stage-card">
+            <div class="vr-stage-meta">
+              <span class="vr-badge-pass">SCOPED · DIFF ONLY</span>
+              <span class="vr-stage-tool">MUTATION</span>
+            </div>
+            <h3>Targeted Mutation Testing</h3>
+            <p>Line coverage measures execution, not assertion strength. Mutating operators and conditionals on modified security-critical modules exposes tests that pass despite broken logic.</p>
+            <details class="vr-spec">
+              <summary>Inspect mutant survival policy</summary>
+              <pre class="vr-cmd">cargo-mutants --in-diff pr.diff --timeout 45
+# or: mutmut run --paths-to-mutate src/auth/,src/parser/</pre>
+              <p class="vr-spec-note">Target >= 80% kill rate on changed auth, billing, and parser paths; surviving mutants require a new assertion or explicit justified exclusion.</p>
+            </details>
+          </div>
+        </li>
+
+        <li class="vr-stage">
+          <div class="vr-stage-node" aria-hidden="true">04</div>
+          <div class="vr-stage-card">
+            <div class="vr-stage-meta">
+              <span class="vr-badge-pass">CRITICAL PATHS</span>
+              <span class="vr-stage-tool">FORMAL + PBT</span>
+            </div>
+            <h3>Bounded Formal Invariants &amp; Property Testing</h3>
+            <p>Replaces hand-picked unit examples with Hypothesis/Kani/Z3 checks proving crash freedom, idempotency, state-machine legality, and arithmetic overflow bounds.</p>
+            <details class="vr-spec">
+              <summary>Inspect invariant examples</summary>
+              <pre class="vr-cmd">encode(decode(x)) == x           # round-trip codec soundness
+sum(debits) == sum(credits)      # double-entry ledger conservation
+transition(s, ev) in LEGAL_EDGES # finite state machine closure</pre>
+              <p class="vr-spec-note">Counterexamples shrink deterministically to the smallest failing input and commit as permanent regression fixtures.</p>
+            </details>
+          </div>
+        </li>
+
+        <li class="vr-stage">
+          <div class="vr-stage-node" aria-hidden="true">05</div>
+          <div class="vr-stage-card">
+            <div class="vr-stage-meta">
+              <span class="vr-badge-pass">RELEASE GATE</span>
+              <span class="vr-stage-tool">SLSA L3 + CSP</span>
+            </div>
+            <h3>CycloneDX SBOM, Provenance &amp; Surface Hygiene</h3>
+            <p>Generates signed CycloneDX SBOMs and SLSA Level 3 build attestations on isolated runners, then enforces strict CSP, zero DOM XSS sinks, zero forbidden dashes, and anti-slop prose checks.</p>
+            <details class="vr-spec">
+              <summary>Inspect release verification checks</summary>
+              <pre class="vr-cmd">syft dir:. -o cyclonedx-json=bom.cdx.json
+cosign attest --yes --type cyclonedx --predicate bom.cdx.json artifact
+python3 verify-surface.py --strict-csp --no-dashes --anti-slop</pre>
+              <p class="vr-spec-note">Artifacts without matching OIDC-issued provenance signatures are rejected automatically by deployment admission controllers.</p>
+            </details>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="vr-analyzer" class="vr-band vr-band-analyzer">
+      <div class="vr-band-head">
+        <p class="vr-kicker">// SECTION 02 · INTERACTIVE SANDBOX</p>
+        <h2 class="vr-h2">Live Static Code, Strict CSP, XSS &amp; AI-Slop Gate</h2>
+        <p class="vr-copy">Load a preset sample or paste HTML, JavaScript, Markdown, or prose below. Every rule executes deterministically in the browser with exact line numbers, severity classifications, and a hard-fail verdict.</p>
+      </div>
+
+      <div class="vr-preset-row" role="group" aria-label="Load analyzer sample">
+        <button type="button" class="vr-preset is-active" data-preset="clean" aria-pressed="true">Clean</button>
+        <button type="button" class="vr-preset" data-preset="xss" aria-pressed="false">XSS + Inline Style</button>
+        <button type="button" class="vr-preset" data-preset="slop" aria-pressed="false">AI Slop + Dashes</button>
+        <button type="button" class="vr-preset" data-preset="handler" aria-pressed="false">Inline Handler + HTTP</button>
+      </div>
+
+      <div class="vr-console">
+        <div class="vr-editor-pane">
+          <div class="vr-pane-bar">
+            <span class="vr-pane-label">INPUT BUFFER · UTF-8</span>
+            <span id="vr-line-meta" class="vr-pane-stat">0 lines</span>
+          </div>
+          <label for="vr-source" class="vr-sr-only">Source text to analyze</label>
+          <textarea id="vr-source" class="vr-textarea" rows="15" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+          <div class="vr-editor-foot">
+            <button type="button" id="vr-scan-btn" class="vr-btn-lime vr-btn-sm">Re-Run Gate</button>
+            <button type="button" id="vr-clear-btn" class="vr-btn-wire vr-btn-sm">Clear Buffer</button>
+            <button type="button" id="vr-copy-json" class="vr-btn-wire vr-btn-sm">Copy JSON Report</button>
+            <span id="vr-action-msg" class="vr-action-msg" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="vr-report-pane" aria-live="polite">
+          <div id="vr-verdict-bar" class="vr-verdict vr-verdict-pass">
+            <div>
+              <span class="vr-verdict-kicker">GATE VERDICT</span>
+              <strong id="vr-verdict-label">PASS · 0 BLOCKING FINDINGS</strong>
+            </div>
+            <div class="vr-counts">
+              <span>CRIT: <strong id="vr-cnt-crit">0</strong></span>
+              <span>HIGH: <strong id="vr-cnt-high">0</strong></span>
+              <span>WARN: <strong id="vr-cnt-warn">0</strong></span>
+            </div>
+          </div>
+
+          <div class="vr-findings-wrap">
+            <ul id="vr-findings-list" class="vr-findings"></ul>
+          </div>
+
+          <div class="vr-rule-legend">
+            <span>RULES ACTIVE:</span>
+            <code>XSS-SINK</code>
+            <code>CSP-INLINE</code>
+            <code>CSP-EVENT</code>
+            <code>DASH-UNICODE</code>
+            <code>SLOP-LEXICON</code>
+            <code>SEC-TOKEN</code>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="vr-runners" class="vr-band">
+      <div class="vr-band-head">
+        <p class="vr-kicker">// SECTION 03 · EXECUTION INTEGRITY</p>
+        <h2 class="vr-h2">Ephemeral OIDC Runners &amp; Zero-Flakiness Lanes</h2>
+      </div>
+
+      <div class="vr-grid-3">
+        <article class="vr-tile">
+          <p class="vr-tile-id">RULE_A</p>
+          <h3>Zero Long-Lived CI Keys</h3>
+          <p>Short-lived OIDC tokens exchange directly for scoped artifact signing and staging deploys, expiring in minutes after each ephemeral VM tears down cleanly.</p>
+        </article>
+        <article class="vr-tile">
+          <p class="vr-tile-id">RULE_B</p>
+          <h3>Hard-Fail Required Checks</h3>
+          <p>Never mark security or lint jobs <code>continue-on-error: true</code>. Flaky tests move out of required lanes only with an owner, root-cause link, and 14-day expiry.</p>
+        </article>
+        <article class="vr-tile">
+          <p class="vr-tile-id">RULE_C</p>
+          <h3>Pinned Digests &amp; Seeds</h3>
+          <p>Lock CI actions to full commit SHAs, pin container images by digest, and seed property generators deterministically so any failure replays bit-for-bit locally.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="vr-dispatch" class="vr-band vr-band-contact">
+      <div class="vr-contact-split">
+        <div>
+          <p class="vr-kicker">// SECTION 04 · COMMISSION</p>
+          <h2 class="vr-h2">Deploy Deterministic CI Gates on Your Repo</h2>
+          <p class="vr-copy">
+            Send your stack profile, current CI pain points, and target compliance gates. We scope a 5-stage hard-fail pipeline with SARIF reporting, OIDC signing, and strict CSP/XSS enforcement.
+          </p>
+          <p class="vr-direct-mail">
+            Direct channel: <a href="mailto:contact@originzero.art?subject=Verify%20%C2%B7%20Deterministic%20CI">contact@originzero.art</a>
+          </p>
+        </div>
+
+        <form id="vr-contact-form" class="vr-form" method="post" action="/api/contact" novalidate>
+          <div class="vr-decoy" aria-hidden="true">
+            <label for="vr-website">Website</label>
+            <input id="vr-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <label class="vr-label">
+            <span>OPERATOR NAME</span>
+            <input name="name" type="text" required minlength="2" maxlength="100" autocomplete="name" placeholder="Marcus Lind">
+          </label>
+          <label class="vr-label">
+            <span>WORK EMAIL</span>
+            <input name="email" type="email" required maxlength="160" autocomplete="email" placeholder="marcus@acme.example">
+          </label>
+          <label class="vr-label">
+            <span>PIPELINE SCOPE</span>
+            <textarea name="message" rows="4" required minlength="12" maxlength="2000" placeholder="Languages, CI host, current test flakiness, and required security or SLSA targets."></textarea>
+          </label>
+          <div class="vr-form-row">
+            <button type="submit" class="vr-btn-lime">Transmit Inquiry</button>
+            <a class="vr-btn-wire" href="mailto:contact@originzero.art?subject=Verify%20%C2%B7%20Deterministic%20CI">Mailto Fallback</a>
+          </div>
+          <p id="vr-form-status" class="vr-form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <footer class="vr-footer">
+      <span>VERIFY // CONCEPT TERMINAL BY <a href="https://originzero.art/">originZero.Art</a></span>
+      <span>SELF-HOSTED FONTS · STRICT CSP · ZERO TRACKING</span>
+      <span>Art concept terminal (100% AI-generated rules text); tune checks to real repo CI. No liability assumed.</span>
+</footer>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

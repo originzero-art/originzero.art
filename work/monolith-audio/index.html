@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monolith M-01 · Centered Reference DAC &amp; Amplifier Stage</title>
+  <meta name="description" content="Industrial hardware showcase featuring a centered dark studio stage, rotary acoustic voicing console, live harmonic spectrum visualizer, and private audition inquiry.">
+  <link rel="canonical" href="https://originzero.art/work/monolith-audio/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="m01-chassis" id="m01-root">
+    <header class="m01-topbar">
+      <div class="m01-frame m01-topbar-row">
+        <a href="https://originzero.art/" class="m01-return" aria-label="Return to originZero.Art portfolio">&larr; originZero.Art</a>
+        <a href="#stage" class="m01-wordmark">MONOLITH <span class="m01-mark-num">M-01</span></a>
+        <nav class="m01-links" aria-label="Primary sections">
+          <a href="#console">Console</a>
+          <a href="#finish">Finish</a>
+          <a href="#ledger">Specs</a>
+          <a href="#audition">Audition</a>
+        </nav>
+        <span class="m01-msrp">$2,400 USD</span>
+      </div>
+    </header>
+
+    <main id="stage">
+      <noscript>
+        <p class="m01-noscript">JavaScript is disabled. The acoustic chamber visualizer, voicing selector, and audition form require scripts; email <a href="mailto:contact@originzero.art" class="m01-inline-link">contact@originzero.art</a> directly.</p>
+      </noscript>
+      <section class="m01-stage-hero" aria-labelledby="m01-heading">
+        <div class="m01-frame m01-stage-stack">
+          <p class="m01-eyebrow">LOT 06 · MILLED 6061-T6 REFERENCE STAGE</p>
+          <h1 id="m01-heading" class="m01-headline">Pure Signal. Carved From Solid Aluminum.</h1>
+          <p class="m01-deck">Dual-mono 24-bit R2R ladder conversion coupled to a zero-feedback Class&#8209;A headphone stage inside one passively cooled enclosure.</p>
+
+          <figure class="m01-plinth">
+            <img
+              src="assets/hero.jpg"
+              alt="Matte black anodized Monolith M-01 amplifier with amber status pinpoint and brushed titanium rotary volume dial"
+              width="1200"
+              height="675"
+              class="m01-hero-photo"
+              decoding="async"
+              fetchpriority="high"
+            >
+            <figcaption class="m01-plinth-cap">
+              <span>SN 0142 · OBSIDIAN ANODIZED</span>
+              <span>3.4 KG · 0 DB FAN NOISE</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="console" class="m01-band" aria-labelledby="m01-console-title">
+        <div class="m01-frame">
+          <div class="m01-console-grid">
+            <div class="m01-rotary-panel">
+              <p class="m01-eyebrow">VOICING CONSOLE</p>
+              <h2 id="m01-console-title" class="m01-subhead">Acoustic Mode Selector</h2>
+              <div class="m01-dial-assembly">
+                <div class="m01-dial-bezel" data-dial-pos="studio" aria-hidden="true">
+                  <div class="m01-dial-face">
+                    <span class="m01-dial-pip"></span>
+                  </div>
+                </div>
+                <div class="m01-detents" role="group" aria-label="Select acoustic voicing mode">
+                  <button type="button" class="m01-detent is-engaged" data-voicing="studio" aria-pressed="true">
+                    <span class="m01-detent-idx">01</span>
+                    <span class="m01-detent-label">Studio</span>
+                  </button>
+                  <button type="button" class="m01-detent" data-voicing="mastering" aria-pressed="false">
+                    <span class="m01-detent-idx">02</span>
+                    <span class="m01-detent-label">Mastering</span>
+                  </button>
+                  <button type="button" class="m01-detent" data-voicing="field" aria-pressed="false">
+                    <span class="m01-detent-idx">03</span>
+                    <span class="m01-detent-label">Field</span>
+                  </button>
+                </div>
+              </div>
+              <p id="m01-telemetry" class="m01-telemetry" aria-live="polite">
+                Flat reference curve · 0.0004% THD+N · 128 dB SNR
+              </p>
+            </div>
+
+            <div class="m01-scope-bay">
+              <div class="m01-scope-head">
+                <span class="m01-eyebrow">3D ACOUSTIC CHAMBER (20 HZ -&gt; 40 KHZ)</span>
+                <button type="button" id="m01-motion-toggle" class="m01-scope-btn" aria-pressed="false">Pause 3D</button>
+              </div>
+              <canvas id="m01-spectrum" class="m01-canvas" width="640" height="320" tabindex="0" role="img" aria-label="Interactive 3D wireframe acoustic chamber and pulsing harmonic wavefield reacting to the active voicing mode. Drag or use arrow keys to orbit."></canvas>
+              <div class="m01-scope-scale" aria-hidden="true">
+                <span>20 Hz</span>
+                <span>200 Hz</span>
+                <span>1 kHz</span>
+                <span>8 kHz</span>
+                <span>20 kHz</span>
+                <span>40 kHz</span>
+              </div>
+              <p class="m01-orbit-hint">Drag canvas or use arrow keys to orbit chamber. Syncs to voicing mode &amp; finish accent.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="finish" class="m01-band" aria-labelledby="m01-finish-title">
+        <div class="m01-frame m01-finish-layout">
+          <div>
+            <p class="m01-eyebrow">PURE CSS :HAS() EDITION</p>
+            <h2 id="m01-finish-title" class="m01-subhead">Anodized Chassis Finish</h2>
+            <p class="m01-copy">Switching finish tokens re-skins the hardware accent, status indicator, and internal signal block diagram purely in CSS.</p>
+            <fieldset class="m01-finish-set">
+              <legend class="m01-vh">Select enclosure finish</legend>
+              <label class="m01-chip"><input type="radio" name="chassis-edition" value="amber" checked><span>Obsidian Amber</span></label>
+              <label class="m01-chip"><input type="radio" name="chassis-edition" value="titanium"><span>Raw Titanium</span></label>
+              <label class="m01-chip"><input type="radio" name="chassis-edition" value="copper"><span>Brushed Copper</span></label>
+            </fieldset>
+          </div>
+          <div class="m01-schematic-frame">
+            <svg viewBox="0 0 460 190" width="460" height="190" class="m01-diagram" role="img" aria-labelledby="m01-signal-title m01-signal-desc">
+              <title id="m01-signal-title">Monolith M-01 Signal Chain</title>
+              <desc id="m01-signal-desc">Balanced audio path from the matched R2R ladder through the dual-mono Class&#8209;A stage to 4-pin XLR and 4.4 outputs.</desc>
+              <rect class="m01-svg-shell" x="14" y="18" width="432" height="154" rx="10"></rect>
+              <rect class="m01-svg-block" x="34" y="48" width="112" height="94" rx="6"></rect>
+              <rect class="m01-svg-block m01-svg-core" x="174" y="48" width="112" height="94" rx="6"></rect>
+              <rect class="m01-svg-block" x="314" y="48" width="112" height="94" rx="6"></rect>
+              <line class="m01-svg-bus" x1="146" y1="95" x2="174" y2="95"></line>
+              <line class="m01-svg-bus" x1="286" y1="95" x2="314" y2="95"></line>
+              <circle class="m01-svg-led" cx="424" cy="34" r="4"></circle>
+              <text class="m01-svg-title" x="90" y="90">R2R LADDER</text>
+              <text class="m01-svg-meta" x="90" y="110">0.01% Matched</text>
+              <text class="m01-svg-title" x="230" y="90">CLASS-A</text>
+              <text class="m01-svg-meta m01-svg-accent" x="230" y="110">Dual Mono 18 W</text>
+              <text class="m01-svg-title" x="370" y="90">BALANCED</text>
+              <text class="m01-svg-meta" x="370" y="110">4-Pin XLR / 4.4</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <section id="ledger" class="m01-band" aria-labelledby="m01-ledger-title">
+        <div class="m01-frame">
+          <p class="m01-eyebrow">MEASURED BENCH LEDGER</p>
+          <h2 id="m01-ledger-title" class="m01-subhead">Hardware Specifications</h2>
+          <table class="m01-ledger">
+            <thead>
+              <tr>
+                <th scope="col">Parameter</th>
+                <th scope="col">Studio Mode</th>
+                <th scope="col">Mastering Mode</th>
+                <th scope="col">Field Mode</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Balanced Output</th>
+                <td>3.2 W @ 32 ohm</td>
+                <td>4.1 W @ 32 ohm</td>
+                <td>0.8 W @ 16 ohm</td>
+              </tr>
+              <tr>
+                <th scope="row">Noise Floor</th>
+                <td>-114 dBV</td>
+                <td>-111 dBV</td>
+                <td>-120 dBV</td>
+              </tr>
+              <tr>
+                <th scope="row">Dynamic Range</th>
+                <td>128 dB A-wt</td>
+                <td>126 dB A-wt</td>
+                <td>129 dB A-wt</td>
+              </tr>
+              <tr>
+                <th scope="row">Attenuation</th>
+                <td>64-step relay</td>
+                <td>64-step relay (+6 dB)</td>
+                <td>64-step relay (-12 dB)</td>
+              </tr>
+              <tr>
+                <th scope="row">Digital Inputs</th>
+                <td colspan="3">USB-C (32-bit / 768 kHz) · AES/EBU · Coaxial S/PDIF · Optical Toslink</td>
+              </tr>
+              <tr>
+                <th scope="row">Enclosure</th>
+                <td colspan="3">CNC 6061-T6 aluminum · 260 x 210 x 62 mm · 3.4 kg</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="audition" class="m01-band m01-band-last" aria-labelledby="m01-audition-title">
+        <div class="m01-frame m01-audition-layout">
+          <div>
+            <p class="m01-eyebrow">SHOWROOM &amp; DISTRIBUTION</p>
+            <h2 id="m01-audition-title" class="m01-subhead">Private Audition &amp; Dealer Inquiry</h2>
+            <p class="m01-copy">Reserve a closed-door listening session with reference planar headphones, or request trade allocation pricing for your showroom.</p>
+            <ul class="m01-facts">
+              <li>Batch 04 dispatch: 4 to 6 weeks from build confirmation</li>
+              <li>5-year transferable bench warranty on resistor arrays</li>
+              <li>Direct mail: <a href="mailto:contact@originzero.art" class="m01-inline-link">contact@originzero.art</a></li>
+            </ul>
+          </div>
+
+          <form id="m01-inquiry-form" class="m01-form" method="post" action="/api/contact" novalidate>
+            <div class="m01-hp" aria-hidden="true">
+              <label for="m01-website">Website</label>
+              <input id="m01-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="m01-field">
+              <label for="m01-name">Full Name</label>
+              <input id="m01-name" name="name" type="text" required minlength="2" maxlength="120" autocomplete="name" placeholder="Martin Weber">
+            </div>
+
+            <div class="m01-field">
+              <label for="m01-email">Email Address</label>
+              <input id="m01-email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="martin@studio-acoustics.example">
+            </div>
+
+            <div class="m01-field">
+              <label for="m01-message">Listening Rig or Dealer Note</label>
+              <textarea id="m01-message" name="message" rows="4" required minlength="10" maxlength="4000" placeholder="Preferred finish, headphones, city, or dealer inquiry details."></textarea>
+            </div>
+
+            <button type="submit" id="m01-submit" class="m01-submit">Send Audition Inquiry</button>
+            <p id="m01-form-status" class="m01-status" role="status" aria-live="polite"></p>
+            <p class="m01-fallback">Prefer email? Write directly to <a href="mailto:contact@originzero.art" class="m01-inline-link">contact@originzero.art</a>.</p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="m01-footer">
+      <div class="m01-frame m01-footer-row">
+        <span>MONOLITH AUDIO · Concept by originZero.Art</span>
+        <a href="https://originzero.art/" class="m01-footer-back">Back to originZero.Art Portfolio</a>
+      </div>
+      <span>Art concept launch (100% AI-generated product figures); swap with verified hardware specs. No liability assumed.</span>
+</footer>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

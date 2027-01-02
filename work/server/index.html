@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Server · Immutable Linux | originZero.Art</title>
+  <meta name="description" content="L5-L3 immutable Linux rack-blade console: bootc atomic OCI upgrades, AMD SEV-SNP RMP and Intel TDX confidential VMs, CIS/STIG without cargo-cult sysctls, io_uring confinement, rootless Podman Quadlets, and Firecracker microVMs.">
+  <link rel="canonical" href="https://originzero.art/work/server/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preload" href="/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body class="rb-body">
+  <a class="rb-skip" href="#rb-rack">Skip to rack chassis</a>
+
+  <header class="rb-bezel">
+    <div class="rb-bezel-inner">
+      <a class="rb-return" href="https://originzero.art/">
+        <span class="rb-led rb-led-ok" aria-hidden="true"></span>
+        <span>originZero.Art</span>
+      </a>
+      <span class="rb-chassis-id">RACK 04 · L5-L3 · IMMUTABLE LINUX</span>
+      <nav class="rb-nav" aria-label="Rack units">
+        <a href="#u01">U01 bootc</a>
+        <a href="#u02">U02 SEV-SNP/TDX</a>
+        <a href="#u03">U03 sysctl</a>
+        <a href="#u04">U04 Quadlets</a>
+        <a href="#u05">U05 Auditor</a>
+        <a href="#u06">U06 Inquiry</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="rb-rack" class="rb-rack">
+    <section class="rb-blade rb-blade-2u rb-hero-blade">
+      <div class="rb-u-bay" aria-hidden="true">U00<br>PWR</div>
+      <div class="rb-blade-face">
+        <span class="rb-screw rb-s-tl" aria-hidden="true"></span>
+        <span class="rb-screw rb-s-tr" aria-hidden="true"></span>
+        <span class="rb-screw rb-s-bl" aria-hidden="true"></span>
+        <span class="rb-screw rb-s-br" aria-hidden="true"></span>
+        <div class="rb-hero-grid">
+          <div>
+            <p class="rb-label-strip">BRUSHED STEEL RACK-BLADE CONSOLE · 2026-2027</p>
+            <h1 class="rb-h1">Immutable Hosts.<br>Zero Cargo-Cult Drift.</h1>
+            <p class="rb-copy">
+              Ship the Linux kernel and userspace as a signed OCI image via <code>bootc</code>,
+              attest tenant memory inside AMD SEV-SNP or Intel TDX enclaves, confine
+              <code>io_uring</code>, and harden CIS/STIG baselines without breaking Direct Server
+              Return routing.
+            </p>
+          </div>
+          <div class="rb-tele-stack">
+            <div class="rb-tele-row">
+              <span>BOOTC ROLLBACK</span>
+              <strong class="rb-phosphor">A/B ATOMIC</strong>
+            </div>
+            <div class="rb-tele-row">
+              <span>FIRECRACKER BOOT</span>
+              <strong class="rb-phosphor">&lt; 125 ms</strong>
+            </div>
+            <div class="rb-tele-row">
+              <span>IO_URING DEFAULT</span>
+              <strong class="rb-amber">DISABLED=2</strong>
+            </div>
+            <div class="rb-tele-row">
+              <span>DSR VIP SAMPLE</span>
+              <strong>203.0.113.10</strong>
+            </div>
+          </div>
+        </div>
+        <figure class="rb-header-bay-plate">
+          <img class="rb-bay-img" src="assets/hero.jpg" alt="Machined brushed titanium 1U rack-mount server blade faceplate with recessed hex fastener and illuminated phosphor green status LEDs" width="1200" height="675" decoding="async" fetchpriority="high">
+          <figcaption class="rb-bay-cap">
+            <span>CHASSIS U00 · BRUSHED TITANIUM FACEPLATE</span>
+            <span>5x STATUS LEDS NOMINAL · IMMUTABLE HOST BAY</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="u01" class="rb-blade">
+      <div class="rb-u-bay" aria-hidden="true">U01</div>
+      <div class="rb-blade-face">
+        <span class="rb-screw rb-s-tl" aria-hidden="true"></span>
+        <span class="rb-screw rb-s-tr" aria-hidden="true"></span>
+        <span class="rb-screw rb-s-bl" aria-hidden="true"></span>
+        <span class="rb-screw rb-s-br" aria-hidden="true"></span>
+        <div class="rb-tray-head">
+          <h2><code>bootc</code> Bootable Containers &amp; Atomic Rollback</h2>
+          <span class="rb-status-chip"><i class="rb-led rb-led-ok"></i> READ-ONLY /usr</span>
+        </div>
+        <p class="rb-copy">
+          Mutable configuration drift ends when the operating system itself is built from a
+          <code>Containerfile</code>, signed by digest, and deployed atomically using OSTree and
+          <code>composefs</code>. Staged upgrades leave the running kernel untouched until reboot;
+          a failed health check triggers instant <code>bootc rollback</code> to the previous pinned
+          deployment with deterministic 3-way <code>/etc</code> merging.
+        </p>
+        <pre class="rb-term"><code>$ bootc status --format=yaml | head -n 6
+spec:
+  image:
+    image: registry.example.invalid/os/edge-node:2027.01
+    signature: ostreeRemote
+# Roll back atomically if smoke test fails post-reboot
+$ bootc rollback &amp;&amp; systemctl reboot</code></pre>
+      </div>
+    </section>
+
+    <section id="u02" class="rb-blade">
+      <div class="rb-u-bay" aria-hidden="true">U02</div>
+      <div class="rb-blade-face">
+        <span class="rb-screw rb-s-tl" aria-hidden="true"></span>
+        <span class="rb-screw rb-s-tr" aria-hidden="true"></span>
+        <span class="rb-screw rb-s-bl" aria-hidden="true"></span>
+        <span class="rb-screw rb-s-br" aria-hidden="true"></span>
+        <div class="rb-tray-head">
+          <h2>Confidential VMs: AMD SEV-SNP RMP &amp; Intel TDX</h2>
+          <span class="rb-status-chip"><i class="rb-led rb-led-ok"></i> ATTESTED</span>
+        </div>
+        <div class="rb-split-2">
+          <div class="rb-subplate">
+            <h3>AMD SEV-SNP</h3>
+            <p>
+              Hardware Reverse Map Table (RMP) enforces exclusive 1-to-1 ownership between guest
+              physical pages and host DRAM, preventing hypervisor memory aliasing or replay. Remote
+              verifiers validate signed attestation reports (<code>MEASUREMENT</code>, VMSA, host
+              TCB) against AMD platform VCEK certificates before releasing KMS secrets. TCB
+              caveat: host PSP firmware and silicon errata remain inside the trust boundary;
+              availability/DoS and microarchitectural side channels sit outside confidentiality.
+            </p>
+          </div>
+          <div class="rb-subplate">
+            <h3>Intel TDX</h3>
+            <p>
+              A CPU-isolated SEAM-mode TDX module encrypts each Trust Domain with distinct MKTME
+              memory keys and guards page mappings via Secure EPT. Guest workloads retrieve
+              <code>TDQUOTE</code> binding <code>MRTD</code> and runtime measurement registers
+              (<code>RTMR0..3</code>) to prove exact boot chain integrity. TCB caveat: the
+              SEAM-mode TDX module, CPU microcode, and unencrypted bounce-buffer/DMA interfaces
+              must be verified explicitly in attestation policy.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="u03" class="rb-blade">
+      <div class="rb-u-bay" aria-hidden="true">U03</div>
+      <div class="rb-blade-face">
+        <span class="rb-screw rb-s-tl" aria-hidden="true"></span>
+        <span class="rb-screw rb-s-tr" aria-hidden="true"></span>
+        <span class="rb-screw rb-s-bl" aria-hidden="true"></span>
+        <span class="rb-screw rb-s-br" aria-hidden="true"></span>
+        <div class="rb-tray-head">
+          <h2>CIS/STIG Hardening Without Cargo-Cult <code>sysctl</code>s</h2>
+          <span class="rb-status-chip"><i class="rb-led rb-led-warn"></i> TRAP WATCH</span>
+        </div>
+        <div class="rb-table-wrap">
+          <table class="rb-table">
+            <thead>
+              <tr>
+                <th>Parameter</th>
+                <th>Cargo-Cult Trap</th>
+                <th>Actual Linux Behavior</th>
+                <th>Recommended Baseline</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>rp_filter</code></td>
+                <td>Blindly set <code>all.rp_filter=1</code></td>
+                <td>Kernel takes <code>max(all, iface)</code>; silently drops asymmetric DSR / Anycast return paths!</td>
+                <td><code>0</code> or <code>2</code> (loose) on DSR VIPs (e.g. <code>203.0.113.10/32</code>)</td>
+              </tr>
+              <tr>
+                <td><code>io_uring_disabled</code></td>
+                <td>Leave <code>0</code> everywhere</td>
+                <td>Exposes large kernel async ring attack surface to unprivileged containers (Linux &gt;= 6.6 floor)</td>
+                <td><code>2</code> on compute/edge; <code>1</code> + group on dedicated DB</td>
+              </tr>
+              <tr>
+                <td><code>tcp_tw_recycle</code></td>
+                <td>Paste 2014 tuning snippets</td>
+                <td>Removed in Linux 4.12; broke multi-client NAT behind shared IPs</td>
+                <td>Omit entirely; rely on <code>tcp_tw_reuse=2</code> (loopback, Linux &gt;= 4.18)</td>
+              </tr>
+              <tr>
+                <td><code>vm.swappiness</code></td>
+                <td>Force <code>0</code> on all nodes</td>
+                <td>Changes anonymous reclaim curve; can trigger early OOM kills under spikes</td>
+                <td><code>1</code> to <code>10</code> on DB hosts with explicit MemoryMax</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="u04" class="rb-blade">
+      <div class="rb-u-bay" aria-hidden="true">U04</div>
+      <div class="rb-blade-face">
+        <span class="rb-screw rb-s-tl" aria-hidden="true"></span>
+        <span class="rb-screw rb-s-tr" aria-hidden="true"></span>
+        <span class="rb-screw rb-s-bl" aria-hidden="true"></span>
+        <span class="rb-screw rb-s-br" aria-hidden="true"></span>
+        <div class="rb-tray-head">
+          <h2>Rootless Podman Quadlets &amp; Firecracker microVMs</h2>
+          <span class="rb-status-chip"><i class="rb-led rb-led-ok"></i> ZERO DAEMON</span>
+        </div>
+        <div class="rb-split-2">
+          <div class="rb-subplate">
+            <h3>systemd Quadlets (Rootless)</h3>
+            <p>
+              Declarative <code>.container</code> files inside
+              <code>/etc/containers/systemd/</code> or <code>~/.config/containers/systemd/</code>
+              compile into native systemd units at boot via <code>podman-system-generator</code>.
+              Zero rootful Docker socket exposure, user-namespace UID mapping,
+              <code>DropCapability=ALL</code>, and <code>ReadOnly=true</code> rootfs.
+            </p>
+          </div>
+          <div class="rb-subplate">
+            <h3>Firecracker microVMs</h3>
+            <p>
+              A minimal Rust VMM atop KVM strips legacy PCI, USB, and IDE emulation down to virtio
+              net/block/vsock/balloon and serial console. Userspace boots in under
+              <code>125 ms</code> with less than <code>5 MiB</code> overhead per microVM, giving
+              multi-tenant serverless jobs full hardware-virtualization isolation. Snapshot caveat:
+              cloning microVM snapshots duplicates guest CSPRNG state unless reseeded via
+              <code>vmgenid</code> or <code>virtio-rng</code> immediately on restore.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="u05" class="rb-blade rb-blade-2u">
+      <div class="rb-u-bay" aria-hidden="true">U05<br>AUD</div>
+      <div class="rb-blade-face">
+        <span class="rb-screw rb-s-tl" aria-hidden="true"></span>
+        <span class="rb-screw rb-s-tr" aria-hidden="true"></span>
+        <span class="rb-screw rb-s-bl" aria-hidden="true"></span>
+        <span class="rb-screw rb-s-br" aria-hidden="true"></span>
+        <div class="rb-tray-head">
+          <h2>Interactive Workload <code>sysctl</code> &amp; Quadlet Auditor</h2>
+          <span id="rb-score-pill" class="rb-status-chip">SCORE: -- / 100</span>
+        </div>
+
+        <div class="rb-role-bar" role="group" aria-label="Server workload role">
+          <button type="button" class="rb-role-btn rb-active" data-role="edge-dsr">edge-dsr</button>
+          <button type="button" class="rb-role-btn" data-role="compute-host">compute-host</button>
+          <button type="button" class="rb-role-btn" data-role="confidential-vm">confidential-vm</button>
+          <button type="button" class="rb-role-btn" data-role="stateful-db">stateful-db</button>
+        </div>
+
+        <div class="rb-auditor-grid">
+          <div class="rb-switch-pane">
+            <h3 class="rb-pane-title">1. Toggle Candidate Risk / Cargo-Cult Flags</h3>
+            <label class="rb-check">
+              <input id="rb-t-rp" type="checkbox">
+              <span>Force <code>net.ipv4.conf.all.rp_filter=1</code> (strict)</span>
+            </label>
+            <label class="rb-check">
+              <input id="rb-t-uring" type="checkbox">
+              <span>Leave <code>kernel.io_uring_disabled=0</code> (unrestricted)</span>
+            </label>
+            <label class="rb-check">
+              <input id="rb-t-tw" type="checkbox">
+              <span>Append <code>net.ipv4.tcp_tw_recycle=1</code></span>
+            </label>
+            <label class="rb-check">
+              <input id="rb-t-rootful" type="checkbox">
+              <span>Run rootful container daemon socket</span>
+            </label>
+            <label class="rb-check">
+              <input id="rb-t-rwusr" type="checkbox">
+              <span>Mount <code>/usr</code> read-write (disable bootc)</span>
+            </label>
+
+            <h3 class="rb-pane-title rb-mt">2. systemd / Quadlet Sandboxing Directives</h3>
+            <label class="rb-check">
+              <input id="rb-q-nnp" type="checkbox" checked>
+              <span><code>NoNewPrivileges=true</code></span>
+            </label>
+            <label class="rb-check">
+              <input id="rb-q-ro" type="checkbox" checked>
+              <span><code>ReadOnly=true</code> &amp; <code>ProtectSystem=strict</code></span>
+            </label>
+            <label class="rb-check">
+              <input id="rb-q-cap" type="checkbox" checked>
+              <span><code>DropCapability=ALL</code></span>
+            </label>
+            <label class="rb-check">
+              <input id="rb-q-tmp" type="checkbox" checked>
+              <span><code>PrivateTmp=true</code></span>
+            </label>
+            <label class="rb-check">
+              <input id="rb-q-mem" type="checkbox" checked>
+              <span><code>MemoryMax</code> cgroup v2 limit</span>
+            </label>
+          </div>
+
+          <div class="rb-console-pane" aria-live="polite">
+            <div class="rb-meter-wrap">
+              <div class="rb-meter-head">
+                <span>HARDENING POSTURE INDEX</span>
+                <strong id="rb-score-num">0 / 100</strong>
+              </div>
+              <progress id="rb-score-bar" class="rb-prog" max="100" value="0"></progress>
+            </div>
+
+            <div id="rb-alerts" class="rb-alerts"></div>
+
+            <div class="rb-dropin-head">
+              <span>GENERATED <code>/etc/sysctl.d/90-originzero-role.conf</code></span>
+              <button id="rb-copy-btn" type="button" class="rb-copy-btn">Copy</button>
+            </div>
+            <pre id="rb-sysctl-out" class="rb-term rb-term-compact"><code></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="u06" class="rb-blade">
+      <div class="rb-u-bay" aria-hidden="true">U06</div>
+      <div class="rb-blade-face">
+        <span class="rb-screw rb-s-tl" aria-hidden="true"></span>
+        <span class="rb-screw rb-s-tr" aria-hidden="true"></span>
+        <span class="rb-screw rb-s-bl" aria-hidden="true"></span>
+        <span class="rb-screw rb-s-br" aria-hidden="true"></span>
+        <div class="rb-tray-head">
+          <h2>Linux Hardening &amp; Immutable OS Inquiry</h2>
+          <span class="rb-status-chip"><i class="rb-led rb-led-ok"></i> MUTUAL NDA</span>
+        </div>
+
+        <form id="rb-contact-form" class="rb-form" method="post" action="/api/contact" novalidate>
+          <input type="hidden" name="concept" value="Server · Immutable Linux">
+          <div class="rb-hp" aria-hidden="true">
+            <label for="rb-website">Website</label>
+            <input id="rb-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="rb-form-grid">
+            <label class="rb-field" for="rb-name">
+              <span>Operator Name</span>
+              <input id="rb-name" name="name" type="text" required minlength="2" maxlength="100" autocomplete="name" placeholder="Casey Holloway">
+              <span class="rb-err">Enter at least 2 characters.</span>
+            </label>
+            <label class="rb-field" for="rb-email">
+              <span>Return Email</span>
+              <input id="rb-email" name="email" type="email" required maxlength="160" autocomplete="email" placeholder="casey@example.invalid">
+              <span class="rb-err">Enter a valid email address.</span>
+            </label>
+          </div>
+          <label class="rb-field" for="rb-message">
+            <span>Host Fleet, Kernel &amp; Hardening Goal</span>
+            <textarea id="rb-message" name="message" rows="5" required minlength="15" maxlength="3000" placeholder="Bare-metal or VM count, bootc/Quadlet migration target, SEV-SNP/TDX attestation needs, or DSR routing layout..."></textarea>
+            <span class="rb-err">Provide at least 15 characters describing your fleet.</span>
+          </label>
+          <div class="rb-form-bar">
+            <button type="submit" class="rb-submit">Dispatch Console Inquiry</button>
+            <a class="rb-mailto" href="mailto:contact@originzero.art?subject=Server%20Immutable%20Linux%20Inquiry">mailto:contact@originzero.art</a>
+          </div>
+          <p id="rb-status" class="rb-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rb-footer">
+    <a class="rb-foot-back" href="https://originzero.art/">&lt;- Return to originZero.Art</a>
+    <span>L5-L3 Immutable Linux · Rack-Blade Console</span>
+    <span>Art concept blade (100% AI-generated config examples); test safely before production. No liability assumed.</span>
+</footer>
+  <noscript>
+    <p class="rb-noscript">JavaScript is disabled. The interactive sysctl auditor requires scripting; rack documentation remains available and inquiries route to contact@originzero.art.</p>
+  </noscript>
+</body>
+</html>
